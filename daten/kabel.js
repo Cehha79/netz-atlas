@@ -2503,9 +2503,9 @@ window.NETZ_KABEL = [
     status: "geplant",
     inBetrieb: null,
     ausserBetrieb: null,
-    laengeKm: 1400,
-    faserpaare: 48,
-    kapazitaetTbit: 1300,
+    laengeKm: 1600,
+    faserpaare: null,
+    kapazitaetTbit: 1000,
     eigner: ["IOEMA Fibre"],
     konsortium: false,
     gebiet: "nord-ostsee",
@@ -2516,11 +2516,11 @@ window.NETZ_KABEL = [
       { name: "Blaabjerg", land: "DK", lat: 55.75, lon: 8.24 },
       { name: "Kristiansand", land: "NO", lat: 58.15, lon: 8.0 }
     ],
-    weitereOrte: 0,
+    weitereOrte: 2,
     text: {
-      de: "IOEMA soll Dumpton Gap in England mit Kristiansand in Norwegen verbinden, mit Abzweigen nach Eemshaven in den Niederlanden, nach Wilhelmshaven und nach Blaabjerg in Dänemark. In Deutschland sind EWE TEL und Relined Fiber Network die Partner an Land. Die Pressemitteilung von 2024 nannte 2027 als Ziel; der genaue Anlandeort bei Wilhelmshaven ist nicht veröffentlicht.",
-      en: "IOEMA is to connect Dumpton Gap in England with Kristiansand in Norway, with branches to Eemshaven in the Netherlands, Wilhelmshaven and Blaabjerg in Denmark. In Germany, EWE TEL and Relined Fiber Network are the landing partners. The 2024 press release named 2027 as the target; the exact landing site near Wilhelmshaven has not been published.",
-      tr: "IOEMA, İngiltere'deki Dumpton Gap'i Norveç'teki Kristiansand'a bağlayacak; Hollanda'daki Eemshaven'e, Wilhelmshaven'e ve Danimarka'daki Blaabjerg'e kolları olacak. Almanya'daki karaya çıkış ortakları EWE TEL ve Relined Fiber Network'tür. 2024 basın bülteni hedef olarak 2027'yi verdi; Wilhelmshaven yakınındaki kesin karaya çıkış yeri açıklanmadı."
+      de: "IOEMA-1 ist als Verbindung zwischen Großbritannien, den Niederlanden, Deutschland, Dänemark und Norwegen geplant. Der Betreiber nennt rund 1.600 km, mindestens 24 Faserpaare und eine Entwurfskapazität von 1 Pb/s. Neben den fünf auf der Karte gezeigten Orten sind Leiston und Scheveningen (Den Haag) geplant. In Deutschland sind EWE TEL und Relined Fiber Network die Partner an Land; der genaue Anlandeort bei Wilhelmshaven ist nicht veröffentlicht. Die Mitteilung von 2024 nannte 2027 als Ziel; Projektpartner APTelecom nannte im Mai 2026 das erste Quartal 2029. Die Inbetriebnahme ist nicht bestätigt.",
+      en: "IOEMA-1 is planned to link the United Kingdom, the Netherlands, Germany, Denmark and Norway. The operator describes a design of about 1,600 km, at least 24 fibre pairs and 1 Pb/s of design capacity. Leiston and Scheveningen (The Hague) are planned in addition to the five locations shown on the map. In Germany, EWE TEL and Relined Fiber Network are the landing partners; the exact landing site near Wilhelmshaven has not been published. The 2024 announcement targeted 2027; in May 2026 project partner APTelecom gave Q1 2029 as the target. Entry into service has not been confirmed.",
+      tr: "IOEMA-1, Birleşik Krallık, Hollanda, Almanya, Danimarka ve Norveç’i birbirine bağlamak üzere planlanıyor. İşletmeci yaklaşık 1.600 km uzunluk, en az 24 fiber çifti ve 1 Pb/s tasarım kapasitesi bildiriyor. Haritada gösterilen beş noktaya ek olarak Leiston ve Scheveningen (Lahey) de planlanıyor. Almanya’daki karaya çıkış ortakları EWE TEL ve Relined Fiber Network’tür; Wilhelmshaven yakınındaki kesin karaya çıkış yeri açıklanmadı. 2024 duyurusunda hedef 2027’ydi; proje ortağı APTelecom Mayıs 2026’da hedef olarak 2029’un ilk çeyreğini açıkladı. Hizmete giriş doğrulanmadı."
     },
     quellen: [
       {
@@ -2530,9 +2530,25 @@ window.NETZ_KABEL = [
       {
         name: "IOEMA Fibre: Pressemitteilung (26.09.2024)",
         url: "https://ecp.nl/wp-content/uploads/2024/09/IOEMA-Press-Release-26-09-24.pdf"
+      },
+      {
+        name: "IOEMA Fibre: Scheveningen, Pressemitteilung (29.09.2025)",
+        url: "https://ioemafibre.eu/wp-content/uploads/2025/10/Press-release-IOEMA-Fibre-Ltd.-29092025.pdf"
+      },
+      {
+        name: "IOEMA-1: Projektübersicht und Entwurfsdaten",
+        url: "https://ioemafibre.eu/"
+      },
+      {
+        name: "IOEMA-1 Project: geplante Anlandeorte",
+        url: "https://ioemafibre.eu/ioema-project/"
+      },
+      {
+        name: "APTelecom: Partners on IOEMA-1 Development (13.05.2026)",
+        url: "https://aptelecom.com/aptelecom-partners-on-ioema-1-development/"
       }
     ],
-    offen: ["inBetrieb"],
-    geprueftAm: "2026-11-30"
+    offen: ["inBetrieb", "faserpaare"],
+    geprueftAm: "2026-12-13"
   }
 ];
