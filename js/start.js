@@ -61,7 +61,7 @@
     for (const k of A.kabel) if (H.klein(k.name).includes(f)) funde.push({ name: k.name, zusatz: T("karte.kabel"), tun: () => waehlen("kabel", k.id) });
     for (const o of A.orte) if (H.klein(o.name + " " + H.landName(o.land)).includes(f)) funde.push({ name: o.name, zusatz: T("karte.ort") + " · " + o.land, tun: () => waehlen("ort", o.id) });
     for (const k of A.knoten) if (H.klein(k.name + " " + L(k.stadt)).includes(f)) funde.push({ name: k.name, zusatz: T("karte.knoten"), tun: () => waehlen("knoten", k.id) });
-    for (const fall of S.liste) if (H.klein(L(fall.titel)).includes(f)) funde.push({ name: L(fall.titel), zusatz: H.datumText(fall.datum), adresse: "stoerfaelle.html#faelle=" + fall.id });
+    for (const fall of S.liste) if (H.klein(L(fall.titel)).includes(f)) funde.push({ name: L(fall.titel), zusatz: H.datumText(fall.datum), adresse: window.Rahmen.adresseVon("stoerfaelle.html#faelle=" + fall.id) });
     if (!funde.length) {
       trefferPlatz.replaceChildren(el("p", "verz-leer", T("allg.keinTreffer")));
       return;
@@ -451,7 +451,7 @@
     const farben = ["--rot", "--orange", "--gelb", "--gruen"];
     engstellen.forEach((e, nummer) => {
       const stein = el("a", "stein");
-      stein.href = "stoerfaelle.html#engstellen=" + e.id;
+      stein.href = window.Rahmen.adresseVon("stoerfaelle.html#engstellen=" + e.id);
       stein.style.setProperty("--f", "var(" + farben[nummer % farben.length] + ")");
       stein.append(el("span", "", L(e.name)), el("small", "", L(e.angabe)));
       raster.append(stein);
@@ -483,7 +483,7 @@
     const raster = el("div", "raster drei");
     for (const fall of S.liste.slice(0, 3)) {
       const kachel = el("a", "tafel");
-      kachel.href = "stoerfaelle.html#faelle=" + fall.id;
+      kachel.href = window.Rahmen.adresseVon("stoerfaelle.html#faelle=" + fall.id);
       kachel.style.setProperty("--f", "var(" + S.farbname(fall.art) + ")");
       kachel.append(el("time", "pfad", H.datumText(fall.datum) + " · " + S.artText(fall.art)), el("h3", "", L(fall.titel)), el("p", "", S.ursacheText ? S.ursacheText(fall) : ""));
       raster.append(kachel);

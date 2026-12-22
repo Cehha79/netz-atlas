@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr" data-bereich="technik" class="ruhig" data-sprache="tr" data-auswahl="dns"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="site-version" content="4">
+  <meta name="description" content="Ad çözümleme: Bir adın nasıl adrese dönüştüğü. Verinin dünyayı nasıl dolaştığı, kendi kullandığın şemalarla.">
+  <title>Ad çözümleme · Teknik · Netz-Atlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%23050b12%27/%3E%3Cpath d=%27M5 27 Q20 6 35 27%27 fill=%27none%27 stroke=%27%23338ced%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M5 27 Q20 16 35 27%27 fill=%27none%27 stroke=%27%2300a888%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%275%27 cy=%2727%27 r=%273.5%27 fill=%27%23fff6dd%27/%3E%3Ccircle cx=%2735%27 cy=%2727%27 r=%273.5%27 fill=%27%23fff6dd%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/mosaik.css?v=21">
+  <link rel="canonical" href="https://cehha79.github.io/netz-atlas/tr/technik-dns.html">
+  <link rel="alternate" hreflang="en" href="https://cehha79.github.io/netz-atlas/en/technik-dns.html">
+  <link rel="alternate" hreflang="de" href="https://cehha79.github.io/netz-atlas/de/technik-dns.html">
+  <link rel="alternate" hreflang="tr" href="https://cehha79.github.io/netz-atlas/tr/technik-dns.html">
+  <link rel="alternate" hreflang="x-default" href="https://cehha79.github.io/netz-atlas/en/technik-dns.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Netz-Atlas">
+  <meta property="og:title" content="Ad çözümleme · Teknik · Netz-Atlas">
+  <meta property="og:description" content="Ad çözümleme: Bir adın nasıl adrese dönüştüğü. Verinin dünyayı nasıl dolaştığı, kendi kullandığın şemalarla.">
+  <meta property="og:url" content="https://cehha79.github.io/netz-atlas/tr/technik-dns.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://cehha79.github.io/netz-atlas/assets/vorschau-tr.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#050b12">
+</head>
+<body data-bereich="technik"><a class="sprung" href="#inhalt">İçeriğe geç</a>
+  <div class="seite">
+    <aside class="leiste" id="leiste" aria-label="Site gezintisi"><a class="marke" href="index.html"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Netz-Atlas</span></a><nav class="gruppe" aria-label="Genel bakış"><p class="gruppe-titel">Genel bakış</p><a href="index.html" data-bereich="start"><i class="punkt"></i><span>Işık ağı</span><em>63</em></a><a href="live.html" data-bereich="live"><i class="punkt"></i><span>Canlı</span></a><a href="stoerfaelle.html" data-bereich="stoerfaelle"><i class="punkt"></i><span>Arızalar</span><em>35</em></a></nav><nav class="gruppe" aria-label="Başvuru"><p class="gruppe-titel">Başvuru</p><a href="atlas.html" data-bereich="atlas"><i class="punkt"></i><span>Atlas</span></a><a href="kabel.html" data-bereich="kabel"><i class="punkt"></i><span>Kablolar</span><em>63</em></a><a href="knoten.html" data-bereich="knoten"><i class="punkt"></i><span>Düğümler</span><em>21</em></a></nav><nav class="gruppe" aria-label="Anlamak"><p class="gruppe-titel">Anlamak</p><a href="technik.html" data-bereich="technik" aria-current="page"><i class="punkt"></i><span>Teknik</span></a><div class="unter"><a href="technik.html#laufzeit" data-baustein="laufzeit">Gecikme</a><a href="technik.html#seekabel" data-baustein="seekabel">Denizaltı kablosu</a><a href="technik.html#paketweg" data-baustein="paketweg">Paket yolu</a><a href="technik.html#dns" data-baustein="dns" aria-current="true">Ad çözümleme</a><a href="technik.html#bgp" data-baustein="bgp">Yönlendirme</a><a href="technik.html#austausch" data-baustein="austausch">Değişim noktası</a><a href="technik.html#satellit" data-baustein="satellit">Uydu</a><a href="technik.html#umwege" data-baustein="umwege">Dolambaçlı yollar</a><a href="technik.html#reparatur" data-baustein="reparatur">Onarım ve yaşam döngüsü</a><a href="technik.html#inhalte" data-baustein="inhalte">Yakındaki içerik</a><a href="technik.html#glossar" data-baustein="glossar">Sözlük</a></div><a href="recht.html" data-bereich="recht"><i class="punkt"></i><span>Koruma ve hukuk</span></a><a href="methodik.html" data-bereich="methodik"><i class="punkt"></i><span>Yöntem</span></a></nav><div class="leiste-fuss">Bir MikaTec projesi</div></aside>
+    <div class="rahmen">
+      <header class="kopf" id="kopf"><div class="pfad">Netz-Atlas · <b>Teknik</b></div><div class="schalter"><div class="sprachwahl" role="group" aria-label="Dil"><button type="button" lang="de" aria-pressed="false">DE</button><button type="button" lang="en" aria-pressed="false">EN</button><button type="button" lang="tr" aria-pressed="true">TR</button></div><button type="button" aria-pressed="false">Ses kapalı</button><button type="button" aria-pressed="false">Hareket kapalı</button></div></header>
+      <main class="inhalt" id="inhalt" tabindex="-1">
+        <section class="titel">
+          <h1 id="seitentitel">Teknik <span>elle tutulur</span></h1>
+          <p class="vorspann" id="seitentext">Verinin dünyayı nasıl dolaştığı, kendi kullandığın şemalarla.</p>
+        </section>
+        <div class="stapel" id="technik"><div class="reiter" role="group" aria-label="Bu sayfanın yapı taşları"><button type="button" aria-pressed="false">Gecikme</button><button type="button" aria-pressed="false">Denizaltı kablosu</button><button type="button" aria-pressed="false">Paket yolu</button><button type="button" aria-pressed="true">Ad çözümleme</button><button type="button" aria-pressed="false">Yönlendirme</button><button type="button" aria-pressed="false">Değişim noktası</button><button type="button" aria-pressed="false">Uydu</button><button type="button" aria-pressed="false">Dolambaçlı yollar</button><button type="button" aria-pressed="false">Onarım ve yaşam döngüsü</button><button type="button" aria-pressed="false">Yakındaki içerik</button><button type="button" aria-pressed="false">Sözlük</button></div><section class="tafel"><h2>Ad çözümleme<small>Bir adın nasıl adrese dönüştüğü</small></h2><div class="schaubild-rumpf"><div class="zwei"><div class="spalte"><div class="eingabe"><label for="feld-1">Örnek ad</label><select id="feld-1" lang="en"><option value="org">www.example.org</option><option value="example">beispiel.example</option><option value="net">mail.example.net</option></select></div><div class="eingabe"><span class="dns-beschriftung">Başlangıçta çözümleyicinin önbelleği</span><div class="umschalter" role="group" aria-label="Başlangıçta çözümleyicinin önbelleği"><button type="button" aria-pressed="true">Boş</button><button type="button" aria-pressed="false">Dolu</button></div></div><div class="dns-knoepfe" role="group" aria-label="Akışı yönet"><button class="knopf" type="button">Sonraki adım</button><button class="knopf" type="button" disabled="">Baştan</button></div><div class="erklaerung"><h3>Ad çözümleme ne işe yarar</h3><p>Bilgisayarlar birbirine sayılardan oluşan adreslerle ulaşır. DNS, bir adın adresini veren dizindir. Bu işi senin yerine bir çözümleyici yapar.</p></div><div class="erklaerung"><h3>Önbellek</h3><p>Çözümleyici bir yanıtı, adın yöneticisinin belirlediği süre boyunca (TTL) saklayabilir. Bu süre dolmadıkça aynı soruyu önbellekten yanıtlar. Bu, zaman kazandırır ve diğer sunucuların yükünü azaltır.</p></div><div class="erklaerung"><h3>Yaygın yanılgılar</h3><p>Yalnızca 13 kök bilgisayar yoktur: 13, adların sayısıdır; bunların arkasında dünya genelinde 2.046 örnek bulunur. Her sorgu köke gitmez: Çözümleyici, önbelleğinde olanı kendisi yanıtlar. Kök sunucular da her adresi bilmez, yalnızca uzantının sunucularına yönlendirir.</p></div></div><div class="spalte"><p class="vermerk">Örnekleme: Yanıtlar canlandırmadır, hiçbir sorgu gönderilmez. Adlar ve adresler, örnekler ve belgeleme için ayrılmış aralıklardan alınmıştır.</p><div class="dns-bild"><svg viewBox="0 0 583 274" width="583" height="274" role="img" font-size="11" aria-label="www.example.org için ad çözümleme akışı, başlangıçta önbellek: Boş. Adım 0 / 8, şimdiye kadarki sorgu: 0."><g class="dns-kopf"><line class="dns-linie" x1="59.9" y1="36" x2="59.9" y2="270"></line><rect class="dns-marke" x="56.9" y="33" width="6" height="6"></rect><text class="dns-name" x="59.9" y="14" text-anchor="middle">Cihazın</text></g><g class="dns-kopf"><line class="dns-linie" x1="175.7" y1="36" x2="175.7" y2="270"></line><rect class="dns-marke" x="172.7" y="33" width="6" height="6"></rect><text class="dns-name" x="175.7" y="14" text-anchor="middle">Çözümleyici</text><text class="dns-speicher" x="175.7" y="28" text-anchor="middle">önbellek boş</text></g><g class="dns-kopf"><line class="dns-linie" x1="291.5" y1="36" x2="291.5" y2="270"></line><rect class="dns-marke" x="288.5" y="33" width="6" height="6"></rect><text class="dns-name" x="291.5" y="14" text-anchor="middle">Kök sunucu</text></g><g class="dns-kopf"><line class="dns-linie" x1="407.3" y1="36" x2="407.3" y2="270"></line><rect class="dns-marke" x="404.3" y="33" width="6" height="6"></rect><text class="dns-name" x="407.3" y="14" text-anchor="middle">.org uzantısı</text><text class="dns-name" x="407.3" y="28" text-anchor="middle">sunucusu</text></g><g class="dns-kopf"><line class="dns-linie" x1="523.1" y1="36" x2="523.1" y2="270"></line><rect class="dns-marke" x="520.1" y="33" width="6" height="6"></rect><text class="dns-name" x="523.1" y="14" text-anchor="middle">Yetkili ad</text><text class="dns-name" x="523.1" y="28" text-anchor="middle">sunucusu</text></g></svg></div><div><div class="zahlen"><div class="betont"><b>0</b><span>Şimdiye kadarki sorgu</span></div><div><b>4</b><span>Bu akıştaki sorgu</span></div><div><b>0 / 8</b><span>Adım</span></div></div></div><div class="dns-schritt" aria-live="polite"><b>Adım 0 / 8</b><p>Henüz hiçbir şey sorulmadı. “Sonraki adım” düğmesine bas.</p></div><section class="tafel"><h2>Sayılarla kök sunucular<small>Tarih 17.11.2026</small></h2><div class="tafel-rumpf dns-root"><div class="zahlen"><div><b>13</b><span>Ad, a'dan m'ye</span></div><div><b>12</b><span>İşletmeci</span></div><div class="betont"><b>2.046</b><span>Dünya genelinde örnek</span></div></div><p class="vermerk">Örnek sayısı sürekli değişir. Tarih: 17.11.2026, işletmecilerin root-servers.org üzerindeki bilgisi. 12 işletmeciden biri 13 addan ikisini yürütür.</p><div class="erklaerung"><h3>ANYCAST: tek adres, çok konum</h3><p>13 adın her birinin arkasında tek bir bilgisayar yoktur. Aynı adres aynı anda birçok konumda sunulur ve ağ, sorguyu bunlardan birine iletir. Hangi konumun yanıt vereceğini haritadaki uzaklık değil, yönlendirmedeki yol belirler.</p></div></div></section></div></div><div class="erklaerung grenze"><h3>Bu gösterimin sınırı</h3><p>Yanıtlar canlandırmadır, gerçek bir sorgu yapılmaz. Adlar örnekler için, adresler belgeleme için ayrılmıştır; .example uzantısı gerçek DNS'te kimseye verilmez. Yalnızca iki uç durum gösterilir: tamamen boş önbellek ve yanıtın zaten hazır olması. İkisinin arasında, çözümleyicinin yolun bir bölümünü zaten bildiği ve daha aşağıdan başladığı durumlar vardır. Kök örneklerinin sayısı anlık bir görüntüdür.</p></div><ul class="quellenliste"><li><a href="https://www.iana.org/domains/root/servers" target="_blank" rel="noopener" lang="en">IANA: Root Servers</a><span> · iana.org · 17.11.2026</span></li><li><a href="https://root-servers.org/" target="_blank" rel="noopener" lang="en">Root Server Technical Operations Association</a><span> · root-servers.org · 17.11.2026</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc1034.txt" target="_blank" rel="noopener" lang="en">RFC 1034: Domain Names, Concepts and Facilities</a><span> · rfc-editor.org · 11.1987</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc4786.txt" target="_blank" rel="noopener" lang="en">RFC 4786: Operation of Anycast Services</a><span> · rfc-editor.org · 12.2006</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc2606.txt" target="_blank" rel="noopener" lang="en">RFC 2606: Reserved Top Level DNS Names</a><span> · rfc-editor.org · 06.1999</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc5737.txt" target="_blank" rel="noopener" lang="en">RFC 5737: IPv4 Address Blocks Reserved for Documentation</a><span> · rfc-editor.org · 01.2010</span></li></ul></div></section></div>
+        <noscript>
+          <p class="hinweis">Diese Seite braucht JavaScript für Navigation und Inhalte. · This site needs JavaScript for navigation and content. · Bu site gezinti ve içerik için JavaScript gerektirir.</p>
+        </noscript>
+      </main>
+      <footer class="fuss" id="fuss"><span>Netz-Atlas · Site sürümü 4</span><nav aria-label="Yasal bilgiler ve iletişim"><a href="datenschutz.html">Gizlilik</a><a href="https://mika-tec.com/impressum.html" target="_blank" rel="noopener">Künye</a><a href="https://mika-tec.com/kontakt.html" target="_blank" rel="noopener">İletişim</a><a href="mailto:info@mika-tec.com?subject=Feedback%20zu%20Netz-Atlas">Geri bildirim</a><a href="https://paypal.me/mikatec" target="_blank" rel="noopener">Bağış</a><a href="https://www.mika-tec.com" lang="de" target="_blank" rel="noopener">MikaTec</a></nav></footer>
+    </div>
+  </div>
+  <script src="../js/texte.js?v=3"></script>
+  <script src="../js/texte-technik-laufzeit.js?v=1"></script>
+  <script src="../js/texte-technik-seekabel.js?v=1"></script>
+  <script src="../js/texte-technik-paketweg.js?v=1"></script>
+  <script src="../js/texte-technik-dns.js?v=1"></script>
+  <script src="../js/texte-technik-bgp.js?v=1"></script>
+  <script src="../js/texte-technik-austausch.js?v=1"></script>
+  <script src="../js/texte-technik-satellit.js?v=1"></script>
+  <script src="../js/texte-technik-inhalte.js?v=1"></script>
+  <script src="../js/texte-technik-glossar.js?v=1"></script>
+  <script src="../js/texte-technik-umwege.js?v=1"></script>
+  <script src="../js/texte-technik-reparatur.js?v=1"></script>
+  <script src="../js/bereiche.js?v=12"></script>
+  <script src="../js/klang.js?v=3"></script>
+  <script src="../js/rahmen.js?v=4"></script>
+  <script src="../js/hilfen.js?v=2"></script>
+  <script src="../daten/rootserver.js?v=1"></script>
+  <script src="../daten/glossar.js?v=1"></script>
+  <script src="../js/technik-laufzeit.js?v=1"></script>
+  <script src="../js/technik-seekabel.js?v=1"></script>
+  <script src="../js/technik-paketweg.js?v=1"></script>
+  <script src="../js/technik-dns.js?v=1"></script>
+  <script src="../js/technik-bgp.js?v=1"></script>
+  <script src="../js/technik-austausch.js?v=2"></script>
+  <script src="../js/technik-satellit.js?v=2"></script>
+  <script src="../js/technik-inhalte.js?v=2"></script>
+  <script src="../js/technik-glossar.js?v=1"></script>
+  <script src="../js/technik-umwege.js?v=1"></script>
+  <script src="../js/technik-reparatur.js?v=1"></script>
+  <script src="../js/reiter.js?v=3"></script>
+
+
+</body></html>

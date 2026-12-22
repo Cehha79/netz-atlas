@@ -18,6 +18,7 @@
 
     function profilBauen() {
       const k = nachKennung.get(aktiv);
+      if (H.adressWahl("ixp") === aktiv) window.Rahmen.eintragNennen(k.name, L(k.stadt) + ", " + H.landName(k.land), L(k.text));
       const kopf = el("div", "profil-kopf");
       const ort = el("span", "profil-status", L(k.stadt) + " · " + H.landName(k.land));
       kopf.append(H.eigenname("h3", k.name), ort);
@@ -37,24 +38,24 @@
 
     function waehlen(id, vonHand) {
       aktiv = id;
-      for (const knopf of liste.querySelectorAll("button")) knopf.setAttribute("aria-pressed", String(knopf.dataset.id === id));
+      if (vonHand) H.adresseSetzen("ixp", id);
+      for (const knopf of liste.querySelectorAll("a")) {
+        if (knopf.dataset.id === id) knopf.setAttribute("aria-current", "true");
+        else knopf.removeAttribute("aria-current");
+      }
       profilBauen();
       const k = nachKennung.get(id);
       karte.setzen({ auswahl: { art: "knoten", id } });
       if (!vonHand) return;
       karte.zielen(k.lon, k.lat, 3);
       Klang.doppelton();
-      H.adresseSetzen("ixp", id);
     }
 
     for (const k of [...knoten].sort((a, b) => a.name.localeCompare(b.name))) {
       const punkt = el("li");
-      const knopf = el("button", "verz-eintrag");
-      knopf.type = "button";
+      const knopf = H.eintragsverweis("verz-eintrag", "knoten.html#ixp=" + k.id, k.id === aktiv, () => waehlen(k.id, true));
       knopf.dataset.id = k.id;
-      knopf.setAttribute("aria-pressed", String(k.id === aktiv));
       knopf.append(H.eigenname("b", k.name), el("small", "", L(k.stadt)));
-      knopf.addEventListener("click", () => waehlen(k.id, true));
       punkt.append(knopf);
       liste.append(punkt);
     }

@@ -371,7 +371,33 @@ if (datenschutz) {
 }
 
 // ---------- Ergebnis ----------
-const teile = [bereiche.length + " Bereiche", nebenseiten.length + " Nebenseite", fertig + " von " + bausteine + " Bausteinen fertig", Object.keys(texte).length + " Texte der Oberfläche in " + (textdateien.length + 1) + " Dateien"];
+
+// ---------- Gebaute Fassung in docs/ ----------
+// Jeder Verweis auf eine eigene Seite oder Datei muss ein Ziel haben, und docs/ muss zu den Quellen passen.
+let gebauteSeiten = 0;
+if (!gibt("docs")) hinweise.push("docs/ fehlt; node werkzeuge/bauen.mjs baut die Fassung zur Veröffentlichung");
+else {
+  for (const s of sprachen) {
+    for (const name of fs.readdirSync(path.join(wurzel, "docs", s)).filter(n => n.endsWith(".html"))) {
+      const ort = "docs/" + s + "/" + name;
+      const seite = lesen(ort);
+      gebauteSeiten++;
+      for (const pflicht of ['rel="canonical"', 'hreflang="x-default"', 'property="og:image"', 'data-sprache="' + s + '"']) if (!seite.includes(pflicht)) melden(ort + ": " + pflicht + " fehlt");
+      for (const [, ziel] of seite.matchAll(/(?:href|src)="([^"#?]+)[^"]*"/g)) {
+        if (/^(https?:|mailto:|data:)/.test(ziel)) continue;
+        if (!gibt(path.join("docs", s, ziel))) melden(ort + ": Verweis ohne Ziel: " + ziel);
+      }
+    }
+  }
+  for (const ordner of ["css", "js", "daten", "vendor"]) {
+    for (const name of fs.readdirSync(path.join(wurzel, ordner)).filter(n => /\.(js|css)$/.test(n))) {
+      const kopie = "docs/" + ordner + "/" + name;
+      if (!gibt(kopie) || lesen(kopie) !== lesen(ordner + "/" + name)) melden(kopie + ": weicht von der Quelle ab; node werkzeuge/bauen.mjs ausführen");
+    }
+  }
+}
+
+const teile = [gebauteSeiten + " gebaute Seiten", bereiche.length + " Bereiche", nebenseiten.length + " Nebenseite", fertig + " von " + bausteine + " Bausteinen fertig", Object.keys(texte).length + " Texte der Oberfläche in " + (textdateien.length + 1) + " Dateien"];
 for (const [name, zahl] of Object.entries(umfang)) teile.push(zahl + " " + name);
 console.log("Geprüft: " + teile.join(", ") + ", drei Sprachen.");
 for (const h of hinweise) console.log("Hinweis: " + h);

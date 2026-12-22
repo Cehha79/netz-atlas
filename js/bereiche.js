@@ -1,7 +1,7 @@
 // Die acht Bereiche der Website mit ihren Bausteinen, in Deutsch, Englisch und Türkisch.
 // Aus dieser einen Liste entstehen die Navigation, die Seitentitel und die Reiter.
-// gruppe: Abschnitt der Seitenleiste (Reihenfolge in NETZ_LEISTENGRUPPEN). umfang: Zahl in der Leiste, wo sie nicht
-// die Zahl der Bausteine ist; werkzeuge/pruefen.js gleicht sie mit den Daten ab.
+// gruppe: Abschnitt der Seitenleiste (Reihenfolge in NETZ_LEISTENGRUPPEN). umfang: Zahl in der Leiste, nur wo es
+// einen Bestand gibt (Kabel, Knoten, Störfälle); werkzeuge/pruefen.js gleicht sie mit den Daten ab.
 // stand: "geplant" oder "fertig". Bausteine mit einer id stehen auf ihrer Seite als Reiter.
 window.NETZ_LEISTENGRUPPEN = ["ueberblick", "nachschlagen", "verstehen"];
 

@@ -80,7 +80,7 @@
         for (const f of hier) {
           const li = el("li", "land-zeile");
           const a = el("a", "", f.name);
-          a.href = "stoerfaelle.html#faelle=" + f.id;
+          a.href = window.Rahmen.adresseVon("stoerfaelle.html#faelle=" + f.id);
           const fall = vorfaelle.get(f.id);
           li.append(a, el("small", "", (fall ? H.datumText(fall.datum) + " · " : "") + L(f.notiz)));
           liste.append(li);

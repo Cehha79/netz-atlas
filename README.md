@@ -117,7 +117,8 @@ netz-atlas/
 ├── daten/               ← die Datendateien
 ├── data/countries-110m.geojson   ← Geodaten von Natural Earth, Quelle für daten/land.js
 ├── vendor/              ← globe.gl für den Globus, lokal, mit Lizenztexten
-├── werkzeuge/           ← Prüf- und Pflegeskripte
+├── docs/                ← gebaute Fassung, die GitHub Pages ausliefert, je Sprache ein Ordner
+├── werkzeuge/           ← Bau-, Prüf- und Pflegeskripte
 ├── assets/ansichten/    ← Bildschirmfotos für dieses README
 └── .nojekyll            ← GitHub Pages liefert die Dateien unverändert aus
 ```
@@ -153,6 +154,8 @@ die Website selbst braucht beides nicht.
 | Befehl | Was er tut |
 |---|---|
 | `node werkzeuge/pruefen.js` | prüft Gerüst und Daten: drei Sprachen vollständig, Quellen und Datumsangaben vorhanden, Versionszähler auf allen Seiten gleich, benutzte Textschlüssel vorhanden |
+| `node werkzeuge/bauen.mjs` | baut `docs/`: jede Seite, jedes Kabel, jeder Knoten und jeder Störfall als fertiges HTML in drei Sprachen, dazu Sitemap (braucht Google Chrome) |
+| `node werkzeuge/seiten-pruefen.mjs` | prüft Ansichten der gebauten Fassung am Rechner und in Handy-Breite |
 | `node werkzeuge/links.js` | ruft jede Webadresse aus den Datendateien einmal ab und meldet tote Verweise |
 | `python3 werkzeuge/land-bauen.py` | erzeugt `daten/land.js` aus den Geodaten von Natural Earth |
 | `python3 -I werkzeuge/tiefen-bauen.py <Ordner>` | erzeugt `daten/tiefen.js` (Meerestiefen, Natural Earth, gemeinfrei); Adressen der Quelldateien im Skript |
@@ -160,12 +163,12 @@ die Website selbst braucht beides nicht.
 | `node werkzeuge/wikidata-abgleich.js` | vergleicht Länge und Jahre der Kabel mit Wikidata (CC0) und meldet Abweichungen, ändert nichts |
 
 Nach jeder Änderung an einer Datei in `css/`, `js/` oder `daten/` wird deren `?v=` auf allen Seiten
-hochgezählt, die sie einbinden; sonst zeigt der Browser den alten Stand. Der Prüfrhythmus steht auf
+hochgezählt, die sie einbinden, und `docs/` neu gebaut; sonst zeigt der Browser den alten Stand. Der Prüfrhythmus steht auf
 der Seite Methodik unter „Pflege“.
 
 ## Veröffentlichung
 
-Auslieferung über **GitHub Pages** aus dem Hauptzweig. Die Website ist unter
+Auslieferung über **GitHub Pages** aus dem Ordner `docs/` des Hauptzweigs. Die Website ist unter
 [cehha79.github.io/netz-atlas](https://cehha79.github.io/netz-atlas/) erreichbar.
 
 ## Lizenzen und Rechte

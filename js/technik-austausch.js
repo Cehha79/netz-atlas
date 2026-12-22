@@ -147,7 +147,7 @@
       link.lang = "en";
       angabe.append(link);
       const zeile = el("div", "aus-eintrag");
-      zeile.append(H.balken(eintrag.name, H.zahlText(eintrag.wert, 2) + " Tbit/s", eintrag.wert / groesster, eintrag.summe ? "var(--blau)" : ""), angabe);
+      zeile.append(H.balken(eintrag.name, H.zahlText(eintrag.wert, 2) + " Tbit/s", eintrag.wert / groesster, eintrag.summe ? "var(--violett)" : ""), angabe);
       block.append(zeile);
     }
     block.append(H.vermerk(T("aus.spitzenVermerk")));

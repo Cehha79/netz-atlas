@@ -45,8 +45,8 @@
   --violett: #9887ef;
   --rot: #eb6263;
 
-  /* Farbe des Bereichs; Abschnitt 4 setzt sie je Seite */
-  --f: var(--tinte);
+  /* Akzentfarbe: Blau für alle Bereiche; Kabel, Störfälle und Steine setzen hier die Farbe ihres Meeres oder ihrer Art */
+  --f: var(--blau);
 
   /* Schriftarten: gewöhnliche Schrift für alles, Festbreite nur für Zahlen */
   --schrift: Inter, "Helvetica Neue", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -58,7 +58,7 @@
   --g-lese: 17px;
   --g-titel-3: 20px;
   --g-titel-2: 28px;
-  --g-titel-1: clamp(34px, 4.2vw, 56px);
+  --g-titel-1: clamp(28px, 2.8vw, 42px);
   --g-kennzahl: 40px;
 
   /* Abstände */
@@ -232,21 +232,13 @@ a {
 /* ---------- 3. Schrift ---------- */
 
 h1 {
-  max-width: 22ch;
   overflow-wrap: break-word;
+  text-wrap: balance;
   margin: var(--a3) 0 var(--a2);
   font-size: var(--g-titel-1);
   font-weight: 750;
   line-height: 1.04;
   letter-spacing: -0.03em;
-}
-
-/* Das betonte Wort der Überschrift trägt den Farbverlauf der Schichten. */
-h1 span {
-  background: linear-gradient(90deg, var(--blau), var(--tuerkis) 30%, var(--gelb) 55%, var(--pink) 78%, var(--violett));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 h2 {
@@ -295,49 +287,14 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- 4. Farbe des Bereichs ---------- */
+/* ---------- 4. Akzentfarbe ---------- */
 
-/* Die Kennung steht am body jeder Seite; js/rahmen.js setzt sie zusätzlich am html-Element,
-   damit Skripte die Farbe über Rahmen.farbe("f") lesen können. */
+/* Blau für alle Bereiche. Die Kennung steht am body jeder Seite; js/rahmen.js setzt sie zusätzlich am
+   html-Element, damit Skripte die Farbe über Rahmen.farbe("f") lesen können. Die übrigen Farben stehen nur für
+   Meere und Arten von Störfällen und zum Unterscheiden in Schaubildern. */
 
-[data-bereich="start"] {
-  --f: var(--tinte);
-}
-
-[data-bereich="stoerfaelle"] {
-  --f: var(--rot);
-}
-
-[data-bereich="live"] {
-  --f: var(--orange);
-}
-
-[data-bereich="atlas"] {
+[data-bereich] {
   --f: var(--blau);
-}
-
-[data-bereich="kabel"] {
-  --f: var(--tuerkis);
-}
-
-[data-bereich="knoten"] {
-  --f: var(--gelb);
-}
-
-[data-bereich="technik"] {
-  --f: var(--pink);
-}
-
-[data-bereich="methodik"] {
-  --f: var(--violett);
-}
-
-[data-bereich="recht"] {
-  --f: var(--gruen);
-}
-
-[data-bereich="datenschutz"] {
-  --f: var(--tinte-2);
 }
 
 /* ---------- 5. Seitenleiste ---------- */
@@ -426,12 +383,16 @@ a.marke i b:nth-child(4) {
   color: var(--tinte);
 }
 
-/* Punkt in der Farbe des Bereichs; jede Zeile setzt ihr eigenes --f */
+/* Punkt: grau, beim gezeigten Bereich in der Akzentfarbe */
 .gruppe a .punkt {
   flex: none;
   width: 10px;
   height: 10px;
   border-radius: 3px;
+  background: var(--rand-stark);
+}
+
+.gruppe a[aria-current] .punkt {
   background: var(--f);
 }
 
@@ -1146,6 +1107,7 @@ select.feld option,
 
 /* ---------- 12. Stein: farbige Fläche des Mosaiks ---------- */
 
+/* Glatte, abgedunkelte Farbe mit weißer Schrift, in beiden Themen gleich */
 .stein {
   position: relative;
   display: flex;
@@ -1155,24 +1117,13 @@ select.feld option,
   padding: var(--a2) 10px;
   border: 0;
   border-radius: var(--rund-1);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--f) 78%, #fff) 0%, var(--f) 38%, color-mix(in srgb, var(--f) 80%, #000) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  background: color-mix(in srgb, var(--f) 65%, #000);
   font-size: 13.5px;
   font-weight: 650;
   line-height: 1.18;
   text-align: left;
-  color: var(--dunkel);
+  color: #fff;
   transition: opacity var(--dauer-2), transform var(--dauer-2) var(--kurve), filter var(--dauer-2);
-}
-
-/* Lichtkante von links oben */
-.stein::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(105deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 32%);
-  pointer-events: none;
 }
 
 .stein span {
@@ -1968,11 +1919,6 @@ textarea.eingabe:focus {
   grid-column: 1;
 }
 
-[data-bereich="start"] .titel h1 {
-  max-width: none;
-  font-size: clamp(32px, 3.6vw, 52px);
-}
-
 [data-bereich="start"] .titel .kennzahlen {
   grid-column: 2;
   grid-row: 1 / 3;
@@ -2341,6 +2287,8 @@ a.tafel time {
   border-radius: var(--rund-1);
   background: none;
   text-align: left;
+  text-decoration: none;
+  color: var(--tinte);
   transition: background var(--dauer-1);
 }
 
@@ -2358,7 +2306,8 @@ a.tafel time {
   background: var(--flaeche);
 }
 
-.verz-eintrag[aria-pressed="true"] {
+.verz-eintrag[aria-pressed="true"],
+.verz-eintrag[aria-current] {
   background: var(--flaeche-2);
   box-shadow: inset 3px 0 0 var(--f);
 }
@@ -3429,6 +3378,14 @@ a.tafel time {
 
 /* ---------- 20. Schmale Ansichten: Leiste unten, eine Zeile, zum Wischen ---------- */
 
+/* Am Rechner stehen die Bausteine in der Leiste links; die Reiter braucht nur die schmale Ansicht, deren Leiste
+   keine Unterpunkte zeigt. */
+@media (min-width: 901px) {
+  .reiter {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
   :root {
     --g-titel-1: 30px;
@@ -4006,11 +3963,23 @@ a.tafel time {
   border: 0;
   background: transparent;
   text-align: left;
+  text-decoration: none;
   color: var(--f);
 }
 
 .tabellenknopf:hover {
   text-decoration: underline;
+}
+
+.vergleich a.tabellenknopf {
+  color: var(--f);
+}
+
+/* Umschalter über einer Karte oder einem Regler: Abstand zum Teil darunter */
+.umschalter + .atlas-seite,
+.umschalter + .regler,
+.umschalter + .sk-buehne {
+  margin-top: var(--a3);
 }
 
 .vergleich.faelle th:nth-child(1),
@@ -4504,8 +4473,8 @@ h4.klein {
 }
 
 .sk-f-kern {
-  fill: var(--blau);
-  background: var(--blau);
+  fill: var(--violett);
+  background: var(--violett);
 }
 
 .sk-f-mantel {
@@ -4727,7 +4696,7 @@ h4.klein {
 
 .pw-welle {
   fill: none;
-  stroke: var(--blau);
+  stroke: var(--tuerkis);
   stroke-width: 1.2;
 }
 
@@ -5463,7 +5432,7 @@ h4.klein {
 }
 
 .aus-legende i.summe {
-  background: var(--blau);
+  background: var(--violett);
 }
 
 .aus-eintrag {

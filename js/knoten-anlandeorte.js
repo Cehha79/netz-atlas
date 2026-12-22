@@ -42,7 +42,7 @@
       kopf.append(H.eigenname("h3", o.name), el("span", "profil-status", H.landName(o.land)));
       const zeilen = o.kabel.map(id => kabelNach.get(id)).sort((a, b) => a.name.localeCompare(b.name)).map(k => {
         const link = H.eigenname("a", k.name);
-        link.href = "kabel.html#" + k.id;
+        link.href = window.Rahmen.adresseVon("kabel.html#" + k.id);
         return { zellen: [link, k.inBetrieb ? String(k.inBetrieb).slice(0, 4) : "–", k.status === "betrieb" ? T("karte.betrieb") : k.status === "geplant" ? T("karte.geplant") : T("karte.stillgelegt")] };
       });
       const abschnitt = el("div", "profil-abschnitt");

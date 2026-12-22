@@ -82,7 +82,7 @@
       const kabelZeilen = [...d.kabel].sort((a, b) => (a.status === "betrieb" ? 0 : 1) - (b.status === "betrieb" ? 0 : 1) || a.name.localeCompare(b.name)).map(k => {
         const li = el("li");
         const a = el("a", "land-kabel");
-        a.href = "kabel.html#" + k.id;
+        a.href = window.Rahmen.adresseVon("kabel.html#" + k.id);
         a.style.setProperty("--f", farbeVon(k.gebiet));
         a.append(el("i"), H.eigenname("b", k.name), el("small", "", (k.inBetrieb ? String(k.inBetrieb).slice(0, 4) : "–") + (k.status !== "betrieb" ? " · " + (k.status === "geplant" ? T("karte.geplant") : T("karte.stillgelegt")) : "")));
         li.append(a);
@@ -96,7 +96,7 @@
       const knotenZeilen = d.knoten.map(k => {
         const li = el("li", "land-zeile");
         const a = el("a");
-        a.href = "knoten.html#ixp=" + k.id;
+        a.href = window.Rahmen.adresseVon("knoten.html#ixp=" + k.id);
         a.append(H.eigenname("span", k.name));
         li.append(a, el("small", "", L(k.stadt)));
         return li;
@@ -104,7 +104,7 @@
       const fallZeilen = d.faelle.map(f => {
         const li = el("li", "land-zeile");
         const a = el("a", "", L(f.titel));
-        a.href = "stoerfaelle.html#faelle=" + f.id;
+        a.href = window.Rahmen.adresseVon("stoerfaelle.html#faelle=" + f.id);
         li.append(a, el("small", "", H.datumText(f.datum)));
         return li;
       });
@@ -161,8 +161,8 @@
     mitte.append(kartenPlatz, listenPlatz);
     ziel.replaceChildren(oben, kopfPlatz, mitte, inselnBauen(), H.grenze(T("lnd.grenze")));
     karte = window.Karte.bauen(kartenPlatz, { kabel: [], knoten: [], hoch: 0.8, beiWahl: (art, id) => {
-      if (art === "kabel") window.location.href = "kabel.html#" + id;
-      if (art === "knoten") window.location.href = "knoten.html#ixp=" + id;
+      if (art === "kabel") window.location.href = window.Rahmen.adresseVon("kabel.html#" + id);
+      if (art === "knoten") window.location.href = window.Rahmen.adresseVon("knoten.html#ixp=" + id);
     } });
     zeigen(false);
   }

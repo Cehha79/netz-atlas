@@ -29,13 +29,13 @@ window.Atlas = (() => {
         { wert: String(eintrag.orte.length + (eintrag.weitereOrte || 0)), name: T("kab.orte") }
       ]));
       const link = el("a", "knopf", T("atl.zumProfil"));
-      link.href = "kabel.html#" + eintrag.id;
+      link.href = window.Rahmen.adresseVon("kabel.html#" + eintrag.id);
       teile.push(link);
     } else if (auswahl.art === "knoten") {
       kopf.append(H.eigenname("h3", eintrag.name), el("span", "profil-status", T("karte.knoten")));
       teile.push(el("p", "profil-text", L(eintrag.text)));
       const link = el("a", "knopf", T("atl.zumProfil"));
-      link.href = "knoten.html#ixp=" + eintrag.id;
+      link.href = window.Rahmen.adresseVon("knoten.html#ixp=" + eintrag.id);
       teile.push(link);
     } else {
       kopf.append(H.eigenname("h3", eintrag.name), el("span", "profil-status", T("karte.ort") + " · " + H.landName(eintrag.land)));
@@ -43,13 +43,13 @@ window.Atlas = (() => {
       for (const id of eintrag.kabel) {
         const punkt = el("li");
         const link = H.eigenname("a", finden.kabel.get(id).name);
-        link.href = "kabel.html#" + id;
+        link.href = window.Rahmen.adresseVon("kabel.html#" + id);
         punkt.append(link);
         liste.append(punkt);
       }
       teile.push(el("p", "profil-notiz", T("atl.kabelHier") + ":"), liste);
       const link = el("a", "knopf", T("atl.zumProfil"));
-      link.href = "knoten.html#anlandeorte=" + eintrag.id;
+      link.href = window.Rahmen.adresseVon("knoten.html#anlandeorte=" + eintrag.id);
       teile.push(link);
     }
     kasten.append(...teile);

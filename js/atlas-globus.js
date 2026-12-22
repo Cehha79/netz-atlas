@@ -19,7 +19,7 @@
     if (!laedt) {
       laedt = new Promise((erfuellt, gescheitert) => {
         const skript = document.createElement("script");
-        skript.src = "vendor/globe.gl.min.js";
+        skript.src = window.Rahmen.wurzel + "vendor/globe.gl.min.js";
         skript.onload = erfuellt;
         skript.onerror = gescheitert;
         document.head.append(skript);

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-bereich="technik" class="ruhig" data-sprache="en" data-auswahl="dns"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="site-version" content="4">
+  <meta name="description" content="Name resolution: How a name becomes an address. How data travels around the world, shown in diagrams you operate yourself.">
+  <title>Name resolution · Technology · Netz-Atlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%23050b12%27/%3E%3Cpath d=%27M5 27 Q20 6 35 27%27 fill=%27none%27 stroke=%27%23338ced%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M5 27 Q20 16 35 27%27 fill=%27none%27 stroke=%27%2300a888%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%275%27 cy=%2727%27 r=%273.5%27 fill=%27%23fff6dd%27/%3E%3Ccircle cx=%2735%27 cy=%2727%27 r=%273.5%27 fill=%27%23fff6dd%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/mosaik.css?v=21">
+  <link rel="canonical" href="https://cehha79.github.io/netz-atlas/en/technik-dns.html">
+  <link rel="alternate" hreflang="en" href="https://cehha79.github.io/netz-atlas/en/technik-dns.html">
+  <link rel="alternate" hreflang="de" href="https://cehha79.github.io/netz-atlas/de/technik-dns.html">
+  <link rel="alternate" hreflang="tr" href="https://cehha79.github.io/netz-atlas/tr/technik-dns.html">
+  <link rel="alternate" hreflang="x-default" href="https://cehha79.github.io/netz-atlas/en/technik-dns.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Netz-Atlas">
+  <meta property="og:title" content="Name resolution · Technology · Netz-Atlas">
+  <meta property="og:description" content="Name resolution: How a name becomes an address. How data travels around the world, shown in diagrams you operate yourself.">
+  <meta property="og:url" content="https://cehha79.github.io/netz-atlas/en/technik-dns.html">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://cehha79.github.io/netz-atlas/assets/vorschau-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#050b12">
+</head>
+<body data-bereich="technik"><a class="sprung" href="#inhalt">Skip to content</a>
+  <div class="seite">
+    <aside class="leiste" id="leiste" aria-label="Site navigation"><a class="marke" href="index.html"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Netz-Atlas</span></a><nav class="gruppe" aria-label="Overview"><p class="gruppe-titel">Overview</p><a href="index.html" data-bereich="start"><i class="punkt"></i><span>Network of light</span><em>63</em></a><a href="live.html" data-bereich="live"><i class="punkt"></i><span>Live</span></a><a href="stoerfaelle.html" data-bereich="stoerfaelle"><i class="punkt"></i><span>Incidents</span><em>35</em></a></nav><nav class="gruppe" aria-label="Reference"><p class="gruppe-titel">Reference</p><a href="atlas.html" data-bereich="atlas"><i class="punkt"></i><span>Atlas</span></a><a href="kabel.html" data-bereich="kabel"><i class="punkt"></i><span>Cables</span><em>63</em></a><a href="knoten.html" data-bereich="knoten"><i class="punkt"></i><span>Exchanges</span><em>21</em></a></nav><nav class="gruppe" aria-label="Understand"><p class="gruppe-titel">Understand</p><a href="technik.html" data-bereich="technik" aria-current="page"><i class="punkt"></i><span>Technology</span></a><div class="unter"><a href="technik.html#laufzeit" data-baustein="laufzeit">Latency</a><a href="technik.html#seekabel" data-baustein="seekabel">Submarine cable</a><a href="technik.html#paketweg" data-baustein="paketweg">Packet path</a><a href="technik.html#dns" data-baustein="dns" aria-current="true">Name resolution</a><a href="technik.html#bgp" data-baustein="bgp">Routing</a><a href="technik.html#austausch" data-baustein="austausch">Exchange point</a><a href="technik.html#satellit" data-baustein="satellit">Satellite</a><a href="technik.html#umwege" data-baustein="umwege">Detours</a><a href="technik.html#reparatur" data-baustein="reparatur">Repair and life cycle</a><a href="technik.html#inhalte" data-baustein="inhalte">Content nearby</a><a href="technik.html#glossar" data-baustein="glossar">Glossary</a></div><a href="recht.html" data-bereich="recht"><i class="punkt"></i><span>Protection and law</span></a><a href="methodik.html" data-bereich="methodik"><i class="punkt"></i><span>Method</span></a></nav><div class="leiste-fuss">A project by MikaTec</div></aside>
+    <div class="rahmen">
+      <header class="kopf" id="kopf"><div class="pfad">Netz-Atlas · <b>Technology</b></div><div class="schalter"><div class="sprachwahl" role="group" aria-label="Language"><button type="button" lang="de" aria-pressed="false">DE</button><button type="button" lang="en" aria-pressed="true">EN</button><button type="button" lang="tr" aria-pressed="false">TR</button></div><button type="button" aria-pressed="false">Sound off</button><button type="button" aria-pressed="false">Motion off</button></div></header>
+      <main class="inhalt" id="inhalt" tabindex="-1">
+        <section class="titel">
+          <h1 id="seitentitel">Technology <span>hands-on</span></h1>
+          <p class="vorspann" id="seitentext">How data travels around the world, shown in diagrams you operate yourself.</p>
+        </section>
+        <div class="stapel" id="technik"><div class="reiter" role="group" aria-label="Building blocks of this page"><button type="button" aria-pressed="false">Latency</button><button type="button" aria-pressed="false">Submarine cable</button><button type="button" aria-pressed="false">Packet path</button><button type="button" aria-pressed="true">Name resolution</button><button type="button" aria-pressed="false">Routing</button><button type="button" aria-pressed="false">Exchange point</button><button type="button" aria-pressed="false">Satellite</button><button type="button" aria-pressed="false">Detours</button><button type="button" aria-pressed="false">Repair and life cycle</button><button type="button" aria-pressed="false">Content nearby</button><button type="button" aria-pressed="false">Glossary</button></div><section class="tafel"><h2>Name resolution<small>How a name becomes an address</small></h2><div class="schaubild-rumpf"><div class="zwei"><div class="spalte"><div class="eingabe"><label for="feld-1">Example name</label><select id="feld-1" lang="en"><option value="org">www.example.org</option><option value="example">beispiel.example</option><option value="net">mail.example.net</option></select></div><div class="eingabe"><span class="dns-beschriftung">Resolver cache at the start</span><div class="umschalter" role="group" aria-label="Resolver cache at the start"><button type="button" aria-pressed="true">Empty</button><button type="button" aria-pressed="false">Filled</button></div></div><div class="dns-knoepfe" role="group" aria-label="Control the sequence"><button class="knopf" type="button">Next step</button><button class="knopf" type="button" disabled="">Start over</button></div><div class="erklaerung"><h3>What name resolution is for</h3><p>Computers reach each other via numeric addresses. The DNS is the directory that supplies the address for a name. A resolver does this job for you.</p></div><div class="erklaerung"><h3>The cache</h3><p>The resolver may keep an answer for a period set by the administrator of the name (TTL). While it lasts, the resolver answers the same question from its cache. This saves time and takes load off the other servers.</p></div><div class="erklaerung"><h3>Common misconceptions</h3><p>There are not just 13 root computers: 13 is the number of names, with 2,046 instances behind them worldwide. Not every query goes to the root: what the resolver has in its cache it answers itself. And the root servers do not know every address, they only refer to the servers for the ending.</p></div></div><div class="spalte"><p class="vermerk">Illustration: the answers are staged, nothing is queried. Names and addresses come from ranges reserved for examples and documentation.</p><div class="dns-bild"><svg viewBox="0 0 583 274" width="583" height="274" role="img" font-size="11" aria-label="Sequence of name resolution for www.example.org, cache at the start: Empty. Step 0 of 8, queries so far: 0."><g class="dns-kopf"><line class="dns-linie" x1="59.9" y1="36" x2="59.9" y2="270"></line><rect class="dns-marke" x="56.9" y="33" width="6" height="6"></rect><text class="dns-name" x="59.9" y="14" text-anchor="middle">Your device</text></g><g class="dns-kopf"><line class="dns-linie" x1="175.7" y1="36" x2="175.7" y2="270"></line><rect class="dns-marke" x="172.7" y="33" width="6" height="6"></rect><text class="dns-name" x="175.7" y="14" text-anchor="middle">Resolver</text><text class="dns-speicher" x="175.7" y="28" text-anchor="middle">cache empty</text></g><g class="dns-kopf"><line class="dns-linie" x1="291.5" y1="36" x2="291.5" y2="270"></line><rect class="dns-marke" x="288.5" y="33" width="6" height="6"></rect><text class="dns-name" x="291.5" y="14" text-anchor="middle">Root server</text></g><g class="dns-kopf"><line class="dns-linie" x1="407.3" y1="36" x2="407.3" y2="270"></line><rect class="dns-marke" x="404.3" y="33" width="6" height="6"></rect><text class="dns-name" x="407.3" y="14" text-anchor="middle">Server for .org</text></g><g class="dns-kopf"><line class="dns-linie" x1="523.1" y1="36" x2="523.1" y2="270"></line><rect class="dns-marke" x="520.1" y="33" width="6" height="6"></rect><text class="dns-name" x="523.1" y="14" text-anchor="middle">Authoritative</text><text class="dns-name" x="523.1" y="28" text-anchor="middle">name server</text></g></svg></div><div><div class="zahlen"><div class="betont"><b>0</b><span>Queries so far</span></div><div><b>4</b><span>Queries in this sequence</span></div><div><b>0 / 8</b><span>Step</span></div></div></div><div class="dns-schritt" aria-live="polite"><b>Step 0 of 8</b><p>Nothing has been asked yet. Press “Next step”.</p></div><section class="tafel"><h2>Root servers in numbers<small>As of 17/11/2026</small></h2><div class="tafel-rumpf dns-root"><div class="zahlen"><div><b>13</b><span>Names, a to m</span></div><div><b>12</b><span>Operators</span></div><div class="betont"><b>2,046</b><span>Instances worldwide</span></div></div><p class="vermerk">The number of instances changes all the time. As of 17/11/2026, as stated by the operators on root-servers.org. One of the 12 operators runs two of the 13 names.</p><div class="erklaerung"><h3>Anycast: one address, many locations</h3><p>Behind each of the 13 names there is not one single computer. The same address is offered at many locations at once, and the network routes a query to one of them. Which location answers is decided by the routing path, not by the distance on the map.</p></div></div></section></div></div><div class="erklaerung grenze"><h3>Limits of this illustration</h3><p>The answers are staged, no real query takes place. The names are reserved for examples, the addresses for documentation; the ending .example is not assigned in the real DNS. Only two extreme cases are shown: a completely empty cache and an answer that is already there. In between lie cases in which the resolver already knows part of the way and starts further down. The number of root instances is a snapshot.</p></div><ul class="quellenliste"><li><a href="https://www.iana.org/domains/root/servers" target="_blank" rel="noopener" lang="en">IANA: Root Servers</a><span> · iana.org · 17/11/2026</span></li><li><a href="https://root-servers.org/" target="_blank" rel="noopener" lang="en">Root Server Technical Operations Association</a><span> · root-servers.org · 17/11/2026</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc1034.txt" target="_blank" rel="noopener" lang="en">RFC 1034: Domain Names, Concepts and Facilities</a><span> · rfc-editor.org · 11/1987</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc4786.txt" target="_blank" rel="noopener" lang="en">RFC 4786: Operation of Anycast Services</a><span> · rfc-editor.org · 12/2006</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc2606.txt" target="_blank" rel="noopener" lang="en">RFC 2606: Reserved Top Level DNS Names</a><span> · rfc-editor.org · 06/1999</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc5737.txt" target="_blank" rel="noopener" lang="en">RFC 5737: IPv4 Address Blocks Reserved for Documentation</a><span> · rfc-editor.org · 01/2010</span></li></ul></div></section></div>
+        <noscript>
+          <p class="hinweis">Diese Seite braucht JavaScript für Navigation und Inhalte. · This site needs JavaScript for navigation and content. · Bu site gezinti ve içerik için JavaScript gerektirir.</p>
+        </noscript>
+      </main>
+      <footer class="fuss" id="fuss"><span>Netz-Atlas · Site version 4</span><nav aria-label="Legal and contact"><a href="datenschutz.html">Privacy</a><a href="https://mika-tec.com/impressum.html" target="_blank" rel="noopener">Legal notice</a><a href="https://mika-tec.com/kontakt.html" target="_blank" rel="noopener">Contact</a><a href="mailto:info@mika-tec.com?subject=Feedback%20zu%20Netz-Atlas">Feedback</a><a href="https://paypal.me/mikatec" target="_blank" rel="noopener">Donate</a><a href="https://www.mika-tec.com" lang="de" target="_blank" rel="noopener">MikaTec</a></nav></footer>
+    </div>
+  </div>
+  <script src="../js/texte.js?v=3"></script>
+  <script src="../js/texte-technik-laufzeit.js?v=1"></script>
+  <script src="../js/texte-technik-seekabel.js?v=1"></script>
+  <script src="../js/texte-technik-paketweg.js?v=1"></script>
+  <script src="../js/texte-technik-dns.js?v=1"></script>
+  <script src="../js/texte-technik-bgp.js?v=1"></script>
+  <script src="../js/texte-technik-austausch.js?v=1"></script>
+  <script src="../js/texte-technik-satellit.js?v=1"></script>
+  <script src="../js/texte-technik-inhalte.js?v=1"></script>
+  <script src="../js/texte-technik-glossar.js?v=1"></script>
+  <script src="../js/texte-technik-umwege.js?v=1"></script>
+  <script src="../js/texte-technik-reparatur.js?v=1"></script>
+  <script src="../js/bereiche.js?v=12"></script>
+  <script src="../js/klang.js?v=3"></script>
+  <script src="../js/rahmen.js?v=4"></script>
+  <script src="../js/hilfen.js?v=2"></script>
+  <script src="../daten/rootserver.js?v=1"></script>
+  <script src="../daten/glossar.js?v=1"></script>
+  <script src="../js/technik-laufzeit.js?v=1"></script>
+  <script src="../js/technik-seekabel.js?v=1"></script>
+  <script src="../js/technik-paketweg.js?v=1"></script>
+  <script src="../js/technik-dns.js?v=1"></script>
+  <script src="../js/technik-bgp.js?v=1"></script>
+  <script src="../js/technik-austausch.js?v=2"></script>
+  <script src="../js/technik-satellit.js?v=2"></script>
+  <script src="../js/technik-inhalte.js?v=2"></script>
+  <script src="../js/technik-glossar.js?v=1"></script>
+  <script src="../js/technik-umwege.js?v=1"></script>
+  <script src="../js/technik-reparatur.js?v=1"></script>
+  <script src="../js/reiter.js?v=3"></script>
+
+
+</body></html>

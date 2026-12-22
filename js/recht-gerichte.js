@@ -32,7 +32,7 @@
       if (s.rechtskraeftig === true) kopf.append(el("span", "schild rechtskraeftig", T("stf.rechtskraeftig")));
       if (s.rechtskraeftig === false) kopf.append(el("span", "schild offen", T("stf.nichtRechtskraeftig")));
       const fallLink = el("a", "", L(fall.titel));
-      fallLink.href = "stoerfaelle.html#faelle=" + fall.id;
+      fallLink.href = window.Rahmen.adresseVon("stoerfaelle.html#faelle=" + fall.id);
       punkt.append(kopf, el("p", "", L(s.entscheidung)), fallLink);
       liste.append(punkt);
     }

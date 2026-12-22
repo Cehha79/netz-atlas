@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Netz-Atlas</title>
+  <link rel="canonical" href="https://cehha79.github.io/netz-atlas/en/">
+  <link rel="alternate" hreflang="en" href="https://cehha79.github.io/netz-atlas/en/">
+  <link rel="alternate" hreflang="de" href="https://cehha79.github.io/netz-atlas/de/">
+  <link rel="alternate" hreflang="tr" href="https://cehha79.github.io/netz-atlas/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://cehha79.github.io/netz-atlas/">
+  <style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:#050b12;color:#d8dbc9;font:16px/1.6 system-ui,sans-serif}main{padding:24px;text-align:center}a{color:#338ced;margin:0 10px}h1{font-size:20px;letter-spacing:1px}</style>
+  <script>
+    // Sprache: aus der Adresse (?lang=), sonst die zuletzt gewählte, sonst die des Browsers, sonst Englisch.
+    (function () {
+      var sprachen = ["en", "de", "tr"];
+      var wahl = new URLSearchParams(location.search).get("lang");
+      try { if (sprachen.indexOf(wahl) < 0) wahl = localStorage.getItem("netzatlas-lang"); } catch (fehler) { wahl = null; }
+      if (sprachen.indexOf(wahl) < 0) wahl = (navigator.language || "en").slice(0, 2).toLowerCase();
+      if (sprachen.indexOf(wahl) < 0) wahl = "en";
+      location.replace(wahl + "/" + location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Netz-Atlas</h1>
+    <p><a href="en/" hreflang="en" lang="en">English</a><a href="de/" hreflang="de" lang="de">Deutsch</a><a href="tr/" hreflang="tr" lang="tr">Türkçe</a></p>
+  </main>
+</body>
+</html>

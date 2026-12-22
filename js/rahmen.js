@@ -8,7 +8,7 @@
   const Klang = window.Klang;
   const sprachen = ["de", "en", "tr"];
   const $ = id => document.getElementById(id);
-  // Die Seite gehört zu einem der acht Bereiche oder ist eine Nebenseite ohne Platz in der Leiste.
+  // Die Seite gehört zu einem der neun Bereiche oder ist eine Nebenseite ohne Platz in der Leiste.
   const nebenseiten = window.NETZ_NEBENSEITEN || [];
   const bereich = [...bereiche, ...nebenseiten].find(eintrag => eintrag.id === document.body.dataset.bereich) || bereiche[0];
   // Die Farbe des Bereichs hängt in css/mosaik.css an dieser Kennung; am html-Element kann Rahmen.farbe("f") sie lesen.
@@ -16,6 +16,12 @@
   const leistengruppen = window.NETZ_LEISTENGRUPPEN || [];
   // Eine Nebenseite kann zu einem Bereich gehören (eltern); die Leiste kennzeichnet dann diesen.
   const leistenBereich = bereiche.find(eintrag => eintrag.id === bereich.eltern) || bereich;
+  // Gebaute Seiten (werkzeuge/bauen.mjs) liegen in einem Ordner je Sprache und nennen die Sprache
+  // am html-Element. Gemeinsame Dateien liegen dann eine Ebene höher.
+  const gebaut = sprachen.includes(document.documentElement.dataset.sprache);
+  const wurzel = gebaut ? "../" : "";
+  // Einzelne Kabel, Knoten und Störfälle haben in der gebauten Fassung eine eigene Datei mit diesem Anfang.
+  const EINZELSEITEN = { ixp: "ixp-", faelle: "stoerfall-" };
   const versionsangabe = document.querySelector('meta[name="site-version"]');
   const seitenversion = versionsangabe ? versionsangabe.content : "";
 
@@ -36,12 +42,19 @@
     }
   }
 
-  // Die Sprache kommt aus der Adresse (?lang=tr), sonst aus dem Speicher, sonst ist sie Deutsch.
+  // Die Sprache kommt bei gebauten Seiten aus dem Ordner, sonst aus der Adresse (?lang=tr), sonst
+  // aus dem Speicher, sonst ist sie Deutsch.
   const adressSprache = new URLSearchParams(window.location.search).get("lang");
   const gespeicherteSprache = lesen("netzatlas-lang");
   const gespeicherteBewegung = lesen("netzatlas-bewegung");
-  let sprache = sprachen.includes(adressSprache) ? adressSprache : sprachen.includes(gespeicherteSprache) ? gespeicherteSprache : "de";
-  if (sprachen.includes(adressSprache)) merken("netzatlas-lang", sprache);
+  let sprache = gebaut ? document.documentElement.dataset.sprache : sprachen.includes(adressSprache) ? adressSprache : sprachen.includes(gespeicherteSprache) ? gespeicherteSprache : "de";
+  if (gebaut || sprachen.includes(adressSprache)) merken("netzatlas-lang", sprache);
+  // Eine gebaute Seite trägt den fertigen Inhalt schon im HTML, damit Suchmaschinen ihn lesen
+  // können. Die Skripte bauen ihn neu auf; vorher werden die vorbereiteten Plätze geleert.
+  if (gebaut) {
+    for (const platz of document.querySelectorAll("#leiste, #kopf, #fuss, #inhalt > .stapel[id]")) platz.replaceChildren();
+    for (const alt of document.querySelectorAll("body > .sprung, .titel > .kennzahlen")) alt.remove();
+  }
   let bewegung = gespeicherteBewegung === "an" || (gespeicherteBewegung !== "aus" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   // T liest einen Text der Oberfläche nach seinem Schlüssel, L liest ein Feld mit den drei Sprachen.
@@ -71,12 +84,41 @@
     return kasten;
   }
 
-  // Adresse eines Unterpunkts: Sprungziel (anker) oder Baustein mit Reiter auf der Seite des Bereichs.
-  function bausteinAdresse(eintrag, baustein) {
-    return eintrag.datei + "#" + (baustein.anker || baustein.id);
+  // Übersetzt eine Adresse der Quellseiten (kabel.html#marea) in die Datei der gebauten Fassung (kabel-marea.html).
+  function gebauteAdresse(adresse) {
+    const [datei, stelle] = adresse.split("#");
+    const eintrag = bereiche.find(kandidat => kandidat.datei === datei);
+    if (!stelle || !eintrag) return adresse;
+    const [kennung, wahl] = decodeURIComponent(stelle).split("=");
+    if (eintrag.bausteine.some(baustein => baustein.anker === kennung)) return adresse;
+    if (eintrag.id === "kabel") return "kabel-" + kennung + ".html";
+    if (wahl && EINZELSEITEN[kennung]) return EINZELSEITEN[kennung] + wahl + ".html";
+    const nummer = eintrag.bausteine.filter(baustein => baustein.id).findIndex(baustein => baustein.id === kennung);
+    if (nummer < 0) return adresse;
+    return (nummer === 0 ? datei : datei.replace(".html", "-" + kennung + ".html")) + (wahl ? "#" + stelle : "");
+  }
+  const adresseVon = adresse => gebaut ? gebauteAdresse(adresse) : adresse;
+
+  // Was gerade gewählt ist: die Stelle nach dem # in der Adresse, auf einer gebauten Einzelseite sonst
+  // die Angabe am html-Element.
+  const auswahl = () => decodeURIComponent(window.location.hash.slice(1)) || (gebaut ? document.documentElement.dataset.auswahl || "" : "");
+
+  // Schreibt die Auswahl in die Adresse, ohne die Seite neu zu laden.
+  function auswahlSetzen(stelle) {
+    try {
+      window.history.replaceState(null, "", gebaut ? gebauteAdresse(bereich.datei + "#" + stelle) : "#" + stelle);
+    } catch (_) {
+      return;
+    }
+    if (gebaut) document.documentElement.dataset.auswahl = stelle;
   }
 
-  // Seitenleiste: Bereiche in Gruppen, jeder mit Punkt in seiner Farbe und seinem Umfang.
+  // Adresse eines Unterpunkts: Sprungziel (anker) oder Baustein mit Reiter auf der Seite des Bereichs.
+  function bausteinAdresse(eintrag, baustein) {
+    return adresseVon(eintrag.datei + "#" + (baustein.anker || baustein.id));
+  }
+
+  // Seitenleiste: Bereiche in Gruppen, jeder mit Punkt, und wo es einen Bestand gibt (Kabel, Knoten, Störfälle), mit dessen Zahl.
   // Der Bereich der Seite zeigt darunter seine Bausteine.
   function leisteBauen() {
     const leiste = $("leiste");
@@ -96,7 +138,8 @@
         link.href = eintrag.datei;
         link.dataset.bereich = eintrag.id;
         if (eintrag === leistenBereich) link.setAttribute("aria-current", eintrag === bereich ? "page" : "true");
-        link.append(el("i", "punkt"), el("span", "", L(eintrag.name)), el("em", "", String(eintrag.umfang || eintrag.bausteine.length)));
+        link.append(el("i", "punkt"), el("span", "", L(eintrag.name)));
+        if (eintrag.umfang) link.append(el("em", "", String(eintrag.umfang)));
         link.addEventListener("mouseenter", () => Klang.ton(660, 0.2, 0.04));
         nav.append(link);
         const unterpunkte = eintrag === leistenBereich ? eintrag.bausteine.filter(baustein => baustein.id || baustein.anker) : [];
@@ -183,11 +226,20 @@
 
   function titelBauen() {
     document.documentElement.lang = sprache;
-    document.title = (bereich.id === "start" ? "" : L(bereich.name) + " · ") + "Netz-Atlas";
+    document.title = bereich.id === "start" ? "Netz-Atlas · " + L(bereich.titel) + " " + L(bereich.akzent) : L(bereich.name) + " · Netz-Atlas";
     const beschreibung = document.querySelector('meta[name="description"]');
     if (beschreibung) beschreibung.content = L(bereich.text);
     $("seitentitel").replaceChildren(document.createTextNode(L(bereich.titel) + " "), el("span", "", L(bereich.akzent)));
     $("seitentext").textContent = L(bereich.text);
+  }
+
+  // Seite eines einzelnen Kabels, Knotens oder Störfalls: Überschrift, Vorspann, Titel und Beschreibung nennen ihn.
+  function eintragNennen(titel, vorspann, text) {
+    document.title = titel + " · Netz-Atlas";
+    const beschreibung = document.querySelector('meta[name="description"]');
+    if (beschreibung) beschreibung.content = text.length > 300 ? text.slice(0, text.lastIndexOf(" ", 297)) + " …" : text;
+    $("seitentitel").textContent = titel;
+    $("seitentext").textContent = vorspann;
   }
 
   function fussBauen() {
@@ -231,6 +283,11 @@
 
   function spracheSetzen(kennung) {
     if (!sprachen.includes(kennung) || kennung === sprache) return;
+    // Gebaute Seiten wechseln die Sprache über die Adresse: dieselbe Seite im Nachbarordner.
+    if (gebaut) {
+      window.location.href = "../" + kennung + "/" + (window.location.pathname.split("/").pop() || "index.html") + window.location.hash;
+      return;
+    }
     sprache = kennung;
     merken("netzatlas-lang", sprache);
     allesBauen();
@@ -255,6 +312,13 @@
     tafel,
     unterpunkt,
     bereich,
+    wurzel,
+    gebaut,
+    gebauteAdresse,
+    adresseVon,
+    auswahl,
+    auswahlSetzen,
+    eintragNennen,
     // Liest eine Farbe aus den Grundwerten der Gestaltung, damit Schaubilder dem hellen und dem
     // dunklen Thema folgen.
     farbe: name => window.getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim(),

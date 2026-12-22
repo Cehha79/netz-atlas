@@ -19,9 +19,8 @@
 
     function listeBauen() {
       const zeilen = gezeigt().map(fall => {
-        const knopf = el("button", "tabellenknopf", L(fall.titel));
-        knopf.type = "button";
-        knopf.addEventListener("click", () => waehlen(fall.id, true));
+        const knopf = H.eintragsverweis("tabellenknopf", "stoerfaelle.html#faelle=" + fall.id, fall.id === aktiv, () => waehlen(fall.id, true));
+        knopf.textContent = L(fall.titel);
         return { zellen: [H.datumText(fall.datum), knopf, S.artText(fall.art), S.ursacheText(fall)], klasse: fall.id === aktiv ? "gewaehlt" : "" };
       });
       listenPlatz.replaceChildren(H.tabelle("faelle", [T("stf.datum"), T("stf.fall"), T("stf.art"), T("stf.ursache")], zeilen));
@@ -30,12 +29,13 @@
     function waehlen(id, vonHand) {
       aktiv = id;
       const fall = S.nachKennung.get(id);
+      if (vonHand) H.adresseSetzen("faelle", id);
+      if (H.adressWahl("faelle") === id) window.Rahmen.eintragNennen(L(fall.titel), H.datumText(fall.datum) + " · " + S.artText(fall.art) + " · " + S.ursacheText(fall), L(fall.text));
       auskunftPlatz.replaceChildren(S.auskunft(fall));
       karte.setzen({ marken: S.marken(gezeigt()), auswahl: { art: "marke", id } });
       listeBauen();
       if (!vonHand) return;
       if (fall.ort) karte.zielen(fall.ort.lon, fall.ort.lat, 2.6);
-      H.adresseSetzen("faelle", id);
       Klang.doppelton();
     }
 

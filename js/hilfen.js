@@ -224,17 +224,28 @@ window.Hilfen = (() => {
 
   // Auswahl innerhalb eines Bausteins, wie sie in der Adresse steht (#karte=dunant liefert „dunant“).
   function adressWahl(baustein) {
-    const teile = decodeURIComponent(window.location.hash.slice(1)).split("=");
+    const teile = window.Rahmen.auswahl().split("=");
     return teile[0] === baustein && teile[1] ? teile[1] : "";
   }
 
   // Schreibt Baustein und Auswahl in die Adresse, ohne die Seite neu zu laden.
   function adresseSetzen(baustein, wahl) {
-    try {
-      window.history.replaceState(null, "", "#" + baustein + (wahl ? "=" + encodeURIComponent(wahl) : ""));
-    } catch (_) {
-      return;
-    }
+    window.Rahmen.auswahlSetzen(baustein + (wahl ? "=" + encodeURIComponent(wahl) : ""));
+  }
+
+  // Zeile eines Verzeichnisses als Verweis auf die eigene Seite des Eintrags. Ein gewöhnlicher Klick wechselt
+  // die Auswahl ohne Neuladen; mit Zusatztaste öffnet der Browser den Verweis wie üblich.
+  function eintragsverweis(klasse, adresse, gewaehlt, beiWahl) {
+    const link = document.createElement("a");
+    link.className = klasse;
+    link.href = window.Rahmen.adresseVon(adresse);
+    if (gewaehlt) link.setAttribute("aria-current", "true");
+    link.addEventListener("click", ereignis => {
+      if (ereignis.metaKey || ereignis.ctrlKey || ereignis.shiftKey || ereignis.altKey) return;
+      ereignis.preventDefault();
+      beiWahl();
+    });
+    return link;
   }
 
   // Vergleich ohne Rücksicht auf Groß- und Kleinschreibung, passend zur gewählten Sprache.
@@ -242,5 +253,5 @@ window.Hilfen = (() => {
     return String(text).toLocaleLowerCase(sprachkennung());
   }
 
-  return { landName, adressWahl, adresseSetzen, klein, sprachkennung, datumText, zahlText, hostname, eigenname, verweis, tabelle, quellenliste, erklaerung, grenze, zwei, zahlen, regler, auswahl, umschalter, balken, vermerk };
+  return { landName, adressWahl, adresseSetzen, eintragsverweis, klein, sprachkennung, datumText, zahlText, hostname, eigenname, verweis, tabelle, quellenliste, erklaerung, grenze, zwei, zahlen, regler, auswahl, umschalter, balken, vermerk };
 })();

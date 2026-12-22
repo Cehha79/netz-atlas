@@ -1,0 +1,26 @@
+// Texte der Startseite (js/start.js).
+window.NETZ_TEXTE_DAZU({
+  "start.suchfeld": { de: "Kabel, Ort, Knoten oder Störfall", en: "Cable, place, exchange or incident", tr: "Kablo, yer, düğüm veya arıza" },
+  "start.stand": { de: "Datenstand", en: "Data as of", tr: "Veri tarihi" },
+  "start.kennzahlen": { de: "Das Netz in Zahlen", en: "The network in numbers", tr: "Sayılarla ağ" },
+  "start.quellenKennzahlen": { de: "Quellen der Kennzahlen", en: "Sources of the key figures", tr: "Temel sayıların kaynakları" },
+  "start.rootInstanzen": { de: "Instanzen der DNS-Root-Server", en: "Instances of the DNS root servers", tr: "DNS kök sunucusu örneği" },
+  "start.kz1": { de: "Kabel in Betrieb in dieser Auswahl", en: "cables in service in this selection", tr: "bu seçkide hizmette olan kablo" },
+  "start.kz2": { de: "Anlandeorte mit Koordinaten", en: "landing places with coordinates", tr: "koordinatlı karaya çıkış yeri" },
+  "start.kz3": { de: "große Internet-Knoten", en: "major internet exchanges", tr: "büyük internet değişim noktası" },
+  "start.meere": { de: "Meere", en: "Seas", tr: "Denizler" },
+  "start.lichtnetz": { de: "Weltkarte der Seekabel, jedes Kabel in der Farbe seines Meeres", en: "World map of submarine cables, each cable in the colour of its sea", tr: "Denizaltı kablolarının dünya haritası, her kablo kendi denizinin renginde" },
+  "start.spielen": { de: "Zeitreise abspielen", en: "Play time travel", tr: "Zaman yolculuğunu oynat" },
+  "start.jahr": { de: "Jahr", en: "Year", tr: "Yıl" },
+  "start.zKabel": { de: "Kabel", en: "cables", tr: "kablo" },
+  "start.zKm": { de: "km, soweit bekannt", en: "km, where known", tr: "km, bilindiği kadarıyla" },
+  "start.zTbit": { de: "Tbit/s Auslegung", en: "Tbit/s design capacity", tr: "Tbit/s tasarım kapasitesi" },
+  "start.lichtHinweis": { de: "Verläufe schematisch: Die Linien folgen einem Netz aus Seewegen zwischen den belegten Anlandeorten, nicht der echten Lage. Helligkeit und Breite folgen der Auslegungskapazität, soweit bekannt. Die Lichtpunkte zeigen keine Richtung; sie machen sichtbar, dass Verkehr fließt. Ein Klick auf ein Meer blendet die übrigen ab, ein Klick auf ein Licht zeigt das Kabel.", en: "Routes are schematic: the lines follow a network of sea paths between the documented landing places, not the real position. Brightness and width follow the design capacity where known. The moving lights show no direction; they make visible that traffic flows. Click a sea to fade the others, click a light to see the cable.", tr: "Güzergâhlar şematiktir: Çizgiler belgelenmiş karaya çıkış yerleri arasındaki deniz yolları ağını izler, gerçek konumu değil. Parlaklık ve genişlik, bilindiği kadarıyla tasarım kapasitesine göredir. Hareket eden ışıklar yön göstermez; trafiğin aktığını görünür kılar. Bir denize tıklamak diğerlerini soldurur, bir ışığa tıklamak kabloyu gösterir." },
+  "start.waehleEtikett": { de: "Kabel wählen", en: "Choose a cable", tr: "Kablo seç" },
+  "start.waehleTitel": { de: "Tippe ein Licht an", en: "Tap a light", tr: "Bir ışığa dokun" },
+  "start.waehleText": { de: "Jede Linie ist ein Kabel. Ein Klick zeigt Weg, Jahr, Länge, Kapazität, Eigentümer und Quellen. Mit der Zeitleiste wächst das Netz von 1858 bis heute.", en: "Each line is a cable. A click shows route, year, length, capacity, owners and sources. With the timeline the network grows from 1858 to today.", tr: "Her çizgi bir kablodur. Tıklayınca güzergâh, yıl, uzunluk, kapasite, sahipler ve kaynaklar görünür. Zaman çizelgesiyle ağ 1858'den bugüne büyür." },
+  "start.engstellen": { de: "Engstellen · wo viele Kabel eng beieinander liegen", en: "Chokepoints · where many cables run close together", tr: "Darboğazlar · birçok kablonun yan yana geçtiği yerler" },
+  "start.engstellenText": { de: "Zahlen laut den Berichten Dritter, teils Schätzungen. Ein Klick führt zur Engstelle mit Quellen.", en: "Figures according to third-party reports, partly estimates. A click leads to the chokepoint with sources.", tr: "Rakamlar üçüncü taraf raporlarına göredir, kısmen tahmindir. Tıklayınca kaynaklarıyla darboğaza gider." },
+  "band.titel": { de: "Störfälle", en: "Incidents", tr: "Arızalar" },
+  "band.alle": { de: "Alle Fälle", en: "All cases", tr: "Tüm olaylar" }
+});

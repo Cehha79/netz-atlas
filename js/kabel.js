@@ -1,5 +1,5 @@
 // Kabelseite: Verzeichnis der ausgewählten Seekabel links, Profil und Verlauf des gewählten Kabels rechts.
-// Die Auswahl steht in der Adresse (kabel.html#dunant).
+// Die Auswahl steht in der Adresse (kabel.html#dunant), gebaut hat jedes Kabel eine eigene Datei (kabel-dunant.html).
 // Braucht js/rahmen.js, js/hilfen.js, js/karte.js und daten/kabel.js.
 (() => {
   "use strict";
@@ -19,7 +19,7 @@
   // Jedes Meeresgebiet hat dieselbe Farbe wie im Lichtnetz der Startseite.
   const GEBIETSFARBE = { atlantik: "--blau", pazifik: "--violett", mittelmeer: "--orange", "europa-asien": "--gelb", afrika: "--tuerkis", indik: "--pink", asien: "--rot", "nord-ostsee": "--gruen", arktis: "--tinte" };
   const farbeVon = gebiet => "var(" + (GEBIETSFARBE[gebiet] || "--tinte") + ")";
-  const ausAdresse = () => decodeURIComponent(window.location.hash.slice(1));
+  const ausAdresse = window.Rahmen.auswahl;
   let aktiv = nachKennung.has(ausAdresse()) ? ausAdresse() : kabel[0].id;
   let frage = "";
   let liste = null;
@@ -48,12 +48,9 @@
       const reihe = el("ul", "verz-liste");
       for (const k of gruppe) {
         const punkt = el("li");
-        const knopf = el("button", "verz-eintrag" + (k.status !== "betrieb" ? " " + k.status : ""));
-        knopf.type = "button";
+        const knopf = H.eintragsverweis("verz-eintrag" + (k.status !== "betrieb" ? " " + k.status : ""), "kabel.html#" + k.id, k.id === aktiv, () => waehlen(k.id, true));
         knopf.style.setProperty("--f", farbeVon(k.gebiet));
-        knopf.setAttribute("aria-pressed", String(k.id === aktiv));
         knopf.append(H.eigenname("b", k.name), el("small", "", (k.inBetrieb ? String(k.inBetrieb).slice(0, 4) : "–") + (k.status !== "betrieb" ? " · " + statusText[k.status]() : "")));
-        knopf.addEventListener("click", () => waehlen(k.id, true));
         punkt.append(knopf);
         reihe.append(punkt);
       }
@@ -73,6 +70,10 @@
   // Anlandeorte und Quellen als eigene Abschnitte.
   function profilBauen() {
     const k = nachKennung.get(aktiv);
+    if (ausAdresse() === aktiv) {
+      const laender = [...new Set(k.orte.map(o => landName(o.land)))];
+      window.Rahmen.eintragNennen(T("kab.seekabel").replace("{name}", k.name), (laender.length > 1 ? T("kab.verbindet") : T("kab.land")) + ": " + laender.join(", "), L(k.text));
+    }
     profilPlatz.style.setProperty("--f", farbeVon(k.gebiet));
     const abschnitt = (titel, zusatz, ...inhalt) => {
       const block = el("section", "profil-teil");
@@ -88,7 +89,7 @@
     meer.append(el("i"), document.createTextNode(gebietText[k.gebiet] ? gebietText[k.gebiet]() : k.gebiet));
     schilder.append(meer, el("span", "schild leise", statusText[k.status]()));
     const imAtlas = el("a", "knopf klein", T("kab.zurKarte") + " →");
-    imAtlas.href = "atlas.html#karte=" + encodeURIComponent(k.id);
+    imAtlas.href = window.Rahmen.adresseVon("atlas.html#karte=" + encodeURIComponent(k.id));
     kopf.append(H.eigenname("h2", k.name), schilder, el("p", "profil-text", L(k.text)), imAtlas);
 
     const zahlen = el("div", "kennzahlen");
@@ -151,16 +152,10 @@
   function waehlen(id, vonHand) {
     if (!nachKennung.has(id)) return;
     aktiv = id;
-    for (const knopf of liste.querySelectorAll("button")) knopf.setAttribute("aria-pressed", "false");
+    if (vonHand) window.Rahmen.auswahlSetzen(id);
     listeBauen();
     profilBauen();
-    if (!vonHand) return;
-    Klang.doppelton();
-    try {
-      window.history.replaceState(null, "", "#" + id);
-    } catch (_) {
-      return;
-    }
+    if (vonHand) Klang.doppelton();
   }
 
   function bauen() {

@@ -116,7 +116,7 @@
         if (isFinite(d.lat) && isFinite(d.lon) && knoten.length) {
           const naechster = knoten.map(k => ({ k, km: window.Karte.entfernung([d.lat, d.lon], [k.lat, k.lon]) })).sort((a, b) => a.km - b.km)[0];
           const link = H.eigenname("a", naechster.k.name);
-          link.href = "knoten.html#ixp=" + naechster.k.id;
+          link.href = window.Rahmen.adresseVon("knoten.html#ixp=" + naechster.k.id);
           const wert = el("span");
           wert.append(link, document.createTextNode(" · " + H.zahlText(naechster.km) + " " + T("verb.luftlinie")));
           zeile(T("verb.naechster"), wert);

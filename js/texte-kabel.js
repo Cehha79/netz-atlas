@@ -1,5 +1,7 @@
 // Texte der Kabelseite (js/kabel.js) und der Angaben zu Kabeln auf anderen Seiten.
 window.NETZ_TEXTE_DAZU({
+  "kab.seekabel": { de: "Seekabel {name}", en: "Submarine cable {name}", tr: "Denizaltı kablosu {name}" },
+  "kab.verbindet": { de: "Verbindet", en: "Connects", tr: "Bağladığı ülkeler" },
   "kab.verzeichnis": { de: "Verzeichnis", en: "Directory", tr: "Dizin" },
   "kab.profil": { de: "Profil", en: "Profile", tr: "Profil" },
   "kab.suchfeld": { de: "Kabel, Ort oder Eigentümer", en: "Cable, place or owner", tr: "Kablo, yer veya sahip" },
