@@ -59,7 +59,9 @@
 
   function bauen(ziel) {
     const kopfPlatz = el("div", "land-kopf");
+    const spalte = el("div", "land-spalte");
     const kartenPlatz = el("div", "land-karte");
+    const punktePlatz = el("div", "land-punkte");
     const listenPlatz = el("div", "land-listen");
     const mehrPlatz = el("div", "land-mehr");
     let karte = null;
@@ -104,7 +106,7 @@
       if (genannt) nennen(d);
       const titel = genannt ? "" : el("h2", "", H.landName(land));
       const einleitung = besonderes[land] ? el("p", "land-text", L(besonderes[land].text)) : "";
-      const zusatz = stillgelegt ? el("p", "notiz", stillgelegt + " " + T("lnd.stillgelegt")) : "";
+      const zusatz = stillgelegt ? el("p", "notiz", stillgelegt === 1 ? T("lnd.stillgelegtEins") : stillgelegt + " " + T("lnd.stillgelegt")) : "";
       kopfPlatz.replaceChildren(titel, einleitung, zahlen, zusatz);
 
       const kabelZeilen = [...d.kabel].sort((a, b) => (a.status === "betrieb" ? 0 : 1) - (b.status === "betrieb" ? 0 : 1) || a.name.localeCompare(b.name)).map(k => {
@@ -143,6 +145,8 @@
         liste(T("lnd.faelleTitel"), d.faelle.length, fallZeilen, T("lnd.keineFaelle"))
       );
 
+      punktePlatz.replaceChildren(...punkteBauen());
+      spalte.classList.toggle("fest", !besonderes[land]);
       mehrPlatz.replaceChildren(...mehrBauen(d));
       karte.setzen({ kabel: d.kabel, knoten: d.knoten });
       const punkte = [...d.orte.map(o => [o.lat, o.lon]), ...d.knoten.map(k => [k.lat, k.lon])];
@@ -150,18 +154,20 @@
       if (vonHand) kopfPlatz.scrollIntoView({ block: "nearest" });
     }
 
-    // Unter Karte und Listen: Besonderheiten, „Kapp das Kabel“ für dieses Land und die Länder an denselben Kabeln.
+    // Direkt unter der Karte: die Besonderheiten des Landes, soweit gepflegt.
+    function punkteBauen() {
+      if (!besonderes[land]) return [];
+      const kacheln = besonderes[land].punkte.map(punkt => {
+        const kachel = el("section", "tafel");
+        kachel.append(el("h3", "", L(punkt.titel)), el("p", "", L(punkt.text)), H.quellenliste(punkt.quellen));
+        return kachel;
+      });
+      return [...kacheln, H.vermerk(T("allg.geprueft") + ": " + H.datumText((window.NETZ_LAENDER_STAND || {}).geprueftAm))];
+    }
+
+    // Unter Karte und Listen: „Kapp das Kabel“ für dieses Land und die Länder an denselben Kabeln.
     function mehrBauen(d) {
       const teile = [];
-      if (besonderes[land]) {
-        const raster = el("div", "raster drei");
-        for (const punkt of besonderes[land].punkte) {
-          const kachel = el("section", "tafel");
-          kachel.append(el("h3", "", L(punkt.titel)), el("p", "", L(punkt.text)), H.quellenliste(punkt.quellen));
-          raster.append(kachel);
-        }
-        teile.push(raster, H.vermerk(T("allg.geprueft") + ": " + H.datumText((window.NETZ_LAENDER_STAND || {}).geprueftAm)));
-      }
       if (d.schnitte.length) {
         const band = el("section", "kapp-band");
         const text = el("div");
@@ -228,7 +234,8 @@
     const oben = el("div", "land-oben");
     oben.append(wahl, warnung);
     const mitte = el("div", "land-mitte");
-    mitte.append(kartenPlatz, listenPlatz);
+    spalte.append(kartenPlatz, punktePlatz);
+    mitte.append(spalte, listenPlatz);
     ziel.replaceChildren(oben, kopfPlatz, mitte, mehrPlatz, ...(H.adressWahl("land") ? [] : [inselnBauen()]), alleLaender(), H.grenze(T("lnd.grenze")));
     karte = window.Karte.bauen(kartenPlatz, { kabel: [], knoten: [], hoch: 0.8, beiWahl: (art, id) => {
       if (art === "kabel") window.location.href = window.Rahmen.adresseVon("kabel.html#" + id);

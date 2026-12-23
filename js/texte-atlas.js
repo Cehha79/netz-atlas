@@ -16,6 +16,7 @@ window.NETZ_TEXTE_DAZU({
   "lnd.zOrte": { de: "Anlandeorte", en: "landing places", tr: "karaya çıkış yeri" },
   "lnd.zKnoten": { de: "Internet-Knoten der Auswahl", en: "internet exchanges of this selection", tr: "bu seçkideki internet değişim noktası" },
   "lnd.zFaelle": { de: "belegte Störfälle an diesen Kabeln", en: "documented incidents on these cables", tr: "bu kablolarda belgelenmiş arıza" },
+  "lnd.stillgelegtEins": { de: "1 weiteres Kabel der Auswahl ist stillgelegt.", en: "1 more cable of this selection is retired.", tr: "Seçkideki 1 kablo daha hizmet dışı." },
   "lnd.stillgelegt": { de: "weitere Kabel der Auswahl sind stillgelegt.", en: "more cables of this selection are retired.", tr: "seçkideki diğer kablolar hizmet dışı." },
   "lnd.kabel": { de: "Kabel", en: "cables", tr: "kablo" },
   "lnd.kabelTitel": { de: "Kabel der Auswahl", en: "Cables of this selection", tr: "Seçkideki kablolar" },

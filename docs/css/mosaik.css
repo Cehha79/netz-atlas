@@ -2847,7 +2847,7 @@ a.tafel time {
   margin: var(--a5) 0;
 }
 
-.land-mehr .tafel p {
+.land-punkte .tafel p {
   margin-bottom: var(--a3);
 }
 
@@ -2919,8 +2919,23 @@ a.tafel time {
   gap: var(--a5);
 }
 
-/* Die Karte bleibt beim Rollen durch lange Listen stehen. */
-.land-karte {
+.land-spalte {
+  min-width: 0;
+}
+
+.land-punkte:not(:empty) {
+  display: grid;
+  gap: var(--a4);
+  margin-top: var(--a5);
+}
+
+.land-punkte > * {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Ohne Besonderheiten bleibt die Karte beim Rollen durch lange Listen stehen. */
+.land-spalte.fest {
   position: sticky;
   top: var(--a3);
 }
@@ -3673,7 +3688,7 @@ a.tafel time {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .land-karte {
+  .land-spalte.fest {
     position: static;
   }
 

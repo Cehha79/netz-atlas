@@ -74,5 +74,113 @@ window.NETZ_LAENDER = {
         quellen: [{ name: "BTK: Denizaltı Kablolarının Dünya Haberleşmesindeki Önemi, 2026", url: "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf" }]
       }
     ]
+  },
+  US: {
+    text: {
+      de: "Die USA hängen an zwei Ozeanen: An der Ostküste kommen die Kabel aus Europa und Südamerika an, an der Westküste die aus Asien und Australien. In dieser Auswahl hat kein Land mehr Kabel.",
+      en: "The United States is connected across two oceans: cables from Europe and South America arrive on the east coast, those from Asia and Australia on the west coast. No country has more cables in this selection.",
+      tr: "ABD iki okyanusa bağlıdır: Avrupa ve Güney Amerika'dan gelen kablolar doğu kıyısına, Asya ve Avustralya'dan gelenler batı kıyısına ulaşır. Bu seçkide hiçbir ülkenin daha fazla kablosu yoktur."
+    },
+    punkte: [
+      {
+        titel: { de: "Nach dem Sturm weiter nach Süden", en: "Further south after the storm", tr: "Fırtınadan sonra daha güneye" },
+        text: {
+          de: "Im Oktober 2012 traf der Sturm Sandy genau die Küste von New Jersey und New York, an der damals die meisten Transatlantikkabel ankamen. Die Seekabel selbst blieben weitgehend heil, doch an Land fielen Netze stundenlang aus. Microsoft suchte danach eine getrennte Strecke und baute mit Facebook und Telxius das Kabel MAREA, das weiter südlich in Virginia Beach ankommt.",
+          en: "In October 2012 storm Sandy hit precisely the coast of New Jersey and New York where most transatlantic cables landed at the time. The submarine cables themselves were largely unscathed, but networks on land failed for hours. Microsoft then looked for a separate route and, with Facebook and Telxius, built the MAREA cable, which lands further south in Virginia Beach.",
+          tr: "Ekim 2012'de Sandy fırtınası, o dönemde Atlantik ötesi kabloların çoğunun karaya çıktığı New Jersey ve New York kıyısını vurdu. Denizaltı kablolarının kendisi büyük ölçüde zarar görmedi, ancak karadaki ağlar saatlerce kesildi. Microsoft bunun üzerine ayrı bir güzergâh aradı ve Facebook ile Telxius'la birlikte daha güneyde, Virginia Beach'te karaya çıkan MAREA kablosunu inşa etti."
+        },
+        quellen: [{ name: "RIPE Labs: Superstorm Sandy and the Global Internet (2012)", url: "https://labs.ripe.net/author/gih/superstorm-sandy-and-the-global-internet" }, { name: "Ocean News & Technology: Microsoft, Facebook and Telxius Complete Marea (2017)", url: "https://oceannews.com/news/subsea-cable/microsoft-facebook-and-telxius-complete-marea-transatlantic-cable/" }]
+      },
+      {
+        titel: { de: "Kein Kabel ohne Lizenz, seit 1921", en: "No cable without a licence, since 1921", tr: "1921'den beri lisanssız kablo yok" },
+        text: {
+          de: "Ein Gesetz vom 27. Mai 1921 verbietet, ohne schriftliche Lizenz ein Seekabel zwischen den USA und dem Ausland anzulanden oder zu betreiben. Es gilt bis heute. Im August 2025 beschloss die Behörde FCC strengere Regeln: Betreiber müssen Pläne für die Sicherheit ihrer Kabel führen, neue Kabel dürfen keine Technik von der Sperrliste der FCC enthalten.",
+          en: "A law of 27 May 1921 forbids landing or operating a submarine cable between the United States and a foreign country without a written licence. It still applies today. In August 2025 the regulator FCC adopted stricter rules: operators must maintain security plans for their cables, and new cables must not contain equipment on the FCC's Covered List.",
+          tr: "27 Mayıs 1921 tarihli bir yasa, ABD ile yabancı bir ülke arasında yazılı lisans olmadan denizaltı kablosu karaya çıkarmayı veya işletmeyi yasaklar. Yasa bugün de geçerlidir. Ağustos 2025'te düzenleyici kurum FCC daha sıkı kurallar kabul etti: İşletmeciler kabloları için güvenlik planları bulundurmak zorunda, yeni kablolarda FCC'nin yasaklı listesindeki donanım kullanılamaz."
+        },
+        quellen: [{ name: "47 U.S. Code § 34", url: "https://www.law.cornell.edu/uscode/text/47/34" }, { name: "Federal Register: Review of Submarine Cable Landing License Rules (27.10.2025)", url: "https://www.govinfo.gov/content/pkg/FR-2025-10-27/html/2025-19658.htm" }]
+      },
+      {
+        titel: { de: "Zwei Kabelschiffe in Bereitschaft", en: "Two cable ships on standby", tr: "Hazırda bekleyen iki kablo gemisi" },
+        text: {
+          de: "Damit Seekabel auch in einer Krise repariert werden können, schreibt ein Gesetz eine eigene kleine Flotte vor: die Cable Security Fleet mit zwei privaten Kabelschiffen unter US-Flagge. Dafür sind von 2021 bis 2035 bis zu 10 Millionen Dollar im Jahr bewilligt.",
+          en: "So that submarine cables can be repaired even in a crisis, a law requires a small dedicated fleet: the Cable Security Fleet with two privately owned cable ships under the US flag. Up to 10 million dollars a year are authorised for this from 2021 to 2035.",
+          tr: "Denizaltı kablolarının kriz anında da onarılabilmesi için bir yasa küçük bir özel filo öngörür: ABD bayraklı, özel mülkiyetteki iki kablo gemisinden oluşan Cable Security Fleet. Bunun için 2021'den 2035'e kadar yılda 10 milyon dolara kadar ödenek öngörülmüştür."
+        },
+        quellen: [{ name: "46 U.S. Code § 53202", url: "https://www.law.cornell.edu/uscode/text/46/53202" }, { name: "46 U.S. Code § 53209", url: "https://www.law.cornell.edu/uscode/text/46/53209" }]
+      }
+    ]
+  },
+  GB: {
+    text: {
+      de: "Großbritannien ist die Brücke zwischen Amerika und Europa. Die meisten Kabel dieser Auswahl kommen im Südwesten an Land, viele davon in Bude in Cornwall. Der große Umschlagplatz ist London.",
+      en: "The United Kingdom is the bridge between America and Europe. Most cables in this selection come ashore in the south-west, many of them at Bude in Cornwall. The big hub is London.",
+      tr: "Birleşik Krallık, Amerika ile Avrupa arasındaki köprüdür. Bu seçkideki kabloların çoğu güneybatıda, birçoğu Cornwall'daki Bude'de karaya çıkar. Büyük aktarma noktası Londra'dır."
+    },
+    punkte: [
+      {
+        titel: { de: "Zwei Kabel, drei Viertel der Kapazität", en: "Two cables, three quarters of the capacity", tr: "İki kablo, kapasitenin dörtte üçü" },
+        text: {
+          de: "Ein Ausschuss des britischen Parlaments zählte 2025 rund 64 Seekabel, von denen etwa 50 in Betrieb sein sollen. Die Zahl täuscht aber: Nur zwei Kabel stellen 75 Prozent der britischen Kapazität über den Atlantik, und beide kommen in Bude an.",
+          en: "In 2025 a committee of the UK Parliament counted around 64 submarine cables, about 50 of which are thought to be active. But the number is misleading: just two cables account for 75 percent of the UK's transatlantic capacity, and both land at Bude.",
+          tr: "Birleşik Krallık Parlamentosu'nun bir komisyonu 2025'te yaklaşık 64 denizaltı kablosu saydı; bunların 50 kadarının hizmette olduğu düşünülüyor. Ancak sayı yanıltıcı: Ülkenin Atlantik ötesi kapasitesinin yüzde 75'ini yalnızca iki kablo sağlıyor ve ikisi de Bude'de karaya çıkıyor."
+        },
+        quellen: [{ name: "UK Parliament, JCNSS: Subsea telecommunications cables: resilience and crisis preparedness (19.09.2025)", url: "https://publications.parliament.uk/pa/jt5901/jtselect/jtnatsec/723/report.html" }]
+      },
+      {
+        titel: { de: "Shetland ohne Netz", en: "Shetland cut off", tr: "Shetland bağlantısız kaldı" },
+        text: {
+          de: "Am 20. Oktober 2022 riss das Kabel zwischen Shetland und Orkney. Telefon, Mobilfunk und Internet fielen auf den Shetlandinseln aus, viele Kartenzahlungen gingen nicht mehr. Der Betreiber geht von einem Versehen mit Fischereigerät aus. Kurz zuvor war schon das zweite Kabel der Inseln beschädigt worden, das zu den Färöern führt.",
+          en: "On 20 October 2022 the cable between Shetland and Orkney broke. Phones, mobile networks and internet failed on the Shetland Islands, and many card payments stopped working. The operator believes it was an accident with fishing gear. Shortly before, the islands' second cable, which leads to the Faroe Islands, had already been damaged.",
+          tr: "20 Ekim 2022'de Shetland ile Orkney arasındaki kablo koptu. Shetland Adaları'nda telefon, mobil şebeke ve internet kesildi, birçok kartlı ödeme yapılamadı. İşletmeci bunun balıkçılık donanımından kaynaklanan bir kaza olduğunu düşünüyor. Kısa süre önce adaların Faroe Adaları'na giden ikinci kablosu da hasar görmüştü."
+        },
+        quellen: [{ name: "Shetland News: Subsea cable fault took place a few kilometres off Shetland (25.10.2022)", url: "https://www.shetnews.co.uk/2022/10/25/subsea-cable-fault-took-place-a-few-kilometres-off-shetland-telecoms-chief-says" }, { name: "The National: Shetland cut off after undersea cable broken (20.10.2022)", url: "https://www.thenationalnews.com/world/uk-news/2022/10/21/scotland-shetland-islands-power-outage" }, { name: "UK Parliament, JCNSS: Subsea telecommunications cables: resilience and crisis preparedness (19.09.2025)", url: "https://publications.parliament.uk/pa/jt5901/jtselect/jtnatsec/723/report.html" }]
+      },
+      {
+        titel: { de: "Porthcurno: Weltnetz seit 1870", en: "Porthcurno: a world network since 1870", tr: "Porthcurno: 1870'ten beri dünya ağı" },
+        text: {
+          de: "Im Juni 1870 kam in der Bucht von Porthcurno in Cornwall ein Telegrafenkabel an Land, das Großbritannien mit Indien verband. Eine Nachricht brauchte statt sechs Wochen nur noch neun Minuten. Heute ist die alte Station ein Museum.",
+          en: "In June 1870 a telegraph cable that connected Britain with India came ashore in the cove of Porthcurno in Cornwall. A message took nine minutes instead of six weeks. Today the old station is a museum.",
+          tr: "Haziran 1870'te Cornwall'daki Porthcurno koyunda, Britanya'yı Hindistan'a bağlayan bir telgraf kablosu karaya çıktı. Bir mesaj altı hafta yerine dokuz dakikada ulaşıyordu. Eski istasyon bugün müzedir."
+        },
+        quellen: [{ name: "PK Porthcurno: Our History", url: "https://pkporthcurno.com/?p=654" }]
+      }
+    ]
+  },
+  EG: {
+    text: {
+      de: "Ägypten ist die Landbrücke zwischen Mittelmeer und Rotem Meer. Alle Kabel dieser Auswahl zwischen Europa und Asien gehen hier an Land, queren das Land und tauchen auf der anderen Seite wieder ins Meer.",
+      en: "Egypt is the land bridge between the Mediterranean and the Red Sea. All cables in this selection between Europe and Asia come ashore here, cross the country and return to the sea on the other side.",
+      tr: "Mısır, Akdeniz ile Kızıldeniz arasındaki kara köprüsüdür. Bu seçkide Avrupa ile Asya arasındaki kabloların tümü burada karaya çıkar, ülkeyi geçer ve diğer tarafta yeniden denize girer."
+    },
+    punkte: [
+      {
+        titel: { de: "15 Kabel, 12 Wege durch das Land", en: "15 cables, 12 routes across the country", tr: "15 kablo, ülke içinden 12 güzergâh" },
+        text: {
+          de: "Nach Angaben des ägyptischen Kommunikationsministeriums gehören zum Netz von Telecom Egypt 15 Seekabel in Betrieb und 12 Strecken über Land. Das Kabel 2Africa etwa kommt in Ras Ghareb und in Port Said an; dazwischen verbinden es zwei getrennte Landwege neben dem Suezkanal.",
+          en: "According to Egypt's communications ministry, Telecom Egypt's network includes 15 submarine cables in service and 12 routes over land. The 2Africa cable, for example, lands at Ras Ghareb and Port Said; in between, two separate land routes next to the Suez Canal connect it.",
+          tr: "Mısır İletişim Bakanlığı'na göre Telecom Egypt'in ağında hizmette olan 15 denizaltı kablosu ve 12 kara güzergâhı var. Örneğin 2Africa kablosu Ras Ghareb ve Port Said'de karaya çıkar; ikisini Süveyş Kanalı'nın yanındaki iki ayrı kara güzergâhı bağlar."
+        },
+        quellen: [{ name: "SubTel Forum: Telecom Egypt Lands New Red Sea Cable at Sharm El Sheikh (07.12.2026)", url: "https://subtelforum.com/telecom-egypt-lands-red-sea-cable-sharm-el-sheikh/" }, { name: "Telecom Egypt: The Completion of 2Africa", url: "https://ir.te.eg/en/CorporateNews/PressRelease/232/The-Completion-of-2Africa-A-Consortium-Milestone-for-Global-Connectivity" }]
+      },
+      {
+        titel: { de: "Neuer Weg über den Sinai", en: "A new route across Sinai", tr: "Sina üzerinden yeni yol" },
+        text: {
+          de: "Im Dezember 2026 meldete Telecom Egypt beide Landungen eines neuen, rund 200 km langen Kabels: in Scharm El-Scheich und in Ras Ghareb auf der anderen Seite des Golfs von Suez. Bis Ende 2027 soll es nach Taba weitergehen. Einen Termin für den Betrieb des ersten Abschnitts nannte das Unternehmen nicht.",
+          en: "In December 2026 Telecom Egypt reported both landings of a new cable about 200 km long: at Sharm El Sheikh and at Ras Ghareb on the other side of the Gulf of Suez. It is to be extended to Taba by the end of 2027. The company gave no date for the first section to enter service.",
+          tr: "Telecom Egypt, Aralık 2026'da yaklaşık 200 km uzunluğundaki yeni bir kablonun iki karaya çıkışını duyurdu: Şarm El-Şeyh ve Süveyş Körfezi'nin karşı yakasındaki Ras Ghareb. Hattın 2027 sonuna kadar Taba'ya uzatılması planlanıyor. Şirket ilk bölümün hizmete gireceği tarihi açıklamadı."
+        },
+        quellen: [{ name: "SubTel Forum: Telecom Egypt Lands New Red Sea Cable at Sharm El Sheikh (07.12.2026)", url: "https://subtelforum.com/telecom-egypt-lands-red-sea-cable-sharm-el-sheikh/" }, { name: "Telecom Egypt: Sharm El Sheikh–Taba Subsea Cable", url: "https://ir.te.eg/en/CorporateNews/PressRelease/10246/Telecom-Egypt-to-Advance-Egypt-s-Eastern-Digital-Corridor-with-a-Multiple-Petabit-Sharm-El-Sheikh-Taba-Subsea-Cable-in-Accordance-with-its-New-Strategy" }]
+      },
+      {
+        titel: { de: "2013: Taucher am Kabel", en: "2013: divers at the cable", tr: "2013: Kablodaki dalgıçlar" },
+        text: {
+          de: "Im März 2013 nahm die ägyptische Marine vor Alexandria drei Taucher in einem Fischerboot fest. Laut Militär wollten sie ein Kabel von Telecom Egypt durchtrennen; ein Motiv wurde nicht genannt. Dass das Internet schon seit Tagen langsam war, lag nach Angaben des Unternehmens an einem anderen Kabel, das ein Schiff beschädigt hatte.",
+          en: "In March 2013 the Egyptian navy arrested three divers in a fishing boat off Alexandria. According to the military they were trying to cut a Telecom Egypt cable; no motive was given. The company said that the internet had already been slow for days because of another cable, which a ship had damaged.",
+          tr: "Mart 2013'te Mısır donanması İskenderiye açıklarında bir balıkçı teknesindeki üç dalgıcı gözaltına aldı. Orduya göre Telecom Egypt'e ait bir kabloyu kesmeye çalışıyorlardı; bir neden açıklanmadı. Şirkete göre internetin günlerdir yavaş olmasının nedeni, bir geminin hasar verdiği başka bir kabloydu."
+        },
+        quellen: [{ name: "CBS News / AP: Egypt: Divers caught cutting Internet cable (28.03.2013)", url: "https://www.cbsnews.com/news/egypt-divers-caught-cutting-internet-cable" }]
+      }
+    ]
   }
 };

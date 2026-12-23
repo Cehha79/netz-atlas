@@ -214,16 +214,16 @@ window.NETZ_KABEL = [
     konsortium: false,
     gebiet: "atlantik",
     orte: [
-      { name: "Shirley (Brookhaven)", land: "US", lat: 40.79, lon: -72.87 },
+      { name: "Shirley", land: "US", lat: 40.79, lon: -72.87 },
       { name: "Whitesand Bay", land: "GB", lat: 50.08, lon: -5.7 },
       { name: "Beverwijk", land: "NL", lat: 52.48, lon: 4.67 },
       { name: "Sylt", land: "DE", lat: 54.91, lon: 8.31 }
     ],
     weitereOrte: 0,
     text: {
-      de: "Atlantic Crossing 1 verbindet Brookhaven im US-Bundesstaat New York mit Whitesand Bay in Cornwall, Beverwijk in den Niederlanden und Sylt in Deutschland. Nach Angaben der US-Behörde FCC ging das System am 1. Mai 1998 in Betrieb. Ausgelegt war es 1997 auf 40 Gbit/s; nach Aufrüstungen nennt die FCC 2023 eine Auslegung von 5.600 Gbit/s je Segment.",
-      en: "Atlantic Crossing 1 connects Brookhaven in the US state of New York with Whitesand Bay in Cornwall, Beverwijk in the Netherlands and Sylt in Germany. According to the US regulator FCC, the system commenced service on 1 May 1998. In 1997 it was designed for 40 Gbit/s; after upgrades the FCC stated a design capacity of 5,600 Gbit/s per segment in 2023.",
-      tr: "Atlantic Crossing 1, ABD'nin New York eyaletindeki Brookhaven'ı Cornwall'daki Whitesand Bay, Hollanda'daki Beverwijk ve Almanya'daki Sylt ile birbirine bağlar. ABD düzenleyici kurumu FCC'ye göre sistem 1 Mayıs 1998'de hizmete girmiştir. 1997'de 40 Gbit/s için tasarlanmıştı; yükseltmelerin ardından FCC 2023'te segment başına 5.600 Gbit/s tasarım kapasitesi belirtti."
+      de: "Atlantic Crossing 1 verbindet Shirley (Gemeinde Brookhaven) im US-Bundesstaat New York mit Whitesand Bay in Cornwall, Beverwijk in den Niederlanden und Sylt in Deutschland. Nach Angaben der US-Behörde FCC ging das System am 1. Mai 1998 in Betrieb. Ausgelegt war es 1997 auf 40 Gbit/s; nach Aufrüstungen nennt die FCC 2023 eine Auslegung von 5.600 Gbit/s je Segment.",
+      en: "Atlantic Crossing 1 connects Shirley (town of Brookhaven) in the US state of New York with Whitesand Bay in Cornwall, Beverwijk in the Netherlands and Sylt in Germany. According to the US regulator FCC, the system commenced service on 1 May 1998. In 1997 it was designed for 40 Gbit/s; after upgrades the FCC stated a design capacity of 5,600 Gbit/s per segment in 2023.",
+      tr: "Atlantic Crossing 1, ABD'nin New York eyaletindeki Shirley'yi (Brookhaven beldesi) Cornwall'daki Whitesand Bay, Hollanda'daki Beverwijk ve Almanya'daki Sylt ile birbirine bağlar. ABD düzenleyici kurumu FCC'ye göre sistem 1 Mayıs 1998'de hizmete girmiştir. 1997'de 40 Gbit/s için tasarlanmıştı; yükseltmelerin ardından FCC 2023'te segment başına 5.600 Gbit/s tasarım kapasitesi belirtti."
     },
     quellen: [
       {
