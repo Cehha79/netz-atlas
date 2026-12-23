@@ -197,8 +197,8 @@ window.NETZ_GROSSKABEL = [
       "OPT"
     ],
     angekuendigt: "2024-01-11",
-    stand: "angekuendigt",
-    laengeKm: null,
+    stand: "bau",
+    laengeKm: 14800,
     inBetrieb: null,
     weg: {
       de: "Chile – Französisch-Polynesien – Australien",
@@ -211,6 +211,14 @@ window.NETZ_GROSSKABEL = [
       tr: "Güney Amerika ile Asya-Pasifik bölgesi arasındaki ilk kablo bağlantısı; Google tarafından Şili devlet şirketi Desarrollo País ve Fransız Polinezyası'ndan OPT ile inşa ediliyor."
     },
     quellen: [
+      {
+        name: "Diario Financiero: Cable Humboldt llega a Chile (Dezember 2026)",
+        url: "https://www.df.cl/empresas/industria/cable-humboldt-llega-a-chile-google-y-el-estado-completan-tramo-submarino"
+      },
+      {
+        name: "Subsea Cables: Humboldt Cable Secures Approval for Asia-Pacific Link (29.06.2026)",
+        url: "https://www.subseacables.net/industry-news/humboldt-cable-secures-approval-for-asia-pacific-link/"
+      },
       {
         name: "Google: Humboldt, la primera ruta de cable submarino entre Sudamérica y Asia-Pacífico (11.01.2024)",
         url: "https://blog.google/intl/es-419/noticias-de-la-empresa/de-google/humboldt-la-primera-ruta-de-cable-submarino-entre-sudamerica-y-asia-pacifico/"

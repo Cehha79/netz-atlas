@@ -773,11 +773,13 @@ window.NETZ_KABEL = [
     ],
     weitereOrte: 0,
     text: {
-      de: "KAFOS (Karadeniz Fiber Optik Sistemi) verbindet die Türkei über das Schwarze Meer mit Bulgarien und Rumänien. Nach Angaben der türkischen Regulierungsbehörde BTK ist das Kabel 504 km lang.",
-      en: "KAFOS (Karadeniz Fiber Optik Sistemi) connects Turkey with Bulgaria and Romania across the Black Sea. According to the Turkish regulator BTK, the cable is 504 km long.",
-      tr: "KAFOS (Karadeniz Fiber Optik Sistemi), Türkiye'yi Karadeniz üzerinden Bulgaristan ve Romanya'ya bağlar. Türkiye'nin düzenleyici kurumu BTK'ya göre kablo 504 km uzunluğundadır."
+      de: "KAFOS (Karadeniz Fiber Optik Sistemi) verbindet die Türkei über das Schwarze Meer mit Bulgarien und Rumänien. Nach Angaben der türkischen Regulierungsbehörde BTK ist das Kabel 504 km lang. Eine Chronik der türkischen Telekommunikation nennt 1997 als Beginn des Betriebs. Submarine Networks und, mit Verweis darauf, die BTK nennen Januar 2021 und 8 Tbit/s; ob damit ein Ausbau gemeint ist, sagen sie nicht.",
+      en: "KAFOS (Karadeniz Fiber Optik Sistemi) connects Turkey with Bulgaria and Romania across the Black Sea. According to the Turkish regulator BTK, the cable is 504 km long. A chronology of Turkish telecommunications gives 1997 as the start of service. Submarine Networks and, citing it, BTK give January 2021 and 8 Tbit/s; they do not say whether this refers to an upgrade.",
+      tr: "KAFOS (Karadeniz Fiber Optik Sistemi), Türkiye'yi Karadeniz üzerinden Bulgaristan ve Romanya'ya bağlar. Türkiye'nin düzenleyici kurumu BTK'ya göre kablo 504 km uzunluğundadır. Türkiye'deki telekomünikasyon tarihine ilişkin bir kronoloji hizmete giriş yılı olarak 1997'yi verir. Submarine Networks ve ona atıfla BTK ise Ocak 2021 ve 8 Tbit/s belirtir; bunun bir kapasite artırımı olup olmadığını açıklamazlar."
     },
     quellen: [
+      { name: "Elektrik Mühendisleri Odası (EMO): Chronik der Telekommunikation in der Türkei", url: "https://www.emo.org.tr/ekler/e52547a0e7bca35_ek.pdf" },
+      { name: "Submarine Networks: KAFOS", url: "https://submarinenetworks.com/en/systems/intra-europe/kafos" },
       {
         name: "BTK: Denizaltı Kablolarının Dünya Haberleşmesindeki Önemi (Bericht, 2026)",
         url: "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf"
@@ -788,7 +790,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: ["faserpaare", "kapazitaetTbit"],
-    geprueftAm: "2026-11-17"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "turcyos-1",
@@ -1911,7 +1913,7 @@ window.NETZ_KABEL = [
     status: "betrieb",
     inBetrieb: "2010-04-01",
     ausserBetrieb: null,
-    laengeKm: 10000,
+    laengeKm: 9620,
     faserpaare: 5,
     kapazitaetTbit: 4.8,
     eigner: ["Bharti Airtel", "Global Transit", "Google", "KDDI", "Telstra", "Singtel"],
@@ -1929,8 +1931,8 @@ window.NETZ_KABEL = [
     },
     quellen: [
       {
-        name: "KDDI: Unity Cable System Completed (01.04.2010)",
-        url: "https://www.kddi.com/english/corporate/news_release/2010/0401/"
+        name: "KDDI: Unity Cable System Completed (01.04.2010, Archivkopie)",
+        url: "https://web.archive.org/web/20161010085104/http://www.kddi.com/english/corporate/news_release/2010/0401/"
       },
       {
         name: "Google: Global Consortium to Construct New Cable System Linking US and Japan (26.02.2008)",
@@ -1942,7 +1944,7 @@ window.NETZ_KABEL = [
       }
     ],
     offen: [],
-    geprueftAm: "2026-11-30"
+    geprueftAm: "2026-12-23"
   },
   {
     id: "curie",
@@ -2550,5 +2552,313 @@ window.NETZ_KABEL = [
     ],
     offen: ["inBetrieb", "faserpaare"],
     geprueftAm: "2026-12-13"
+  },
+  {
+    id: "monet",
+    name: "Monet",
+    status: "betrieb",
+    inBetrieb: "2017-12",
+    ausserBetrieb: null,
+    laengeKm: 10556,
+    faserpaare: 6,
+    kapazitaetTbit: 64,
+    eigner: ["Algar Telecom", "Angola Cables", "Antel", "Google"],
+    konsortium: true,
+    gebiet: "atlantik",
+    orte: [
+      { name: "Boca Raton", land: "US", lat: 26.36, lon: -80.08 },
+      { name: "Fortaleza", land: "BR", lat: -3.72, lon: -38.54 },
+      { name: "Praia Grande", land: "BR", lat: -24.01, lon: -46.4 }
+    ],
+    weitereOrte: 0,
+    text: {
+      de: "Monet verbindet Florida mit Fortaleza und Praia Grande bei Santos in Brasilien. Das Konsortium meldete das Kabel im Dezember 2017 betriebsbereit und im Mai 2018 voll in Betrieb; ausgelegt ist es auf mindestens 64 Tbit/s.",
+      en: "Monet connects Florida with Fortaleza and Praia Grande near Santos in Brazil. The consortium declared the cable ready for service in December 2017 and fully operational in May 2018; it is designed for at least 64 Tbit/s.",
+      tr: "Monet, Florida'yı Brezilya'daki Fortaleza ve Santos yakınlarındaki Praia Grande'ye bağlar. Konsorsiyum kablonun Aralık 2017'de hizmete hazır, Mayıs 2018'de ise tümüyle faal olduğunu bildirdi; tasarım kapasitesi en az 64 Tbit/s'dir."
+    },
+    quellen: [
+      { name: "Lightwave: Monet submarine cable system connecting Brazil to Florida is operational (14.05.2018)", url: "https://www.lightwaveonline.com/network-design/article/16676199/monet-submarine-cable-system-connecting-brazil-to-florida-is-operational" },
+      { name: "Ocean News & Technology: Monet Cable System Is Ready for Service", url: "https://oceannews.com/news/subsea-cable/monet-cable-system-is-ready-for-service/" }
+    ],
+    offen: [],
+    geprueftAm: "2026-12-23"
+  },
+  {
+    id: "seabras-1",
+    name: "Seabras-1",
+    status: "betrieb",
+    inBetrieb: "2017-09-08",
+    ausserBetrieb: null,
+    laengeKm: 10500,
+    faserpaare: 6,
+    kapazitaetTbit: 72,
+    eigner: ["Seaborn Networks", "Partners Group"],
+    konsortium: false,
+    gebiet: "atlantik",
+    orte: [
+      { name: "Avon-by-the-Sea", land: "US", lat: 40.19, lon: -74.02 },
+      { name: "Praia Grande", land: "BR", lat: -24.01, lon: -46.4 }
+    ],
+    weitereOrte: 0,
+    text: {
+      de: "Seabras-1 führt ohne Zwischenhalt von der Küste New Jerseys bei New York nach Praia Grande bei São Paulo. Seaborn meldete das Kabel am 8. September 2017 betriebsbereit.",
+      en: "Seabras-1 runs without an intermediate landing from the New Jersey coast near New York to Praia Grande near São Paulo. Seaborn declared the cable ready for operations on 8 September 2017.",
+      tr: "Seabras-1, New York yakınlarındaki New Jersey kıyısından São Paulo yakınlarındaki Praia Grande'ye ara durak olmadan uzanır. Seaborn, kablonun 8 Eylül 2017'de hizmete hazır olduğunu bildirdi."
+    },
+    quellen: [
+      { name: "Seaborn Networks: Seabras-1 is ready for operations (08.09.2017)", url: "https://www.prnewswire.com/in/news-releases/seaborn-networks-seabras-1-subsea-cable-system-between-the-usa-and-brazil-is-ready-for-operations-643210023.html" },
+      { name: "Submarine Networks: Seabras-1", url: "https://www.submarinenetworks.com/en/systems/brazil-us/seabras-1" }
+    ],
+    offen: [],
+    geprueftAm: "2026-12-23"
+  },
+  {
+    id: "tannat",
+    name: "Tannat",
+    status: "betrieb",
+    inBetrieb: "2018",
+    ausserBetrieb: null,
+    laengeKm: 2000,
+    faserpaare: 6,
+    kapazitaetTbit: 90,
+    eigner: ["Antel", "Google"],
+    konsortium: true,
+    gebiet: "atlantik",
+    orte: [
+      { name: "Praia Grande", land: "BR", lat: -24.01, lon: -46.4 },
+      { name: "Maldonado", land: "UY", lat: -34.9, lon: -54.95 },
+      { name: "Las Toninas", land: "AR", lat: -36.49, lon: -56.7 }
+    ],
+    weitereOrte: 0,
+    text: {
+      de: "Tannat verbindet Praia Grande bei Santos in Brasilien mit Maldonado in Uruguay und ist seit 2018 in Betrieb. Im Dezember 2020 meldeten Google, Antel und die Behörde Enacom die Verlängerung nach Las Toninas in Argentinien.",
+      en: "Tannat connects Praia Grande near Santos in Brazil with Maldonado in Uruguay and has been in service since 2018. In December 2020 Google, Antel and the regulator Enacom announced the extension to Las Toninas in Argentina.",
+      tr: "Tannat, Brezilya'da Santos yakınlarındaki Praia Grande'yi Uruguay'daki Maldonado'ya bağlar ve 2018'den beri hizmettedir. Aralık 2020'de Google, Antel ve düzenleyici kurum Enacom, hattın Arjantin'deki Las Toninas'a uzatıldığını duyurdu."
+    },
+    quellen: [
+      { name: "Submarine Networks: Tannat", url: "https://www.submarinenetworks.com/en/systems/brazil-us/tannat" },
+      { name: "MercoPress: Uruguay/Google Tannat cable system links with Brazil and Argentina (04.12.2020)", url: "https://en.mercopress.com/2020/12/04/uruguay-google-tannat-cable-system-links-with-brazil-and-argentina" }
+    ],
+    offen: [],
+    geprueftAm: "2026-12-23"
+  },
+  {
+    id: "firmina",
+    name: "Firmina",
+    status: "betrieb",
+    inBetrieb: "2024-04",
+    ausserBetrieb: null,
+    laengeKm: 13500,
+    faserpaare: 12,
+    kapazitaetTbit: null,
+    eigner: ["Google", "Telxius"],
+    konsortium: false,
+    gebiet: "atlantik",
+    orte: [
+      { name: "Myrtle Beach", land: "US", lat: 33.69, lon: -78.89 },
+      { name: "Punta del Este", land: "UY", lat: -34.96, lon: -54.95 },
+      { name: "Las Toninas", land: "AR", lat: -36.49, lon: -56.7 }
+    ],
+    weitereOrte: 1,
+    text: {
+      de: "Firmina führt von Myrtle Beach in den USA nach Las Toninas in Argentinien, mit einem Abzweig nach Punta del Este in Uruguay. Nach einem Bericht von Infobae ging das Kabel im April 2024 in Betrieb. Der Abzweig nach Praia Grande in Brasilien fehlt auf der Karte: Seine Genehmigung zog sich bis Mitte 2025 hin, eine Inbetriebnahme ist nicht belegt. Zur Kapazität widersprechen sich die Quellen: Google nannte 12 Faserpaare im Hauptstrang, Submarine Networks nennt 16 Faserpaare und 240 Tbit/s.",
+      en: "Firmina runs from Myrtle Beach in the United States to Las Toninas in Argentina, with a branch to Punta del Este in Uruguay. According to a report by Infobae, the cable went into service in April 2024. The branch to Praia Grande in Brazil is not shown on the map: its permits took until mid-2025 and entry into service is not documented. Sources disagree on capacity: Google stated 12 fibre pairs in the main trunk, Submarine Networks lists 16 fibre pairs and 240 Tbit/s.",
+      tr: "Firmina, ABD'deki Myrtle Beach'ten Arjantin'deki Las Toninas'a uzanır; bir kolu Uruguay'daki Punta del Este'ye gider. Infobae'nin haberine göre kablo Nisan 2024'te hizmete girdi. Brezilya'daki Praia Grande kolu haritada yer almıyor: izin süreci 2025 ortasına kadar sürdü, hizmete girdiği belgelenmiş değil. Kapasite konusunda kaynaklar çelişiyor: Google ana hatta 12 fiber çifti bildirdi, Submarine Networks ise 16 fiber çifti ve 240 Tbit/s belirtiyor."
+    },
+    quellen: [
+      { name: "Infobae: Firmina, así funciona el cable submarino (11.04.2024)", url: "https://www.infobae.com/economia/2024/04/11/firmina-asi-funciona-el-cable-submarino-de-fibra-optica-con-el-que-google-mejorara-sus-servicios-en-argentina/" },
+      { name: "Submarine Networks: Firmina", url: "https://www.submarinenetworks.com/en/systems/brazil-us/firmina" },
+      { name: "Submarine Networks: Google's Firmina Subsea Cable Experiences Lengthy Delay in Brazil", url: "https://www.submarinenetworks.com/en/systems/brazil-us/firmina/google-s-firmina-subsea-cable-experiences-lengthy-delay-in-brazil" }
+    ],
+    offen: ["kapazitaetTbit"],
+    geprueftAm: "2026-12-23"
+  },
+  {
+    id: "nuvem",
+    name: "Nuvem",
+    status: "geplant",
+    inBetrieb: null,
+    ausserBetrieb: null,
+    laengeKm: 7000,
+    faserpaare: 16,
+    kapazitaetTbit: 384,
+    eigner: ["Google"],
+    konsortium: false,
+    gebiet: "atlantik",
+    orte: [
+      { name: "Myrtle Beach", land: "US", lat: 33.69, lon: -78.89 },
+      { name: "Annie's Bay", land: "BM", lat: 32.36, lon: -64.66 },
+      { name: "Lagoa", land: "PT", lat: 37.74, lon: -25.57 },
+      { name: "Sines", land: "PT", lat: 37.95, lon: -8.87 }
+    ],
+    weitereOrte: 0,
+    text: {
+      de: "Nuvem soll die USA über Bermuda und die Azoren mit Portugal verbinden. Google feierte die Anlandung in Sines am 21. Juli 2026 in Lissabon. Als Termin für den Betrieb nannten Berichte das zweite Halbjahr 2026; eine Inbetriebnahme ist bisher nicht bestätigt.",
+      en: "Nuvem is to connect the United States with Portugal via Bermuda and the Azores. Google celebrated the landing in Sines in Lisbon on 21 July 2026. Reports gave the second half of 2026 as the target for service; entry into service has not been confirmed so far.",
+      tr: "Nuvem, ABD'yi Bermuda ve Azorlar üzerinden Portekiz'e bağlayacak. Google, Sines'teki karaya çıkışı 21 Temmuz 2026'da Lizbon'da kutladı. Haberlerde hizmet hedefi olarak 2026'nın ikinci yarısı belirtildi; hizmete giriş şimdiye kadar doğrulanmadı."
+    },
+    quellen: [
+      { name: "Reuters (Yahoo Finance): Google connects new transatlantic cable between Portugal and the US (21.07.2026)", url: "https://finance.yahoo.com/technology/articles/google-connects-transatlantic-cable-between-124648088.html" },
+      { name: "SubTel Forum: Google Lands Nuvem Cable in Portugal (22.07.2026)", url: "https://subtelforum.com/google-lands-nuvem-cable-in-portugal/" },
+      { name: "Submarine Networks: Nuvem", url: "https://www.submarinenetworks.com/en/systems/trans-atlantic/nuvem" }
+    ],
+    offen: ["inBetrieb"],
+    geprueftAm: "2026-12-23"
+  },
+  {
+    id: "medusa-viatunisia",
+    name: "Medusa (ViaTunisia)",
+    status: "betrieb",
+    inBetrieb: "2026-06",
+    ausserBetrieb: null,
+    laengeKm: 1050,
+    faserpaare: null,
+    kapazitaetTbit: null,
+    eigner: ["AFR-IX Telecom", "Orange", "Tunisie Telecom"],
+    konsortium: true,
+    gebiet: "mittelmeer",
+    orte: [
+      { name: "Marseille", land: "FR", lat: 43.3, lon: 5.37 },
+      { name: "Bizerte", land: "TN", lat: 37.28, lon: 9.86 }
+    ],
+    weitereOrte: 0,
+    text: {
+      de: "ViaTunisia zwischen Marseille und Bizerte in Tunesien ist der erste Abschnitt des Medusa-Kabels, der in Betrieb ging; Orange gab das im Juni 2026 bekannt. Das ganze System soll mit rund 8.700 km die Nord- und Südküste des Mittelmeers verbinden. Weitere Orte sind bereits angelandet, zuletzt Misrata in Libyen im Dezember 2026; ihr Betrieb ist nicht bestätigt, deshalb zeigt die Karte nur den ersten Abschnitt.",
+      en: "ViaTunisia between Marseille and Bizerte in Tunisia is the first section of the Medusa cable to enter service, as Orange announced in June 2026. The complete system is to link the northern and southern shores of the Mediterranean over about 8,700 km. Further landings have been made, most recently Misrata in Libya in December 2026; their operation is not confirmed, so the map shows only the first section.",
+      tr: "Marsilya ile Tunus'taki Bizerte arasındaki ViaTunisia, Medusa kablosunun hizmete giren ilk bölümüdür; Orange bunu Haziran 2026'da duyurdu. Sistemin tamamı yaklaşık 8.700 km ile Akdeniz'in kuzey ve güney kıyılarını birbirine bağlayacak. Başka noktalarda da karaya çıkıldı, son olarak Aralık 2026'da Libya'daki Misrata'da; bunların hizmette olduğu doğrulanmadığı için harita yalnızca ilk bölümü gösteriyor."
+    },
+    quellen: [
+      { name: "Submarine Networks: Orange Activates ViaTunisia (09.06.2026)", url: "https://www.submarinenetworks.com/en/systems/asia-europe-africa/viatunisia/orange-activates-viatunisia" },
+      { name: "Medusa: Lands in Marseille (08.10.2025)", url: "https://medusascs.com/news/medusa-lands-in-marseille/" },
+      { name: "Mobile Europe: Medusa expands Mediterranean network with Libya landing (14.12.2026)", url: "https://www.mobileeurope.co.uk/medusa-submarine-cable-libya/" }
+    ],
+    offen: ["faserpaare", "kapazitaetTbit"],
+    geprueftAm: "2026-12-23"
+  },
+  {
+    id: "bcs-east-west",
+    name: "BCS East-West Interlink",
+    status: "betrieb",
+    inBetrieb: "1997-11",
+    ausserBetrieb: null,
+    laengeKm: 218,
+    faserpaare: null,
+    kapazitaetTbit: null,
+    eigner: ["Arelion"],
+    konsortium: false,
+    gebiet: "nord-ostsee",
+    orte: [
+      { name: "Katthammarsvik", land: "SE", lat: 57.43, lon: 18.85 },
+      { name: "Šventoji", land: "LT", lat: 56.03, lon: 21.08 }
+    ],
+    weitereOrte: 0,
+    text: {
+      de: "Das Kabel verbindet die schwedische Insel Gotland mit Litauen. Am 17. November 2024 wurde es beschädigt, am 28. November 2024 war es repariert. Telia Lietuva zufolge sank die Bandbreite nach Litauen dadurch um ein Drittel; der Verkehr lief über andere Kabel weiter.",
+      en: "The cable connects the Swedish island of Gotland with Lithuania. It was damaged on 17 November 2024 and repaired by 28 November 2024. According to Telia Lietuva, bandwidth to Lithuania fell by a third; traffic continued over other cables.",
+      tr: "Kablo, İsveç'in Gotland adasını Litvanya'ya bağlar. 17 Kasım 2024'te hasar gördü, 28 Kasım 2024'te onarılmıştı. Telia Lietuva'ya göre Litvanya'ya giden bant genişliği üçte bir azaldı; trafik diğer kablolar üzerinden sürdü."
+    },
+    quellen: [
+      { name: "LRT: Damaged Lithuania-Sweden telecoms cable repaired (28.11.2024)", url: "https://www.lrt.lt/en/news-in-english/19/2426533/damaged-lithuania-sweden-telecoms-cable-repaired-telia" },
+      { name: "LRT: Undersea cable between Lithuania and Sweden damaged (18.11.2024)", url: "https://lrt.lt/en/news-in-english/19/2416006/undersea-cable-between-lithuania-and-sweden-damaged-telia" },
+      { name: "Cloudflare: Resilient Internet connectivity in Europe mitigates impact from multiple cable cuts (2024)", url: "https://blog.cloudflare.com/resilient-internet-connectivity-baltic-cable-cuts/" },
+      { name: "Submarine Networks: C-Lion1 breaks in the Baltic Sea (2024)", url: "https://www.submarinenetworks.com/en/systems/intra-europe/sea-lion/c-lion1-breaks-in-the-baltic-sea,-no-evidence-of-intentional-damage" },
+      { name: "Wikipedia: BCS East-West Interlink", url: "https://en.wikipedia.org/wiki/BCS_East-West_Interlink" }
+    ],
+    offen: ["faserpaare", "kapazitaetTbit"],
+    geprueftAm: "2026-12-23"
+  },
+  {
+    id: "coral-sea-cable",
+    name: "Coral Sea Cable System",
+    status: "betrieb",
+    inBetrieb: "2020-02",
+    ausserBetrieb: null,
+    laengeKm: 4700,
+    faserpaare: 4,
+    kapazitaetTbit: 40,
+    eigner: ["Coral Sea Cable Company"],
+    konsortium: false,
+    gebiet: "pazifik",
+    orte: [
+      { name: "Port Moresby", land: "PG", lat: -9.44, lon: 147.18, see: "korallenmeer" },
+      { name: "Sydney", land: "AU", lat: -33.87, lon: 151.21 },
+      { name: "Honiara", land: "SB", lat: -9.43, lon: 159.95 }
+    ],
+    weitereOrte: 0,
+    text: {
+      de: "Das Kabel verbindet Papua-Neuguinea und die Salomonen mit Sydney; die beiden Zweige teilen sich in der Korallensee. Australien ließ es bauen, die Mehrheit gehört Papua-Neuguinea und den Salomonen. Vorher hingen die Salomonen allein an Satelliten. Jedes der beiden Länder erhält mindestens 20 Tbit/s.",
+      en: "The cable connects Papua New Guinea and Solomon Islands with Sydney; the two branches split in the Coral Sea. Australia had it built, and Papua New Guinea and Solomon Islands hold the majority. Before that, Solomon Islands relied solely on satellites. Each of the two countries receives at least 20 Tbit/s.",
+      tr: "Kablo, Papua Yeni Gine ve Solomon Adaları'nı Sidney'e bağlar; iki kol Mercan Denizi'nde ayrılır. Kabloyu Avustralya yaptırdı, çoğunluk Papua Yeni Gine ve Solomon Adaları'na aittir. Solomon Adaları daha önce yalnızca uydulara bağımlıydı. İki ülkenin her biri en az 20 Tbit/s alır."
+    },
+    quellen: [
+      { name: "Submarine Networks: Coral Sea (CS²)", url: "https://www.submarinenetworks.com/en/systems/asia-australia/png-national/coral-sea" },
+      { name: "SubTel Forum: Vocus Completes Coral Sea Cable System", url: "https://subtelforum.com/vocus-completes-coral-sea-cable-system/" },
+      { name: "Australian High Commission Papua New Guinea: New cable system", url: "https://png.embassy.gov.au/pmsb/1029.html" }
+    ],
+    offen: [],
+    geprueftAm: "2026-12-23"
+  },
+  {
+    id: "manatua",
+    name: "Manatua One Polynesia",
+    status: "betrieb",
+    inBetrieb: "2020-07",
+    ausserBetrieb: null,
+    laengeKm: 3634,
+    faserpaare: 2,
+    kapazitaetTbit: 20,
+    eigner: ["OPT", "Avaroa Cable", "Telecom Niue", "Samoa Submarine Cable Company"],
+    konsortium: true,
+    gebiet: "pazifik",
+    orte: [
+      { name: "Apia", land: "WS", lat: -13.83, lon: -171.77 },
+      { name: "Avatele", land: "NU", lat: -19.12, lon: -169.91 },
+      { name: "Rarotonga", land: "CK", lat: -21.23, lon: -159.78 },
+      { name: "Aitutaki", land: "CK", lat: -18.86, lon: -159.79 },
+      { name: "Vaitape", land: "PF", lat: -16.51, lon: -151.74 },
+      { name: "Toahotu", land: "PF", lat: -17.75, lon: -149.32 }
+    ],
+    weitereOrte: 0,
+    text: {
+      de: "Manatua verbindet Samoa, Niue, die Cookinseln und Französisch-Polynesien. Für Niue und die Cookinseln ist es das erste Seekabel; vorher hingen beide an Satelliten. Das Konsortium meldete es am 22. Juli 2020 betriebsbereit. Jedes der zwei Faserpaare schafft bis zu 10 Tbit/s.",
+      en: "Manatua connects Samoa, Niue, the Cook Islands and French Polynesia. It is the first submarine cable for Niue and the Cook Islands, which previously relied on satellites. The consortium declared it ready for service on 22 July 2020. Each of the two fibre pairs can carry up to 10 Tbit/s.",
+      tr: "Manatua; Samoa, Niue, Cook Adaları ve Fransız Polinezyası'nı birbirine bağlar. Niue ve Cook Adaları için ilk denizaltı kablosudur; ikisi de daha önce uydulara bağımlıydı. Konsorsiyum, kablonun 22 Temmuz 2020'de hizmete hazır olduğunu bildirdi. İki fiber çiftinin her biri 10 Tbit/s'ye kadar taşıyabilir."
+    },
+    quellen: [
+      { name: "Manatua Consortium: One Polynesia Fibre Cable Ready to Light up the South Pacific (22.07.2020)", url: "https://www.hawaii.edu/piren/2020/08/05/manatua-consortium-confirms-one-polynesia-fibre-cable-ready-to-light-up-the-south-pacific/" },
+      { name: "Submarine Networks: Manatua", url: "https://submarinenetworks.com/en/systems/australia-usa/manatua" }
+    ],
+    offen: [],
+    geprueftAm: "2026-12-23"
+  },
+  {
+    id: "humboldt",
+    name: "Humboldt",
+    status: "geplant",
+    inBetrieb: null,
+    ausserBetrieb: null,
+    laengeKm: 14800,
+    faserpaare: 16,
+    kapazitaetTbit: null,
+    eigner: ["Google", "Desarrollo País"],
+    konsortium: false,
+    gebiet: "pazifik",
+    orte: [
+      { name: "Santo Domingo", land: "CL", lat: -33.64, lon: -71.63 },
+      { name: "Sydney", land: "AU", lat: -33.87, lon: 151.21 }
+    ],
+    weitereOrte: 1,
+    text: {
+      de: "Humboldt soll als erstes Seekabel Südamerika direkt mit Australien verbinden, über Französisch-Polynesien. Im Dezember 2026 erreichte es die chilenische Küste bei Santo Domingo; damit ist der Abschnitt im Meer nach Berichten fertig. Der Betrieb wird für Dezember 2027 erwartet.",
+      en: "Humboldt is to be the first submarine cable linking South America directly with Australia, via French Polynesia. In December 2026 it reached the Chilean coast at Santo Domingo, which according to reports completes the section at sea. Service is expected in December 2027.",
+      tr: "Humboldt, Güney Amerika'yı Fransız Polinezyası üzerinden Avustralya'ya doğrudan bağlayan ilk denizaltı kablosu olacak. Aralık 2026'da Santo Domingo'da Şili kıyısına ulaştı; haberlere göre denizdeki bölüm böylece tamamlandı. Hizmete girişi Aralık 2027 için bekleniyor."
+    },
+    quellen: [
+      { name: "Diario Financiero: Cable Humboldt llega a Chile (Dezember 2026)", url: "https://www.df.cl/empresas/industria/cable-humboldt-llega-a-chile-google-y-el-estado-completan-tramo-submarino" },
+      { name: "The Next Web: Google wins final Chile approval for its Humboldt cable (Dezember 2026)", url: "https://thenextweb.com/news/google-humboldt-cable-chile-approval-china-cable-frozen" },
+      { name: "Subsea Cables: Humboldt Cable Secures Approval for Asia-Pacific Link (29.06.2026)", url: "https://www.subseacables.net/industry-news/humboldt-cable-secures-approval-for-asia-pacific-link/" }
+    ],
+    offen: ["inBetrieb", "kapazitaetTbit"],
+    geprueftAm: "2026-12-23"
   }
 ];

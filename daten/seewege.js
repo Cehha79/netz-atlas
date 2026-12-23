@@ -43,7 +43,8 @@ window.NETZ_SEEWEGE = {
     skagen: [57.9, 10.9], finisterre: [43.8, -10.0], rasAlHadd: [22.3, 60.6], walvis: [-22.5, 12.0],
     guinea: [9.0, -16.0], keltischeSee: [50.8, -6.5], bristolkanal: [51.3, -4.5], nordseeOst: [56.0, 7.0],
     adria: [41.5, 17.5], ionischNord: [39.5, 19.0], golfVonThailand: [8.5, 102.5], golfNord: [29.0, 49.5],
-    makassar: [-3.0, 118.0], celebessee: [3.0, 122.5], philippinensee: [6.0, 127.5], hebriden: [57.0, -8.5], vietnamSee: [15.5, 110.0]
+    makassar: [-3.0, 118.0], celebessee: [3.0, 122.5], philippinensee: [6.0, 127.5], hebriden: [57.0, -8.5], vietnamSee: [15.5, 110.0],
+    bermuda: [32.0, -64.0], azoren: [37.2, -25.6], cookinseln: [-20.0, -161.0], tahiti: [-18.3, -150.5], suedpazifik: [-29.0, -112.0]
   },
   wege: [
     ["nyc", "virginia"], ["virginia", "florida"], ["nyc", "neuschottland"], ["neuschottland", "neufundland"],
@@ -102,6 +103,9 @@ window.NETZ_SEEWEGE = {
     ["liberia", "guinea"], ["guinea", "dakar"], ["irland", "keltischeSee"], ["keltischeSee", "kanalWest"],
     ["keltischeSee", "bristolkanal"], ["nordseeNord", "nordseeOst"], ["nordseeSued", "nordseeOst"], ["nordseeOst", "skagerrak"],
     ["adria", "ionischNord"], ["ionischNord", "ionisch"], ["golfVonThailand", "suedchinaSued"], ["golfNord", "persischerGolf"],
-    ["javasee", "makassar"], ["makassar", "celebessee"], ["celebessee", "philippinensee"], ["philippinensee", "guam"]
+    ["javasee", "makassar"], ["makassar", "celebessee"], ["celebessee", "philippinensee"], ["philippinensee", "guam"],
+    ["virginia", "bermuda"], ["bermuda", "atlSued"], ["bermuda", "azoren"], ["azoren", "atlSued"],
+    ["azoren", "portugal"], ["samoa", "cookinseln"], ["tonga", "cookinseln"], ["cookinseln", "tahiti"],
+    ["tahiti", "suedpazifik"], ["suedpazifik", "chile"]
   ]
 };
