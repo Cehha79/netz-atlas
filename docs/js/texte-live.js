@@ -1,6 +1,6 @@
 // Texte der Live-Seite (js/live-ebenen.js, js/live-verbindung.js).
 window.NETZ_TEXTE_DAZU({
-  "live.vorab": { de: "Diese Seite ruft nichts ab, solange du keinen Knopf drückst. Jeder Abruf geht direkt von deinem Browser an die genannte Stelle; dabei erfährt sie deine IP-Adresse.", en: "This page fetches nothing until you press a button. Each request goes directly from your browser to the named party, which thereby learns your IP address.", tr: "Bir düğmeye basmadığın sürece bu sayfa hiçbir şey almaz. Her istek tarayıcından doğrudan adı geçen kuruma gider; kurum bu sırada IP adresini öğrenir." },
+  "live.vorab": { de: "Diese Seite ruft keine Live-Daten ab, solange du keinen Knopf drückst. Jeder Abruf geht direkt von deinem Browser an die genannte Stelle; dabei erfährt sie deine IP-Adresse.", en: "This page fetches no live data until you press a button. Each request goes directly from your browser to the named party, which thereby learns your IP address.", tr: "Bir düğmeye basmadığın sürece bu sayfa hiçbir canlı veri almaz. Her istek tarayıcından doğrudan adı geçen kuruma gider; kurum bu sırada IP adresini öğrenir." },
   "live.abrufen": { de: "Abrufen", en: "Fetch", tr: "Al" },
   "live.neu": { de: "Neu abrufen", en: "Fetch again", tr: "Yeniden al" },
   "live.laeuft": { de: "Abruf läuft …", en: "Fetching …", tr: "Alınıyor …" },

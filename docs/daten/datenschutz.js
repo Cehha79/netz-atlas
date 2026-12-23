@@ -4,11 +4,11 @@
 // Änderungen an diesem Text immer dem Verantwortlichen vorlegen; nichts erfinden.
 window.NETZ_DATENSCHUTZ = {
   // Monat, in dem die Hinweise zuletzt geändert wurden.
-  stand: "2026-11",
+  stand: "2026-12",
   kurz: {
-    de: "Diese Website verwendet keine Cookies, keinen Besucherzähler und keine Werbe- oder Profiling-Werkzeuge. Beim bloßen Aufruf erhält nur der Hosting-Anbieter Ihre IP-Adresse. Abrufe bei anderen Stellen (Erdbeben, Ausfälle, Routing, Standort, Messung der Verbindung) finden nur statt, wenn Sie auf der Seite „Live“ den jeweiligen Knopf drücken. Drei Einstellungen, Sprache, Klang und Bewegung, bleiben in Ihrem Browser gespeichert und werden nicht übertragen.",
-    en: "This website uses no cookies, no visitor counter and no advertising or profiling tools. When you merely open it, only the hosting provider receives your IP address. Requests to other parties (earthquakes, outages, routing, location, connection measurement) take place only when you press the respective button on the page “Live”. Three settings, language, sound and motion, remain stored in your browser and are not transmitted.",
-    tr: "Bu site çerez, ziyaretçi sayacı, reklam veya profil çıkarma aracı kullanmaz. Siteyi yalnızca açtığınızda IP adresinizi sadece barındırma sağlayıcısı alır. Diğer kurumlara yapılan istekler (depremler, kesintiler, yönlendirme, konum, bağlantı ölçümü) ancak “Canlı” sayfasında ilgili düğmeye bastığınızda gerçekleşir. Üç ayar, yani dil, ses ve hareket, tarayıcınızda saklanır ve iletilmez."
+    de: "Diese Website verwendet keine Cookies und keine Werbe- oder Profiling-Werkzeuge. Zur einfachen Reichweitenmessung läuft ein cookieloser Besucherzähler (GoatCounter), der keine personenbezogenen Profile bildet. Beim bloßen Aufruf erhalten nur der Hosting-Anbieter und der Besucherzähler Ihre IP-Adresse. Abrufe bei anderen Stellen (Erdbeben, Ausfälle, Routing, Standort, Messung der Verbindung) finden nur statt, wenn Sie auf der Seite „Live“ den jeweiligen Knopf drücken. Drei Einstellungen, Sprache, Klang und Bewegung, bleiben in Ihrem Browser gespeichert und werden nicht übertragen.",
+    en: "This website uses no cookies and no advertising or profiling tools. For basic traffic measurement it runs a cookieless visitor counter (GoatCounter) that builds no personal profiles. When you merely open it, only the hosting provider and the visitor counter receive your IP address. Requests to other parties (earthquakes, outages, routing, location, connection measurement) take place only when you press the respective button on the page “Live”. Three settings, language, sound and motion, remain stored in your browser and are not transmitted.",
+    tr: "Bu site çerez kullanmaz; reklam veya profil oluşturma aracı da kullanmaz. Basit erişim ölçümü için, kişisel profil oluşturmayan çerezsiz bir ziyaretçi sayacı (GoatCounter) çalışır. Siteyi yalnızca açtığınızda IP adresinizi sadece barındırma sağlayıcısı ve ziyaretçi sayacı alır. Diğer kurumlara yapılan istekler (depremler, kesintiler, yönlendirme, konum, bağlantı ölçümü) ancak “Canlı” sayfasında ilgili düğmeye bastığınızda gerçekleşir. Üç ayar, yani dil, ses ve hareket, tarayıcınızda saklanır ve iletilmez."
   },
   abschnitte: [
     {
@@ -23,6 +23,35 @@ window.NETZ_DATENSCHUTZ = {
           { name: { de: "Impressum von MikaTec", en: "Legal notice of MikaTec", tr: "MikaTec künyesi" }, url: "https://mika-tec.com/impressum.html" },
           { name: { de: "Datenschutzerklärung von MikaTec", en: "Privacy policy of MikaTec", tr: "MikaTec gizlilik bildirimi" }, url: "https://mika-tec.com/datenschutz.html" },
           { name: { de: "E-Mail an MikaTec", en: "E-mail to MikaTec", tr: "MikaTec'e e-posta" }, url: "mailto:info@mika-tec.com" }
+        ] }
+      ]
+    },
+    {
+      titel: { de: "Besucherzähler (GoatCounter)", en: "Visitor counter (GoatCounter)", tr: "Ziyaretçi sayacı (GoatCounter)" },
+      teile: [
+        { art: "absatz", text: {
+          de: "Zur Ermittlung der ungefähren Besucherzahl setzen wir GoatCounter ein, ein datensparsames, quelloffenes Analyse-Werkzeug. GoatCounter arbeitet ohne Cookies und ohne geräteübergreifende Wiedererkennung. Nach Angaben von GoatCounter liegen die Daten auf Servern in Finnland und Deutschland.",
+          en: "To estimate the approximate number of visitors we use GoatCounter, a data-minimising, open-source analytics tool. GoatCounter works without cookies and without cross-device recognition. According to GoatCounter, the data is stored on servers in Finland and Germany.",
+          tr: "Yaklaşık ziyaretçi sayısını belirlemek için, az veri toplayan açık kaynaklı bir analiz aracı olan GoatCounter'ı kullanıyoruz. GoatCounter çerez kullanmaz ve cihazlar arası tanıma yapmaz. GoatCounter'ın bildirdiğine göre veriler Finlandiya ve Almanya'daki sunucularda tutulur."
+        } },
+        { art: "liste", titel: { de: "Was dabei erfasst wird", en: "What is recorded", tr: "Neler kaydedilir" }, punkte: [
+          { de: "die aufgerufene Seite und die Verweis-Quelle (Referrer),", en: "the page visited and the referring source (referrer),", tr: "açılan sayfa ve yönlendiren kaynak (referrer)," },
+          { de: "Browser- und Systemtyp sowie die Bildschirmgröße,", en: "browser and system type as well as screen size,", tr: "tarayıcı ve sistem türü ile ekran boyutu," },
+          { de: "ein grobes Herkunftsland (aus der IP-Adresse abgeleitet).", en: "an approximate country of origin (derived from the IP address).", tr: "yaklaşık bir köken ülkesi (IP adresinden türetilir)." }
+        ] },
+        { art: "liste", titel: { de: "Was ausdrücklich nicht passiert", en: "What explicitly does not happen", tr: "Kesinlikle yapılmayanlar" }, punkte: [
+          { de: "Es werden keine Cookies gesetzt.", en: "No cookies are set.", tr: "Çerez yerleştirilmez." },
+          { de: "Die IP-Adresse wird nicht gespeichert; sie dient nur kurzzeitig zur groben Länderbestimmung und wird anschließend verworfen.", en: "The IP address is not stored; it is used only briefly to determine the approximate country and is then discarded.", tr: "IP adresi saklanmaz; yalnızca kısa süreliğine yaklaşık ülkeyi belirlemek için kullanılır ve ardından silinir." },
+          { de: "Es werden keine personenbezogenen Nutzerprofile gebildet und keine Daten an Werbenetzwerke weitergegeben.", en: "No personal user profiles are built and no data is passed on to advertising networks.", tr: "Kişisel kullanıcı profili oluşturulmaz ve reklam ağlarına veri aktarılmaz." }
+        ] },
+        { art: "absatz", text: {
+          de: "Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen, datensparsamen Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO). Da keine personenbezogenen Daten dauerhaft gespeichert werden, ist eine Einwilligung nicht erforderlich; ein Cookie-Banner entfällt.",
+          en: "The legal basis is our legitimate interest in simple, data-minimising traffic measurement (Art. 6(1)(f) GDPR). As no personal data is stored permanently, no consent is required and a cookie banner is not needed.",
+          tr: "Hukuki dayanak, basit ve az veri toplayan bir erişim ölçümüne ilişkin meşru menfaatimizdir (GDPR madde 6(1)(f)). Kişisel veriler kalıcı olarak saklanmadığından rıza gerekmez; çerez bildirimi de gerekmez."
+        } },
+        { art: "verweise", liste: [
+          { name: "goatcounter.com", url: "https://www.goatcounter.com" },
+          { name: { de: "Datenschutzhinweise von GoatCounter", en: "GoatCounter privacy policy", tr: "GoatCounter gizlilik bildirimi" }, url: "https://www.goatcounter.com/help/privacy" }
         ] }
       ]
     },
@@ -71,24 +100,24 @@ window.NETZ_DATENSCHUTZ = {
       titel: { de: "Datenübermittlung in Drittländer", en: "Data transfer to third countries", tr: "Üçüncü ülkelere veri aktarımı" },
       teile: [
         { art: "absatz", text: {
-          de: "Das Hosting (GitHub Pages, Abschnitt 2) wird von einem Anbieter mit Sitz in den USA betrieben. Beim Aufruf der Website kann daher Ihre IP-Adresse in die USA übermittelt werden. Die Übermittlung stützt sich auf die vom Anbieter bereitgestellten Garantien, etwa eine Zertifizierung unter dem EU-US Data Privacy Framework oder EU-Standardvertragsklauseln; Einzelheiten finden Sie in der Datenschutzerklärung des Anbieters.",
-          en: "The hosting (GitHub Pages, section 2) is operated by a provider based in the United States. When the website is accessed, your IP address may therefore be transferred to the United States. The transfer is based on the safeguards provided by the provider, such as certification under the EU-US Data Privacy Framework or EU standard contractual clauses; details can be found in the provider's privacy statement.",
-          tr: "Barındırma (GitHub Pages, bölüm 2) ABD merkezli bir sağlayıcı tarafından işletilir. Bu nedenle site açıldığında IP adresiniz ABD'ye aktarılabilir. Aktarım, sağlayıcının sunduğu güvencelere, örneğin AB-ABD Veri Gizliliği Çerçevesi sertifikasına veya AB standart sözleşme maddelerine dayanır; ayrıntılar sağlayıcının gizlilik bildiriminde yer alır."
+          de: "Das Hosting (GitHub Pages, Abschnitt 3) wird von einem Anbieter mit Sitz in den USA betrieben. Beim Aufruf der Website kann daher Ihre IP-Adresse in die USA übermittelt werden. Die Übermittlung stützt sich auf die vom Anbieter bereitgestellten Garantien, etwa eine Zertifizierung unter dem EU-US Data Privacy Framework oder EU-Standardvertragsklauseln; Einzelheiten finden Sie in der Datenschutzerklärung des Anbieters.",
+          en: "The hosting (GitHub Pages, section 3) is operated by a provider based in the United States. When the website is accessed, your IP address may therefore be transferred to the United States. The transfer is based on the safeguards provided by the provider, such as certification under the EU-US Data Privacy Framework or EU standard contractual clauses; details can be found in the provider's privacy statement.",
+          tr: "Barındırma (GitHub Pages, bölüm 3) ABD merkezli bir sağlayıcı tarafından işletilir. Bu nedenle site açıldığında IP adresiniz ABD'ye aktarılabilir. Aktarım, sağlayıcının sunduğu güvencelere, örneğin AB-ABD Veri Gizliliği Çerçevesi sertifikasına veya AB standart sözleşme maddelerine dayanır; ayrıntılar sağlayıcının gizlilik bildiriminde yer alır."
         } },
         { art: "absatz", text: {
-          de: "Die Abrufe nach Abschnitt 3 gehen an Stellen in den USA (USGS, IODA, Cloudflare) und an GeoJS, dessen Betreiber nach eigenen Angaben australischem Recht unterliegt. Cloudflare ist nach eigenen Angaben unter dem EU-US Data Privacy Framework zertifiziert. Für USGS, IODA und GeoJS ist uns keine solche Zertifizierung bekannt. Dort besteht möglicherweise kein Datenschutzniveau, das dem der EU entspricht; insbesondere können Behörden auf Daten zugreifen, ohne dass Ihnen wirksame Rechtsbehelfe zustehen. Die Übermittlung Ihrer IP-Adresse an diese Stellen erfolgt deshalb nur aufgrund Ihrer ausdrücklichen Einwilligung durch den Klick (Art. 49 Abs. 1 lit. a DSGVO). Der Abruf beim RIPE NCC geht in die Niederlande.",
-          en: "The requests under section 3 go to parties in the United States (USGS, IODA, Cloudflare) and to GeoJS, whose operator according to its own information is subject to Australian law. According to its own information Cloudflare is certified under the EU-US Data Privacy Framework. We are not aware of such a certification for USGS, IODA and GeoJS. There may be no level of data protection there that corresponds to that of the EU; in particular, authorities may access data without effective legal remedies being available to you. Your IP address is therefore transferred to these parties only on the basis of your explicit consent given by the click (Art. 49(1)(a) GDPR). The request to the RIPE NCC goes to the Netherlands.",
-          tr: "Bölüm 3'teki istekler ABD'deki kurumlara (USGS, IODA, Cloudflare) ve işletmecisi kendi beyanına göre Avustralya hukukuna tabi olan GeoJS'ye gider. Cloudflare kendi beyanına göre AB-ABD Veri Gizliliği Çerçevesi kapsamında sertifikalıdır. USGS, IODA ve GeoJS için böyle bir sertifikadan haberdar değiliz. Oralarda AB'dekine denk bir veri koruma düzeyi bulunmayabilir; özellikle kamu makamları, size etkili başvuru yolları tanınmaksızın verilere erişebilir. Bu nedenle IP adresinizin bu kurumlara aktarımı yalnızca tıklamayla verdiğiniz açık rızaya dayanır (GDPR md. 49(1)(a)). RIPE NCC'ye yapılan istek Hollanda'ya gider."
+          de: "Die Abrufe nach Abschnitt 4 gehen an Stellen in den USA (USGS, IODA, Cloudflare) und an GeoJS, dessen Betreiber nach eigenen Angaben australischem Recht unterliegt. Cloudflare ist nach eigenen Angaben unter dem EU-US Data Privacy Framework zertifiziert. Für USGS, IODA und GeoJS ist uns keine solche Zertifizierung bekannt. Dort besteht möglicherweise kein Datenschutzniveau, das dem der EU entspricht; insbesondere können Behörden auf Daten zugreifen, ohne dass Ihnen wirksame Rechtsbehelfe zustehen. Die Übermittlung Ihrer IP-Adresse an diese Stellen erfolgt deshalb nur aufgrund Ihrer ausdrücklichen Einwilligung durch den Klick (Art. 49 Abs. 1 lit. a DSGVO). Der Abruf beim RIPE NCC geht in die Niederlande.",
+          en: "The requests under section 4 go to parties in the United States (USGS, IODA, Cloudflare) and to GeoJS, whose operator according to its own information is subject to Australian law. According to its own information Cloudflare is certified under the EU-US Data Privacy Framework. We are not aware of such a certification for USGS, IODA and GeoJS. There may be no level of data protection there that corresponds to that of the EU; in particular, authorities may access data without effective legal remedies being available to you. Your IP address is therefore transferred to these parties only on the basis of your explicit consent given by the click (Art. 49(1)(a) GDPR). The request to the RIPE NCC goes to the Netherlands.",
+          tr: "Bölüm 4'teki istekler ABD'deki kurumlara (USGS, IODA, Cloudflare) ve işletmecisi kendi beyanına göre Avustralya hukukuna tabi olan GeoJS'ye gider. Cloudflare kendi beyanına göre AB-ABD Veri Gizliliği Çerçevesi kapsamında sertifikalıdır. USGS, IODA ve GeoJS için böyle bir sertifikadan haberdar değiliz. Oralarda AB'dekine denk bir veri koruma düzeyi bulunmayabilir; özellikle kamu makamları, size etkili başvuru yolları tanınmaksızın verilere erişebilir. Bu nedenle IP adresinizin bu kurumlara aktarımı yalnızca tıklamayla verdiğiniz açık rızaya dayanır (GDPR md. 49(1)(a)). RIPE NCC'ye yapılan istek Hollanda'ya gider."
         } }
       ]
     },
     {
-      titel: { de: "Keine Tracker, keine externen Ressourcen", en: "No trackers, no external resources", tr: "İzleyici yok, dış kaynak yok" },
+      titel: { de: "Keine weiteren Tracker, keine externen Ressourcen", en: "No further trackers, no external resources", tr: "Başka izleyici yok, dış kaynak yok" },
       teile: [
         { art: "absatz", text: {
-          de: "Wir binden keine Analyse- oder Werbe-Dienste, keinen Besucherzähler, keine externen Schriften, Kartendienste oder Content-Delivery-Netzwerke ein. Die Karten und den Globus zeichnet die Website selbst aus Daten, die mit ihr ausgeliefert werden. Ihre Angaben holt die Website beim Öffnen nicht von fremden Diensten.",
-          en: "We do not embed any analytics or advertising services, any visitor counter, any external fonts, map services or content delivery networks. The website draws the maps and the globe itself from data delivered with it. The website does not fetch its content from third-party services when it is opened.",
-          tr: "Analiz veya reklam hizmeti, ziyaretçi sayacı, dış yazı tipi, harita hizmeti ya da içerik dağıtım ağı kullanmıyoruz. Site, haritaları ve küreyi kendisiyle birlikte sunulan verilerden kendisi çizer. Site açılırken içeriğini üçüncü taraf hizmetlerden almaz."
+          de: "Über den genannten Besucherzähler hinaus binden wir keine Analyse- oder Werbe-Dienste, keine externen Schriften, Kartendienste oder Content-Delivery-Netzwerke ein. Die Karten und den Globus zeichnet die Website selbst aus Daten, die mit ihr ausgeliefert werden. Ihre Angaben holt die Website beim Öffnen nicht von fremden Diensten.",
+          en: "Beyond the visitor counter mentioned above, we embed no analytics or advertising services, no external fonts, map services or content delivery networks. The website draws the maps and the globe itself from data delivered with it. The website does not fetch its content from third-party services when it is opened.",
+          tr: "Belirtilen ziyaretçi sayacı dışında analiz veya reklam hizmeti, dış yazı tipi, harita hizmeti ya da içerik dağıtım ağı kullanmıyoruz. Site, haritaları ve küreyi kendisiyle birlikte sunulan verilerden kendisi çizer. Site açılırken içeriğini üçüncü taraf hizmetlerden almaz."
         } },
         { art: "absatz", text: {
           de: "Verweise auf Quellen und Betreiber führen zu fremden Websites. Eine Verbindung dorthin entsteht erst, wenn Sie einen Verweis anklicken; dann gelten die Datenschutzhinweise der jeweiligen Website.",

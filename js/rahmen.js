@@ -332,4 +332,15 @@
 
   document.documentElement.classList.toggle("ruhig", !bewegung);
   allesBauen();
+
+  // Besucherzähler GoatCounter: ohne Cookies, nur auf der öffentlichen Website, nie in lokalen Vorschauen.
+  const zaehlerName = "netz";
+  const lokal = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+  if (["http:", "https:"].includes(window.location.protocol) && !lokal) {
+    const zaehler = document.createElement("script");
+    zaehler.async = true;
+    zaehler.src = "https://gc.zgo.at/count.js";
+    zaehler.setAttribute("data-goatcounter", "https://" + zaehlerName + ".goatcounter.com/count");
+    document.body.appendChild(zaehler);
+  }
 })();

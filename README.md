@@ -10,7 +10,7 @@
 
 **In English:** Netz-Atlas shows how the internet is physically built: 73 selected submarine cables, their landing
 points, internet exchanges and documented outages, each with its source. Cut a cable and see which countries are
-affected and which detours remain. No cookies, no ads, nothing loaded from third parties until you click.
+affected and which detours remain. No cookies and no ads; a cookieless visitor counter, and live data only after you click.
 **[Open the English version](https://cehha79.github.io/netz-atlas/en/)**
 
 Ein Nachschlagewerk dazu, wie das weltweite Netz wirklich gebaut ist: Seekabel, Anlandeorte,
@@ -18,7 +18,7 @@ Internet-Knoten, Laufzeiten und belegte Störfälle, **in Deutsch, Englisch und 
 Angabe trägt Quelle und Prüfdatum. Ein Projekt von **MikaTec**.
 
 > Statische Website in Vanilla HTML, CSS und JavaScript: kein Framework, kein npm, kein eigener Server.
-> Die Quellseiten laufen offline per Doppelklick; für die Veröffentlichung baut ein eigenes Skript daraus fertiges HTML in `docs/`. Beim Öffnen ruft die Website keine fremden Dienste ab.
+> Die Quellseiten laufen offline per Doppelklick; für die Veröffentlichung baut ein eigenes Skript daraus fertiges HTML in `docs/`. Beim Öffnen läuft nur ein Besucherzähler ohne Cookies; Live-Daten kommen erst nach einem Klick.
 
 ## Ansichten
 
@@ -83,9 +83,9 @@ Dazu kommt die Datenschutzseite `datenschutz.html`.
   eigenes Netz von Seewegen. Sie zeigen nicht, wo ein Kabel wirklich liegt; das steht an jeder Karte.
 - **Näherung bleibt Näherung.** Was in den Schaubildern gerechnet oder vereinfacht ist, steht als
   Näherung oder Veranschaulichung da; jedes Schaubild nennt die Grenze seiner Darstellung.
-- **Nichts ungefragt abrufen.** Beim Öffnen erhält nur der Webserver die IP-Adresse des Besuchers.
+- **Nichts ungefragt abrufen.** Beim Öffnen erhalten nur der Webserver und der Besucherzähler (GoatCounter, ohne Cookies) die IP-Adresse.
   Erdbeben, Ausfälle, Routing, Standort und Messung der Verbindung werden erst nach einem Klick
-  abgerufen; am Knopf steht, an wen der Abruf geht. Keine Cookies, kein Besucherzähler, keine Werbung.
+  abgerufen; am Knopf steht, an wen der Abruf geht. Keine Cookies, keine Werbung.
 - **Ungeklärtes bleibt ungeklärt.** Bei Störfällen steht die Ursache nur dann als festgestellt da,
   wenn eine zuständige Stelle sie festgestellt hat.
 
