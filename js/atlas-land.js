@@ -120,7 +120,7 @@
       });
       const ortZeilen = d.orte.map(o => {
         const li = el("li", "land-zeile");
-        li.append(H.eigenname("span", o.name), el("small", "", o.kabel.length + " " + T("lnd.kabel")));
+        li.append(H.eigenname("span", o.name), el("small", "", o.kabel.length + " " + T(o.kabel.length === 1 ? "lnd.kabelEins" : "lnd.kabel")));
         return li;
       });
       const knotenZeilen = d.knoten.map(k => {

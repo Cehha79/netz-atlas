@@ -6,14 +6,19 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?logo=javascript&logoColor=black)
 ![Sprachen](https://img.shields.io/badge/Sprachen-DE%20%C2%B7%20EN%20%C2%B7%20TR-2f6df6)
 ![Deploy](https://img.shields.io/badge/Deploy-GitHub%20Pages-222)
-![Build](https://img.shields.io/badge/Build-none-3fb950)
+![Build](https://img.shields.io/badge/Build-Node%20%C2%B7%20kein%20npm-3fb950)
+
+**In English:** Netz-Atlas shows how the internet is physically built: 73 selected submarine cables, their landing
+points, internet exchanges and documented outages, each with its source. Cut a cable and see which countries are
+affected and which detours remain. No cookies, no ads, nothing loaded from third parties until you click.
+**[Open the English version](https://cehha79.github.io/netz-atlas/en/)**
 
 Ein Nachschlagewerk dazu, wie das weltweite Netz wirklich gebaut ist: Seekabel, Anlandeorte,
 Internet-Knoten, Laufzeiten und belegte Störfälle, **in Deutsch, Englisch und Türkisch**. Jede
 Angabe trägt Quelle und Prüfdatum. Ein Projekt von **MikaTec**.
 
-> Statische Website in Vanilla HTML, CSS und JavaScript: kein Build, kein Framework, kein Server.
-> Jede Seite läuft offline per Doppelklick. Beim Öffnen ruft die Website keine fremden Dienste ab.
+> Statische Website in Vanilla HTML, CSS und JavaScript: kein Framework, kein npm, kein eigener Server.
+> Die Quellseiten laufen offline per Doppelklick; für die Veröffentlichung baut ein eigenes Skript daraus fertiges HTML in `docs/`. Beim Öffnen ruft die Website keine fremden Dienste ab.
 
 ## Ansichten
 
