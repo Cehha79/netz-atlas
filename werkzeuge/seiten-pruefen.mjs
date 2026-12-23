@@ -25,6 +25,8 @@ const PRUEFEN = [
   ["start", "en/index.html", ""],
   ["start-de", "de/index.html", ""],
   ["start-tr", "tr/index.html", ""],
+  ["start-kappen", "de/index.html", "#kappen"],
+  ["start-gekappt", "tr/index.html", "#kappen=suez,bab-al-mandab,marea.0.45"],
   ["atlas", "de/atlas.html", ""],
   ["atlas-auswahl", "en/atlas.html", "#karte=marea"],
   ["atlas-land", "tr/atlas-land.html", ""],

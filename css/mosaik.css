@@ -1925,6 +1925,140 @@ textarea.eingabe:focus {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* „Kapp das Kabel“: Aufruf ganz oben, Leiste über der Karte, Folgen darunter */
+.kapp-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--a3) var(--a5);
+  padding: var(--a4);
+  border: 1px solid color-mix(in srgb, var(--rot) 55%, var(--rand));
+  border-left: 5px solid var(--rot);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--rot) 10%, var(--flaeche));
+  scroll-margin-top: 70px;
+}
+
+.kapp-band h2,
+.kapp-band p {
+  margin: 0;
+}
+
+.kapp-band p {
+  margin-top: var(--a1, 4px);
+  max-width: 80ch;
+  color: var(--tinte-2);
+}
+
+.kapp-band .knopf {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--rot) 65%, #000);
+  color: #fff;
+}
+
+.kapp-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a2);
+  margin-bottom: var(--a3);
+}
+
+.kapp-leiste .etikett {
+  margin: 0;
+}
+
+.kapp-leiste select.feld {
+  flex: 0 1 260px;
+  margin-left: auto;
+}
+
+@media (max-width: 899px) {
+  .kapp-leiste select.feld {
+    flex: 1 1 100%;
+  }
+}
+
+.kapp-folgen {
+  display: grid;
+  gap: var(--a4);
+  margin-top: var(--a4);
+}
+
+.kapp-folgen > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.kapp-folgen .kennzahlen {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kap-ab {
+  padding: var(--a3) var(--a4);
+  border-left: 4px solid var(--rot);
+  background: color-mix(in srgb, var(--rot) 12%, transparent);
+}
+
+.kap-spalten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  align-items: start;
+  gap: var(--a4);
+}
+
+.kap-weg {
+  display: grid;
+  gap: 2px;
+  padding: var(--a3) 0;
+  border-top: 1px solid var(--rand);
+}
+
+.kap-weg .kap-km {
+  font-size: var(--g-lese);
+  color: var(--orange);
+}
+
+.kap-weg.kein .kap-km {
+  color: var(--rot);
+}
+
+.kap-weg small {
+  color: var(--tinte-2);
+}
+
+.kap-laender {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: var(--a3) var(--a4);
+}
+
+.kap-land {
+  display: grid;
+  gap: 2px;
+}
+
+.kap-land span {
+  font-size: var(--g-klein);
+  color: var(--tinte-2);
+}
+
+.kap-land i {
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--orange) var(--anteil), var(--rand) var(--anteil));
+}
+
+.kap-land.ab i {
+  background: var(--rot);
+}
+
+.kap-liste summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
 .start-werkzeuge {
   display: flex;
   flex-wrap: wrap;
@@ -2073,7 +2207,7 @@ textarea.eingabe:focus {
   transform: translate(-50%, calc(-100% - 12px));
 }
 
-.lichttipp[hidden] {
+.lichtbuehne > [hidden] {
   display: none;
 }
 

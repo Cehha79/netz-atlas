@@ -1,7 +1,9 @@
 // Startseite: das Lichtnetz. Jedes Kabel leuchtet in der Farbe seines Meeres, Lichtpunkte wandern die Kabel
 // entlang, die Zeitreise lässt das Netz von 1858 bis heute wachsen. Darunter die Auskunft zum gewählten Kabel,
 // die Engstellen, die jüngsten Störfälle und die Kennzahlen mit Quelle.
-// Braucht js/karte.js (Projektion und Kabelwege), js/atlas.js, js/stoerfaelle.js und die Datendateien kabel,
+// Oben steht „Kapp das Kabel“: Im Kappmodus (zustand.kappen) reißt ein Klick das Kabel, js/kappen.js rechnet die Folgen.
+// Die Schnitte stehen in der Adresse (#kappen=suez,marea.0.42), damit sich ein Fall teilen lässt.
+// Braucht js/kappen.js, js/karte.js (Projektion und Kabelwege), js/atlas.js, js/stoerfaelle.js und die Datendateien kabel,
 // knoten, rootserver, vorfaelle, kennzahlen und engstellen.
 (() => {
   "use strict";
@@ -10,6 +12,7 @@
   const Klang = window.Klang;
   const A = window.Atlas;
   const S = window.Stoerfaelle;
+  const Kappen = window.Kappen;
   const kennzahlen = window.NETZ_KENNZAHLEN || [];
   const engstellen = window.NETZ_ENGSTELLEN || [];
   const root = window.NETZ_ROOT;
@@ -19,7 +22,10 @@
   // Jedes Meeresgebiet hat eine der acht geprüften Farben aus css/mosaik.css; die Arktis steht in der Schriftfarbe.
   const GEBIETE = [["atlantik", "--blau"], ["pazifik", "--violett"], ["mittelmeer", "--orange"], ["europa-asien", "--gelb"], ["afrika", "--tuerkis"], ["indik", "--pink"], ["asien", "--rot"], ["nord-ostsee", "--gruen"], ["arktis", "--tinte"]];
   const JETZT = new Date().getFullYear();
-  const zustand = { jahr: JETZT, gebiet: null, auswahl: null, spielt: false };
+  const zustand = { jahr: JETZT, gebiet: null, auswahl: null, spielt: false, kappen: false, schnitte: [] };
+  let kappPlatz = null;
+  let kappFolgen = null;
+  let rissZeit = 0;
   let frage = "";
   let trefferPlatz = null;
   let auskunftPlatz = null;
@@ -29,7 +35,9 @@
   const jahrVon = wert => wert ? Number(String(wert).slice(0, 4)) : null;
   // Ein Kabel ist im gewählten Jahr sichtbar, wenn es schon in Betrieb und noch nicht stillgelegt ist.
   // Geplante Kabel erscheinen nur im laufenden Jahr, gestrichelt.
+  // Der Kappmodus zeigt genau die Kabel in Betrieb, mit denen js/kappen.js rechnet.
   const sichtbar = k => {
+    if (zustand.kappen) return k.status === "betrieb";
     if (k.status === "geplant") return zustand.jahr >= JETZT;
     const beginn = jahrVon(k.inBetrieb);
     if (beginn === null || beginn > zustand.jahr) return false;
@@ -93,6 +101,191 @@
       reihe.append(feld);
     }
     titel.append(reihe);
+  }
+
+  // ---------- Kapp das Kabel ----------
+
+  const ausAdresse = () => /^kappen(=|$)/.test(window.Rahmen.auswahl()) ? window.Rahmen.auswahl().slice(7) : null;
+
+  function adresseSchreiben() {
+    try {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search + (zustand.kappen ? "#kappen" + (zustand.schnitte.length ? "=" + zustand.schnitte.join(",") : "") : ""));
+    } catch (_) {
+      return;
+    }
+  }
+
+  function kappen(schnitte) {
+    if (schnitte.length > zustand.schnitte.length) {
+      rissZeit = performance.now();
+      Klang.ton(130, 0.8, 0.35);
+    } else Klang.ton(880, 0.4);
+    zustand.schnitte = schnitte;
+    adresseSchreiben();
+    neu();
+  }
+
+  function kappmodus(an) {
+    Object.assign(zustand, { kappen: an, jahr: JETZT, spielt: false, gebiet: null, auswahl: null });
+    adresseSchreiben();
+    bauen();
+    document.getElementById("kappen").scrollIntoView({ block: an ? "start" : "nearest" });
+  }
+
+  function bandBauen() {
+    const band = el("section", "kapp-band");
+    band.id = "kappen";
+    const text = el("div");
+    text.append(el("h2", "", T("kap.titel")), el("p", "", T("kap.text")));
+    const knopf = el("button", "knopf", T(zustand.kappen ? "kap.ende" : "kap.start"));
+    knopf.type = "button";
+    knopf.addEventListener("click", () => {
+      kappmodus(!zustand.kappen);
+      Klang.doppelton();
+      const neuer = document.querySelector(".kapp-band .knopf");
+      if (neuer) neuer.focus({ preventScroll: true });
+    });
+    band.append(text, knopf);
+    return band;
+  }
+
+  // Leiste über der Karte im Kappmodus: Engstellen, Kabel aus der Liste.
+  function kappleisteBauen() {
+    const leiste = el("div", "kapp-leiste");
+    leiste.append(el("span", "etikett", T("kap.engstellen")));
+    for (const e of Kappen.engstellen) {
+      const knopf = el("button", "knopf leise klein", L(e.name));
+      knopf.type = "button";
+      knopf.dataset.id = e.id;
+      knopf.addEventListener("click", () => kappen(zustand.schnitte.includes(e.id) ? zustand.schnitte.filter(x => x !== e.id) : [...zustand.schnitte, e.id]));
+      leiste.append(knopf);
+    }
+    const wahl = el("select", "feld");
+    wahl.setAttribute("aria-label", T("kap.wahl"));
+    const leer = el("option", "", T("kap.waehlen"));
+    leer.value = "";
+    wahl.append(leer);
+    for (const k of [...Kappen.kabel].sort((a, b) => a.name.localeCompare(b.name))) {
+      const punkt = el("option", "", k.name);
+      punkt.value = k.id;
+      punkt.lang = "en";
+      wahl.append(punkt);
+    }
+    wahl.addEventListener("change", () => {
+      // Aus der Liste reißt der längste noch heile Abschnitt in der Mitte.
+      const heil = teilwege.filter(w => w.k.id === wahl.value && !gerissen(w)).sort((a, b) => b.gesamt - a.gesamt)[0];
+      wahl.value = "";
+      if (heil) kappen([...zustand.schnitte, heil.id + ".50"]);
+    });
+    leiste.append(wahl);
+    return leiste;
+  }
+
+  function folgenZeigen() {
+    for (const knopf of document.querySelectorAll(".kapp-leiste button")) knopf.setAttribute("aria-pressed", String(zustand.schnitte.includes(knopf.dataset.id)));
+    if (!zustand.schnitte.length) {
+      kappFolgen = null;
+      const leer = el("div", "auskunft start-leer");
+      leer.append(el("h3", "", T("kap.leerTitel")), el("p", "profil-text", T("kap.leer")));
+      kappPlatz.replaceChildren(leer);
+      return;
+    }
+    const { e, teile: inhalt } = Kappen.ergebnis(zustand.schnitte);
+    kappFolgen = e;
+    const reihe = el("div", "reihe");
+    for (const [text, tun] of [
+      [T("kap.link"), async knopf => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          knopf.textContent = T("kap.kopiert");
+        } catch (_) {
+          knopf.textContent = T("kap.nichtKopiert");
+        }
+      }],
+      [T("kap.zurueck"), () => kappen(zustand.schnitte.slice(0, -1))],
+      [T("kap.reparieren"), () => kappen([])]
+    ]) {
+      const knopf = el("button", "knopf klein leise", text);
+      knopf.type = "button";
+      knopf.addEventListener("click", () => tun(knopf));
+      reihe.append(knopf);
+    }
+    kappPlatz.replaceChildren(reihe, ...inhalt, H.grenze(T("kap.grenze").replace("{zahl}", Kappen.kabel.length)));
+  }
+
+  const gerissen = w => kappFolgen && kappFolgen.risse.find(r => r.kante.id === w.id);
+
+  // Bildpunkt an einer Stelle (0 bis 1) eines Abschnitts.
+  function stelleAuf(w, stelle) {
+    let rest = stelle * w.gesamt;
+    for (let n = 0; n < w.stuecke.length; n++) {
+      const l = w.laengen[n];
+      const s = w.stuecke[n];
+      if (rest > l[l.length - 1] && n < w.stuecke.length - 1) {
+        rest -= l[l.length - 1];
+        continue;
+      }
+      let i = 1;
+      while (i < l.length - 1 && l[i] < rest) i++;
+      if (s.length < 2) return s[0];
+      const f = Math.max(0, Math.min(1, (rest - l[i - 1]) / Math.max(0.001, l[i] - l[i - 1])));
+      return [s[i - 1][0] + (s[i][0] - s[i - 1][0]) * f, s[i - 1][1] + (s[i][1] - s[i - 1][1]) * f];
+    }
+    return [0, 0];
+  }
+
+  // Risse und getroffene Orte über dem Netz; ein frischer Riss schlägt einen Ring.
+  function risseZeichnen(g, jetzt) {
+    if (!kappFolgen) return;
+    const rot = css("--rot");
+    const ab = new Set(kappFolgen.ab);
+    const getroffen = new Set([...kappFolgen.kabel].flatMap(k => k.orte.map(o => o.name + "|" + o.land)));
+    for (const o of Kappen.orte.values()) {
+      if (!getroffen.has(o.id) && !ab.has(o.land)) continue;
+      const [x, y] = xy(o.lon, o.lat);
+      g.fillStyle = ab.has(o.land) ? rot : css("--orange");
+      g.beginPath(); g.arc(x, y, ab.has(o.land) ? 4.5 : 3, 0, 7); g.fill();
+    }
+    const alter = (jetzt - rissZeit) / 900;
+    for (const r of kappFolgen.risse) {
+      const w = teilwege.find(x => x.id === r.kante.id);
+      const [x, y] = r.punkt ? xy(r.punkt[1], r.punkt[0]) : stelleAuf(w, r.stelle);
+      g.fillStyle = css("--grund");
+      g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill();
+      g.strokeStyle = rot;
+      g.lineWidth = 2.4;
+      g.beginPath(); g.moveTo(x - 4, y - 4); g.lineTo(x + 4, y + 4); g.moveTo(x + 4, y - 4); g.lineTo(x - 4, y + 4); g.stroke();
+      if (alter < 1 && window.Rahmen.bewegung()) {
+        g.globalAlpha = 1 - alter;
+        g.beginPath(); g.arc(x, y, 8 + 46 * alter, 0, 7); g.stroke();
+        g.globalAlpha = 1;
+      }
+    }
+  }
+
+  // Nächster heiler Abschnitt zu einem Bildpunkt, mit der Stelle darauf in Prozent.
+  function naechsterTeil(px, py) {
+    let beste = null;
+    let abstand = 14;
+    for (const w of teilwege) {
+      if (gerissen(w)) continue;
+      let vorher = 0;
+      w.stuecke.forEach((s, n) => {
+        const l = w.laengen[n];
+        for (let i = 1; i < s.length; i++) {
+          const dx = s[i][0] - s[i - 1][0];
+          const dy = s[i][1] - s[i - 1][1];
+          const t = Math.max(0, Math.min(1, ((px - s[i - 1][0]) * dx + (py - s[i - 1][1]) * dy) / (dx * dx + dy * dy || 1)));
+          const d = Math.hypot(px - s[i - 1][0] - t * dx, py - s[i - 1][1] - t * dy);
+          if (d < abstand) {
+            abstand = d;
+            beste = { w, k: w.k, stelle: Math.max(1, Math.min(99, Math.round((vorher + l[i - 1] + t * (l[i] - l[i - 1])) / Math.max(0.001, w.gesamt) * 100))) };
+          }
+        }
+        vorher += l[l.length - 1];
+      });
+    }
+    return beste;
   }
 
   // ---------- Suche ----------
@@ -165,7 +358,13 @@
     regler.setAttribute("aria-label", T("start.jahr"));
     const jahrText = el("b", "zahl");
     zeitleiste.append(spielen, regler, jahrText);
-    abschnitt.append(meere, buehne, zeitleiste, el("p", "notiz", T("start.lichtHinweis")));
+    if (zustand.kappen) {
+      kappPlatz = el("div", "kapp-folgen");
+      kappPlatz.setAttribute("aria-live", "polite");
+      zaehler.hidden = true;
+      jahrGross.hidden = true;
+      abschnitt.append(kappleisteBauen(), buehne, kappPlatz);
+    } else abschnitt.append(meere, buehne, zeitleiste, el("p", "notiz", T("start.lichtHinweis")));
     teile = { meere, buehne, leinwand, zaehler, jahrGross, tipp, spielen, regler, jahrText };
 
     regler.addEventListener("input", () => {
@@ -180,13 +379,14 @@
     });
     leinwand.addEventListener("pointermove", ereignis => {
       const r = leinwand.getBoundingClientRect();
-      const k = naechstes(ereignis.clientX - r.left, ereignis.clientY - r.top);
+      const teil = zustand.kappen ? naechsterTeil(ereignis.clientX - r.left, ereignis.clientY - r.top) : null;
+      const k = zustand.kappen ? teil && teil.k : naechstes(ereignis.clientX - r.left, ereignis.clientY - r.top);
       if (!k) {
         tipp.hidden = true;
         leinwand.style.cursor = "default";
         return;
       }
-      leinwand.style.cursor = "pointer";
+      leinwand.style.cursor = zustand.kappen ? "crosshair" : "pointer";
       tipp.replaceChildren(H.eigenname("b", k.name), el("span", "", T("gebiet." + k.gebiet) + " · " + (jahrVon(k.inBetrieb) || T("karte.geplant")) + (k.kapazitaetTbit ? " · " + H.zahlText(k.kapazitaetTbit, 2) + " Tbit/s" : "")));
       tipp.style.left = (ereignis.clientX - r.left) + "px";
       tipp.style.top = (ereignis.clientY - r.top) + "px";
@@ -195,6 +395,11 @@
     leinwand.addEventListener("pointerleave", () => { tipp.hidden = true; });
     leinwand.addEventListener("click", ereignis => {
       const r = leinwand.getBoundingClientRect();
+      if (zustand.kappen) {
+        const teil = naechsterTeil(ereignis.clientX - r.left, ereignis.clientY - r.top);
+        if (teil) kappen([...zustand.schnitte, teil.w.id + "." + teil.stelle]);
+        return;
+      }
       const k = naechstes(ereignis.clientX - r.left, ereignis.clientY - r.top);
       if (k) waehlen("kabel", k.id);
       else if (zustand.auswahl) {
@@ -212,6 +417,8 @@
   let dichte = 1;
   let massstab = 1;
   let wege = [];
+  // Dieselben Wege je Abschnitt zwischen zwei Anlandeorten, für den Kappmodus.
+  let teilwege = [];
   const NORD = 78;
   const SUED = -56;
   function xy(lon, lat) {
@@ -235,8 +442,8 @@
       c.height = hoehe * dichte;
     }
     leinwand.style.height = hoehe + "px";
-    wege = A.kabel.map(k => {
-      const punkte = window.Karte.kabelweg(k).map(([lat, lon]) => xy(lon, lat));
+    const wegAus = (k, verlauf) => {
+      const punkte = verlauf.map(([lat, lon]) => xy(lon, lat));
       const stuecke = [[]];
       for (let i = 0; i < punkte.length; i++) {
         if (i && Math.abs(punkte[i][0] - punkte[i - 1][0]) > breite / 2) stuecke.push([]);
@@ -248,8 +455,10 @@
         return l;
       });
       const farbe = (GEBIETE.find(g => g[0] === k.gebiet) || [0, "--tinte"])[1];
-      return { k, stuecke, laengen, staerke: Math.min(1, Math.sqrt(k.kapazitaetTbit || 10) / 16), farbe: css(farbe) };
-    });
+      return { k, stuecke, laengen, gesamt: laengen.reduce((summe, l) => summe + l[l.length - 1], 0), staerke: Math.min(1, Math.sqrt(k.kapazitaetTbit || 10) / 16), farbe: css(farbe) };
+    };
+    wege = A.kabel.map(k => wegAus(k, window.Karte.kabelweg(k)));
+    teilwege = Kappen.kabel.flatMap(k => window.Karte.kabelteile(k).map((verlauf, i) => Object.assign(wegAus(k, verlauf), { id: k.id + "." + i })));
   }
 
   function grundZeichnen() {
@@ -299,8 +508,20 @@
     g.globalCompositeOperation = hell ? "source-over" : "lighter";
     g.lineCap = "round";
     g.lineJoin = "round";
-    for (const w of wege) {
+    for (const w of zustand.kappen ? teilwege : wege) {
       if (!sichtbar(w.k)) continue;
+      if (zustand.kappen && gerissen(w)) {
+        g.setLineDash([3, 5]);
+        g.strokeStyle = css("--rot");
+        g.globalAlpha = 0.55;
+        g.lineWidth = 1;
+        for (const s of w.stuecke) {
+          g.beginPath();
+          s.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+          g.stroke();
+        }
+        continue;
+      }
       const gewaehlt = zustand.auswahl && zustand.auswahl.art === "kabel" && zustand.auswahl.id === w.k.id;
       g.setLineDash(w.k.status === "geplant" ? [6, 6] : []);
       g.strokeStyle = w.farbe;
@@ -372,9 +593,9 @@
     if (window.Rahmen.bewegung()) {
       s.setTransform(dichte, 0, 0, dichte, 0, 0);
       s.globalCompositeOperation = window.matchMedia("(prefers-color-scheme: light)").matches ? "source-over" : "lighter";
-      for (const w of wege) {
-        if (!sichtbar(w.k) || w.k.status === "geplant" || leise(w.k)) continue;
-        const anzahl = 1 + Math.round(w.staerke * 4);
+      for (const w of zustand.kappen ? teilwege : wege) {
+        if (!sichtbar(w.k) || w.k.status === "geplant" || leise(w.k) || (zustand.kappen && gerissen(w))) continue;
+        const anzahl = zustand.kappen ? 1 + Math.round(w.staerke * w.gesamt / breite * 6) : 1 + Math.round(w.staerke * 4);
         w.stuecke.forEach((st, si) => {
           const l = w.laengen[si];
           const gesamt = l[l.length - 1];
@@ -397,6 +618,10 @@
         });
       }
       s.globalCompositeOperation = "source-over";
+    }
+    if (zustand.kappen) {
+      s.setTransform(dichte, 0, 0, dichte, 0, 0);
+      risseZeichnen(s, jetzt);
     }
     requestAnimationFrame(bild);
   }
@@ -509,22 +734,46 @@
   // ---------- Ablauf ----------
 
   function neu() {
+    if (zustand.kappen) folgenZeigen();
+    else kappFolgen = null;
     grundZeichnen();
     zaehlen();
-    auskunftZeigen();
+    if (!zustand.kappen) auskunftZeigen();
   }
 
   function bauen() {
     kopfZahlen();
     trefferPlatz = el("div", "atlas-treffer");
-    ziel.replaceChildren(sucheBauen(), trefferPlatz, lichtnetzBauen(), untenBauen(), stoerfaelleBauen(), kennzahlenBauen());
+    ziel.replaceChildren(bandBauen(), ...(zustand.kappen ? [lichtnetzBauen()] : [sucheBauen(), trefferPlatz, lichtnetzBauen(), untenBauen()]), stoerfaelleBauen(), kennzahlenBauen());
     anpassen();
     neu();
     suchen();
     requestAnimationFrame(bild);
   }
 
+  // Ein geteilter Fall (#kappen=…) öffnet den Kappmodus mit seinen Schnitten.
+  function adresseLesen() {
+    const text = ausAdresse();
+    if (text === null) return false;
+    // Der Sprung aus der Leiste (#kappen ohne Schnitte) behält, was schon gekappt ist.
+    Object.assign(zustand, { kappen: true, schnitte: text ? Kappen.lesen(text) : zustand.schnitte, jahr: JETZT, spielt: false, gebiet: null, auswahl: null });
+    rissZeit = performance.now();
+    return true;
+  }
+
   document.addEventListener("sprachwechsel", bauen);
+  window.addEventListener("hashchange", () => {
+    if (adresseLesen()) {
+      adresseSchreiben();
+      bauen();
+      document.getElementById("kappen").scrollIntoView({ block: "start" });
+    } else if (zustand.kappen) {
+      zustand.kappen = false;
+      bauen();
+      const sprung = document.getElementById(window.location.hash.slice(1));
+      if (sprung) sprung.scrollIntoView({ block: "start" });
+    }
+  });
   document.addEventListener("bewegungswechsel", neu);
   window.addEventListener("resize", () => {
     anpassen();
@@ -537,5 +786,6 @@
       feld.focus();
     }
   });
+  adresseLesen();
   bauen();
 })();

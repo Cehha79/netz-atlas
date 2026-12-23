@@ -50,13 +50,13 @@ Angabe trägt Quelle und Prüfdatum. Ein Projekt von **MikaTec**.
   </tr>
 </table>
 
-Die Bilder zeigen den Stand vom 30.11.2026.
+Die Bilder zeigen den Stand vom 23.12.2026.
 
 ## Die neun Bereiche
 
 | Nr. | Bereich | Inhalt |
 |---|---|---|
-| 01 | Lichtnetz | alle Kabel als Lichter in der Farbe ihres Meeres, Zeitreise von 1858 bis heute, Suche, Engstellen, jüngste Störfälle, Kennzahlen mit Quelle |
+| 01 | Lichtnetz | „Kapp das Kabel“: ein Klick lässt ein Kabel oder eine ganze Engstelle reißen, die Seite zeigt betroffene Länder und Umwege; dazu alle Kabel als Lichter in der Farbe ihres Meeres, Zeitreise von 1858 bis heute, Suche, Engstellen, jüngste Störfälle, Kennzahlen mit Quelle |
 | 02 | Atlas | flache Weltkarte und Globus mit allen ausgewählten Kabeln, Anlandeorten und Knoten; „Dein Land im Netz“ zeigt je Land, was die Website belegt, dazu belegte Werte zu Inseln aus einer Studie |
 | 03 | Kabel | Verzeichnis mit Profil: Länge, Inbetriebnahme, Eigentümer, Anlandeorte, Quellen, offene Angaben; wem die Kabel gehören und die neuen Großkabel der Technikkonzerne |
 | 04 | Knoten | Internet-Knoten, Anlandeorte und die Root-Server der Namensauflösung |
@@ -130,6 +130,8 @@ netz-atlas/
 - `js/karte.js` zeichnet die Weltkarte als flaches Rechteck in der Miller-Projektion (58° Süd bis 80° Nord)
   auf eine Leinwand und führt die Kabelverläufe über das Netz der Seewege. Entfernungen werden weiter
   auf der Kugel gerechnet. Die Startseite nutzt dieselbe Projektion für das Lichtnetz (`js/start.js`).
+- `js/kappen.js` rechnet „Kapp das Kabel“: ein Netz aus den Abschnitten der Kabel in Betrieb, ohne Leitungen über Landesgrenzen
+  und ohne Kabel außerhalb der Auswahl. Der Fall steht in der Adresse und lässt sich teilen.
 - Jedes Meeresgebiet hat überall dieselbe Farbe: Atlantik blau, Pazifik violett, Mittelmeer orange,
   Europa–Asien gelb, Afrika türkis, Indischer Ozean pink, Asien rot, Nord- und Ostsee grün, Arktis weiß.
 - Der Globus nutzt die Bibliothek `globe.gl`, die lokal in `vendor/` liegt und erst geladen wird,

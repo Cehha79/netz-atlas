@@ -126,15 +126,19 @@ window.Karte = (() => {
     return punkte;
   }
 
+  // Die Abschnitte eines Kabels: je zwei aufeinanderfolgende Anlandeorte ein schematischer Verlauf.
+  const teilSpeicher = new Map();
+  function kabelteile(kabel) {
+    if (!teilSpeicher.has(kabel.id)) teilSpeicher.set(kabel.id, kabel.orte.slice(1).map((ort, i) => abschnitt(kabel.orte[i], ort)));
+    return teilSpeicher.get(kabel.id);
+  }
+
   const wegSpeicher = new Map();
   // Der ganze schematische Verlauf eines Kabels als Liste aus [Breite, Länge].
   function kabelweg(kabel) {
     if (wegSpeicher.has(kabel.id)) return wegSpeicher.get(kabel.id);
     const punkte = [];
-    for (let i = 1; i < kabel.orte.length; i++) {
-      const teil = abschnitt(kabel.orte[i - 1], kabel.orte[i]);
-      punkte.push(...(i === 1 ? teil : teil.slice(1)));
-    }
+    kabelteile(kabel).forEach((teil, i) => punkte.push(...(i ? teil.slice(1) : teil)));
     wegSpeicher.set(kabel.id, punkte);
     return punkte;
   }
@@ -650,5 +654,5 @@ window.Karte = (() => {
     };
   }
 
-  return { bauen, kabelweg, orteAus, entfernung, projizieren };
+  return { bauen, kabelweg, kabelteile, orteAus, entfernung, projizieren };
 })();

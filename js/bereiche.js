@@ -21,6 +21,12 @@ window.NETZ_BEREICHE = [
     },
     bausteine: [
       {
+        anker: "kappen",
+        name: { de: "Kapp das Kabel", en: "Cut the cable", tr: "Kabloyu kes" },
+        text: { de: "Ein Kabel reißt: welche Länder es trifft und welche Umwege bleiben", en: "A cable snaps: which countries are hit and which detours remain", tr: "Bir kablo kopar: hangi ülkeler etkilenir, hangi yollar kalır" },
+        stand: "fertig"
+      },
+      {
         anker: "lichtnetz",
         name: { de: "Zeitreise 1858 bis heute", en: "Time travel 1858 to today", tr: "1858'den bugüne zaman yolculuğu" },
         text: { de: "Das Netz wächst Jahr für Jahr, jedes Kabel in der Farbe seines Meeres", en: "The network grows year by year, each cable in the colour of its sea", tr: "Ağ yıl yıl büyür, her kablo kendi denizinin renginde" },
