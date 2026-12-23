@@ -57,7 +57,7 @@ Die Bilder zeigen den Stand vom 23.12.2026.
 | Nr. | Bereich | Inhalt |
 |---|---|---|
 | 01 | Lichtnetz | „Kapp das Kabel“: ein Klick lässt ein Kabel oder eine ganze Engstelle reißen, die Seite zeigt betroffene Länder und Umwege; dazu alle Kabel als Lichter in der Farbe ihres Meeres, Zeitreise von 1858 bis heute, Suche, Engstellen, jüngste Störfälle, Kennzahlen mit Quelle |
-| 02 | Atlas | flache Weltkarte und Globus mit allen ausgewählten Kabeln, Anlandeorten und Knoten; „Dein Land im Netz“ zeigt je Land, was die Website belegt, dazu belegte Werte zu Inseln aus einer Studie |
+| 02 | Atlas | flache Weltkarte und Globus mit allen ausgewählten Kabeln, Anlandeorten und Knoten; „Dein Land im Netz“ zeigt auf einer eigenen Seite je Land, was die Website belegt, dazu belegte Werte zu Inseln aus einer Studie |
 | 03 | Kabel | Verzeichnis mit Profil: Länge, Inbetriebnahme, Eigentümer, Anlandeorte, Quellen, offene Angaben; wem die Kabel gehören und die neuen Großkabel der Technikkonzerne |
 | 04 | Knoten | Internet-Knoten, Anlandeorte und die Root-Server der Namensauflösung |
 | 05 | Technik | zehn bedienbare Schaubilder (Laufzeit, Seekabel, Paketweg, Namensauflösung, Routing, Austauschpunkt, Satellit, Umwege um Suez und Russland, Reparatur und Lebenslauf, Inhalte in der Nähe) und ein Glossar |
@@ -97,6 +97,7 @@ Die Daten liegen getrennt von der Darstellung in `daten/`:
 | `engstellen.js` | Meerengen mit besonders vielen Kabeln | von Hand, Berichte von ITU/ICPC und APNIC |
 | `kennzahlen.js` | Kennzahlen der Startseite | von Hand, je Zahl eine genannte Quelle |
 | `seewege.js` | Netz aus Punkten auf See für die schematischen Verläufe | eigene Arbeit |
+| `laender.js` | Einleitung und Besonderheiten einzelner Länder | von Hand, je Punkt mit Quelle |
 | `land.js` | Landflächen der Karten | per Skript aus [Natural Earth](https://www.naturalearthdata.com/) (gemeinfrei) |
 | `glossar.js`, `methodik.js`, `datenschutz.js` | Fachbegriffe, Beschreibung der Datenarten, Datenschutzhinweise | eigene Texte |
 

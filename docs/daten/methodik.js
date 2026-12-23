@@ -62,6 +62,12 @@ window.NETZ_DATENARTEN = [
     pflege: { de: "Von Hand, als Zitat. Neue Werte nur aus einer neuen Veröffentlichung.", en: "By hand, as a quotation. New values only from a new publication.", tr: "Elle, alıntı olarak. Yeni değerler yalnızca yeni bir yayından." }
   },
   {
+    id: "laender",
+    name: { de: "Besonderheiten einzelner Länder", en: "Special features of individual countries", tr: "Tek tek ülkelerin özellikleri" },
+    herkunft: { de: "Behörden (BSH, BTK), Mitteilungen der Betreiber und die Fachseite submarinenetworks.com, je Punkt mit Quelle. Alle übrigen Angaben einer Länderseite rechnet die Website aus Kabeln, Knoten und Störfällen.", en: "Authorities (BSH, BTK), announcements of operators and the specialist site submarinenetworks.com, each point with its source. All other details of a country page are calculated from cables, exchanges and incidents.", tr: "Kurumlar (BSH, BTK), işletmecilerin açıklamaları ve uzman site submarinenetworks.com, her madde kaynağıyla. Ülke sayfasındaki diğer bütün bilgiler kablolardan, değişim noktalarından ve arızalardan hesaplanır." },
+    pflege: { de: "Von Hand. Bisher Deutschland und die Türkei.", en: "By hand. So far Germany and Turkey.", tr: "Elle. Şimdiye kadar Almanya ve Türkiye." }
+  },
+  {
     id: "kennzahlen",
     name: { de: "Kennzahlen der Startseite", en: "Key figures on the start page", tr: "Başlangıç sayfasındaki temel sayılar" },
     herkunft: { de: "Je Zahl eine genannte Quelle: TeleGeography, ITU und ICPC, Packet Clearing House, CIDR Report, root-servers.org.", en: "One named source per figure: TeleGeography, ITU and ICPC, Packet Clearing House, CIDR Report, root-servers.org.", tr: "Her sayı için adı verilen bir kaynak: TeleGeography, ITU ve ICPC, Packet Clearing House, CIDR Report, root-servers.org." },

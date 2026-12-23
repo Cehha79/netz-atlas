@@ -302,6 +302,22 @@ if (engstellen) {
   quellenPruefen(Object.values(fenster.NETZ_ENGSTELLEN_QUELLEN || {}), "Engstellen");
 }
 
+const laender = daten("daten/laender.js", "NETZ_LAENDER");
+if (laender) {
+  umfang["Länder mit Besonderheiten"] = Object.keys(laender).length;
+  if (!istDatum((fenster.NETZ_LAENDER_STAND || {}).geprueftAm)) melden("Länder: geprueftAm fehlt");
+  const belegt = new Set([...(kabel || []).flatMap(k => k.orte.map(o => o.land)), ...(knoten || []).map(k => k.land)]);
+  for (const [kennung, land] of Object.entries(laender)) {
+    if (!belegt.has(kennung)) melden("Land " + kennung + ": kein Kabel und kein Knoten in den Daten");
+    dreisprachig(land.text, "Land " + kennung + " text");
+    land.punkte.forEach((p, n) => {
+      dreisprachig(p.titel, "Land " + kennung + " Punkt " + (n + 1) + " titel");
+      dreisprachig(p.text, "Land " + kennung + " Punkt " + (n + 1) + " text");
+      quellenPruefen(p.quellen, "Land " + kennung + " Punkt " + (n + 1));
+    });
+  }
+}
+
 const inseln = daten("daten/inseln.js", "NETZ_INSELN");
 if (inseln) {
   umfang.Inseln = inseln.length;

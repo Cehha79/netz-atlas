@@ -2841,6 +2841,48 @@ a.tafel time {
 }
 
 /* Atlas, Reiter „Dein Land im Netz“ */
+.land-mehr {
+  display: grid;
+  gap: var(--a4);
+  margin: var(--a5) 0;
+}
+
+.land-mehr .tafel p {
+  margin-bottom: var(--a3);
+}
+
+.land-block h3:not(:has(small)) {
+  justify-content: flex-start;
+}
+
+.land-mehr > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.land-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a2);
+}
+
+.land-link {
+  padding: 5px 11px;
+  border: 1px solid var(--rand);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--tinte);
+}
+
+.land-link:hover {
+  border-color: var(--f);
+}
+
+.land-link small {
+  margin-left: 6px;
+  color: var(--tinte-2);
+}
+
 .land-oben {
   display: grid;
   grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);

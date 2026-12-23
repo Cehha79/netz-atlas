@@ -27,6 +27,11 @@
   let zaehler = null;
 
   const landName = H.landName;
+  function landVerweis(kennung) {
+    const a = window.Rahmen.el("a", "", landName(kennung));
+    a.href = window.Rahmen.adresseVon("atlas.html#land=" + kennung);
+    return a;
+  }
 
   function passt(k) {
     if (!frage) return true;
@@ -124,7 +129,7 @@
       stammdaten.push(el("p", "hinweis", T("kab.offen") + ": " + namen.join(", ")));
     }
 
-    const orte = H.tabelle("orte", [T("kab.ort"), T("kab.land")], k.orte.map(o => ({ zellen: [H.eigenname("span", o.name), landName(o.land)] })));
+    const orte = H.tabelle("orte", [T("kab.ort"), T("kab.land")], k.orte.map(o => ({ zellen: [H.eigenname("span", o.name), landVerweis(o.land)] })));
     const ortTeile = [orte];
     if (k.weitereOrte) ortTeile.push(el("p", "notiz", "+ " + k.weitereOrte + " " + T("kab.weitereOrte")));
     ortTeile.push(el("p", "notiz", T("kab.ortHinweis")));

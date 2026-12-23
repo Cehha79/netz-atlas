@@ -6,7 +6,7 @@
 // Sprache, wartet, bis die Skripte den Inhalt aufgebaut haben, und speichert das fertige HTML.
 // So steht der Inhalt im HTML und ist auch ohne JavaScript lesbar (Suchmaschinen, Vorschau beim
 // Teilen). Im Browser bauen die Skripte die Seite wie gewohnt neu auf.
-// Je Sprache läuft ein eigener Chrome, alle drei gleichzeitig.
+// Je Sprache teilen sich mehrere Chrome die Seiten; alle laufen gleichzeitig.
 // Braucht Node ab Version 22 und Google Chrome. Kein npm, keine fremden Pakete.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -21,7 +21,8 @@ const BASIS = "https://cehha79.github.io/netz-atlas/";
 const SPRACHEN = ["en", "de", "tr"];
 const LOCALE = { en: "en_GB", de: "de_DE", tr: "tr_TR" };
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const PORT = { en: 9341, de: 9342, tr: 9343 };
+const PORT = { en: 9341, de: 9361, tr: 9381 };
+const TEILE = 2;
 const mitBildern = process.argv.includes("--bilder");
 const heute = new Date().toISOString().slice(0, 10);
 
@@ -36,6 +37,8 @@ const nebenseiten = laden("js/bereiche.js", "NETZ_NEBENSEITEN") || [];
 const kabel = laden("daten/kabel.js", "NETZ_KABEL");
 const knoten = laden("daten/knoten.js", "NETZ_KNOTEN");
 const vorfaelle = laden("daten/vorfaelle.js", "NETZ_VORFAELLE");
+// Jedes Land mit einem Anlandeort oder Knoten bekommt eine Seite, wie in js/atlas-land.js.
+const laender = [...new Set([...kabel.flatMap(k => k.orte.map(o => o.land)), ...knoten.map(k => k.land)])].sort();
 
 // Jede Seite: Quelle, Auswahl (die Stelle nach dem # in der Quelladresse) und Name der gebauten Datei.
 // Die Namen bildet js/rahmen.js in gebauteAdresse() ebenso; pruefen.js gleicht beides über die Verweise ab.
@@ -45,6 +48,7 @@ const seiten = [
   ...bereiche.flatMap(b => b.bausteine.filter(x => x.id).slice(1).map(x => ({ quelle: b.datei, auswahl: x.id, datei: b.datei.replace(".html", "-" + x.id + ".html") }))),
   ...kabel.map(k => ({ quelle: "kabel.html", auswahl: k.id, datei: "kabel-" + k.id + ".html" })),
   ...knoten.map(k => ({ quelle: "knoten.html", auswahl: "ixp=" + k.id, datei: "ixp-" + k.id + ".html" })),
+  ...laender.map(l => ({ quelle: "atlas.html", auswahl: "land=" + l, datei: "land-" + l.toLowerCase() + ".html" })),
   ...vorfaelle.map(f => ({ quelle: "stoerfaelle.html", auswahl: "faelle=" + f.id, datei: "stoerfall-" + f.id + ".html" }))
 ];
 // Frühere Seiten, deren Inhalt heute im Atlas steht.
@@ -269,9 +273,9 @@ function sitemap() {
 
 // ---------- Ablauf ----------
 
-async function spracheBauen(sprache) {
-  const { cdp, aufrufen, auswerten } = await chromeStarten(PORT[sprache]);
-  for (const seite of seiten) {
+async function teilBauen(sprache, teil) {
+  const { cdp, aufrufen, auswerten } = await chromeStarten(PORT[sprache] + teil);
+  for (const seite of seiten.filter((_, nummer) => nummer % TEILE === teil)) {
     await aufrufen(seite.quelle, seite.auswahl, sprache);
     const ergebnis = await auswerten(abzug, {
       sprache,
@@ -286,7 +290,7 @@ async function spracheBauen(sprache) {
     if (ergebnis.fehler) throw new Error(seite.datei + " (" + sprache + ") meldet einen Fehler: " + ergebnis.fehler);
     schreiben(path.join(sprache, seite.datei), ergebnis.html);
   }
-  if (mitBildern) {
+  if (mitBildern && teil === 0) {
     await cdp("Emulation.setDeviceMetricsOverride", { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
     await aufrufen("index.html", "", sprache);
     await auswerten(bildAnsicht, null);
@@ -294,7 +298,6 @@ async function spracheBauen(sprache) {
     const bild = await cdp("Page.captureScreenshot", { format: "jpeg", quality: 86 });
     schreiben(path.join("assets", "vorschau-" + sprache + ".jpg"), Buffer.from(bild.data, "base64"));
   }
-  console.log(sprache + ": " + seiten.length + " Seiten");
 }
 
 async function lauf() {
@@ -306,7 +309,7 @@ async function lauf() {
   if (!mitBildern) for (const sprache of SPRACHEN) if (fs.existsSync(path.join(ziel, "assets", "vorschau-" + sprache + ".jpg"))) geschrieben.add(path.join("assets", "vorschau-" + sprache + ".jpg"));
   schreiben(".nojekyll", "");
 
-  await Promise.all(SPRACHEN.map(spracheBauen));
+  await Promise.all(SPRACHEN.flatMap(sprache => Array.from({ length: TEILE }, (_, teil) => teilBauen(sprache, teil))));
 
   const alle = [...bereiche, ...nebenseiten];
   for (const b of alle) schreiben(b.datei, weiche(b.datei, b.id === "start" ? "Netz-Atlas" : b.name.en + " · Netz-Atlas"));

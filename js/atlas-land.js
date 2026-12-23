@@ -1,7 +1,9 @@
 // Atlas, Baustein „Dein Land im Netz“: alles, was diese Website zu einem Land belegt hat: Kabel der Auswahl,
 // Anlandeorte, Internet-Knoten und betroffene Störfälle, dazu belegte Einzelwerte zu Inseln aus einer Studie.
 // Keine Gesamtzahl je Land: Eine freie, vollständige Quelle dafür gibt es nicht (Recherche vom 30.11.2026).
-// Die Auswahl steht in der Adresse (#land=DE). Braucht js/atlas.js, js/stoerfaelle.js und daten/inseln.js.
+// Dazu Länder an denselben Kabeln, ein Fall für „Kapp das Kabel“ und, wo gepflegt, belegte Besonderheiten.
+// Die Auswahl steht in der Adresse (#land=DE); gebaut hat jedes Land eine eigene Seite (land-de.html).
+// Braucht js/atlas.js, js/stoerfaelle.js, daten/inseln.js und daten/laender.js.
 (() => {
   "use strict";
   const { T, L, el } = window.Rahmen;
@@ -10,6 +12,7 @@
   const A = window.Atlas;
   const S = window.Stoerfaelle;
   const inseln = window.NETZ_INSELN || [];
+  const besonderes = window.NETZ_LAENDER || {};
   const inselStand = window.NETZ_INSELN_STAND || {};
   if (!A.kabel.length) return;
 
@@ -30,20 +33,42 @@
     const knoten = A.knoten.filter(k => k.land === kennung);
     const namen = new Set(kabel.map(k => klein(k.name)));
     const faelle = S.liste.filter(f => (f.kabel || []).some(name => namen.has(klein(name))));
-    return { kabel, orte, knoten, faelle };
+    // Andere Länder an denselben Kabeln in Betrieb, mit der Zahl gemeinsamer Kabel.
+    const partner = new Map();
+    for (const k of kabel) if (k.status === "betrieb") for (const l of new Set(k.orte.map(o => o.land))) if (l !== kennung) partner.set(l, (partner.get(l) || 0) + 1);
+    // Schnitte für „Kapp das Kabel“: jeder Abschnitt in Betrieb, der dieses Land mit einem anderen verbindet.
+    const schnitte = kabel.filter(k => k.status === "betrieb").flatMap(k => k.orte.slice(1).map((o, i) => (o.land === kennung) !== (k.orte[i].land === kennung) ? k.id + "." + i + ".50" : "").filter(Boolean));
+    return { kabel, orte, knoten, faelle, schnitte, partner: [...partner].sort((a, b) => b[1] - a[1] || H.landName(a[0]).localeCompare(H.landName(b[0]))) };
+  }
+
+  function landLink(kennung, zusatz) {
+    const a = el("a", "land-link", H.landName(kennung));
+    a.href = window.Rahmen.adresseVon("atlas.html#land=" + kennung);
+    if (zusatz) a.append(el("small", "", String(zusatz)));
+    return a;
+  }
+
+  // Die Seite nennt das Land in Überschrift, Titel und Beschreibung, sobald es in der Adresse steht.
+  function nennen(d) {
+    const name = H.landName(land);
+    const eigenes = besonderes[land];
+    const vorspann = T("lnd.vorspann").replace("{kabel}", d.kabel.filter(k => k.status === "betrieb").length).replace("{orte}", d.orte.length).replace("{knoten}", d.knoten.length);
+    const namen = [...d.kabel, ...d.knoten].map(k => k.name).join(", ");
+    window.Rahmen.eintragNennen(T("lnd.titel").replace("{land}", name), vorspann, eigenes ? L(eigenes.text) : name + ": " + vorspann + " " + namen);
   }
 
   function bauen(ziel) {
     const kopfPlatz = el("div", "land-kopf");
     const kartenPlatz = el("div", "land-karte");
     const listenPlatz = el("div", "land-listen");
+    const mehrPlatz = el("div", "land-mehr");
     let karte = null;
 
     const wahl = H.auswahl(T("lnd.land"), laender.map(k => ({ wert: k, text: H.landName(k) })).sort((a, b) => a.text.localeCompare(b.text)), land, wert => {
       land = wert;
+      H.adresseSetzen("land", wert);
       zeigen(true);
       Klang.doppelton();
-      H.adresseSetzen("land", wert);
     });
     wahl.classList.add("land-wahl");
 
@@ -75,9 +100,12 @@
         feld.append(el("b", "", String(wert)), el("span", "", text));
         zahlen.append(feld);
       }
-      const titel = el("h2", "", H.landName(land));
+      const genannt = H.adressWahl("land") === land;
+      if (genannt) nennen(d);
+      const titel = genannt ? "" : el("h2", "", H.landName(land));
+      const einleitung = besonderes[land] ? el("p", "land-text", L(besonderes[land].text)) : "";
       const zusatz = stillgelegt ? el("p", "notiz", stillgelegt + " " + T("lnd.stillgelegt")) : "";
-      kopfPlatz.replaceChildren(titel, zahlen, zusatz);
+      kopfPlatz.replaceChildren(titel, einleitung, zahlen, zusatz);
 
       const kabelZeilen = [...d.kabel].sort((a, b) => (a.status === "betrieb" ? 0 : 1) - (b.status === "betrieb" ? 0 : 1) || a.name.localeCompare(b.name)).map(k => {
         const li = el("li");
@@ -115,10 +143,52 @@
         liste(T("lnd.faelleTitel"), d.faelle.length, fallZeilen, T("lnd.keineFaelle"))
       );
 
+      mehrPlatz.replaceChildren(...mehrBauen(d));
       karte.setzen({ kabel: d.kabel, knoten: d.knoten });
       const punkte = [...d.orte.map(o => [o.lat, o.lon]), ...d.knoten.map(k => [k.lat, k.lon])];
       if (punkte.length) karte.einpassen(punkte.length > 1 ? punkte : [punkte[0], [punkte[0][0] + 6, punkte[0][1] + 8]]);
       if (vonHand) kopfPlatz.scrollIntoView({ block: "nearest" });
+    }
+
+    // Unter Karte und Listen: Besonderheiten, „Kapp das Kabel“ für dieses Land und die Länder an denselben Kabeln.
+    function mehrBauen(d) {
+      const teile = [];
+      if (besonderes[land]) {
+        const raster = el("div", "raster drei");
+        for (const punkt of besonderes[land].punkte) {
+          const kachel = el("section", "tafel");
+          kachel.append(el("h3", "", L(punkt.titel)), el("p", "", L(punkt.text)), H.quellenliste(punkt.quellen));
+          raster.append(kachel);
+        }
+        teile.push(raster, H.vermerk(T("allg.geprueft") + ": " + H.datumText((window.NETZ_LAENDER_STAND || {}).geprueftAm)));
+      }
+      if (d.schnitte.length) {
+        const band = el("section", "kapp-band");
+        const text = el("div");
+        text.append(el("h2", "", T("lnd.kappTitel")), el("p", "", T("lnd.kappText")));
+        const knopf = el("a", "knopf", T("lnd.kappKnopf"));
+        knopf.href = "index.html#kappen=" + d.schnitte.join(",");
+        band.append(text, knopf);
+        teile.push(band);
+      }
+      if (d.partner.length) {
+        const block = el("section", "land-block");
+        block.append(el("h3", "", T("lnd.partner")), el("p", "notiz", T("lnd.partnerText")));
+        const reihe = el("div", "land-links");
+        for (const [kennung, zahl] of d.partner) reihe.append(landLink(kennung, zahl));
+        block.append(reihe);
+        teile.push(block);
+      }
+      return teile;
+    }
+
+    function alleLaender() {
+      const block = el("section", "land-block");
+      block.append(el("h3", "", T("lnd.alle")));
+      const reihe = el("div", "land-links");
+      for (const kennung of [...laender].sort((a, b) => H.landName(a).localeCompare(H.landName(b)))) reihe.append(landLink(kennung));
+      block.append(reihe);
+      return block;
     }
 
     // Kasten „Inseln hängen an wenigen Kabeln“: belegte Einzelwerte, Balken auf einer gemeinsamen Skala.
@@ -159,7 +229,7 @@
     oben.append(wahl, warnung);
     const mitte = el("div", "land-mitte");
     mitte.append(kartenPlatz, listenPlatz);
-    ziel.replaceChildren(oben, kopfPlatz, mitte, inselnBauen(), H.grenze(T("lnd.grenze")));
+    ziel.replaceChildren(oben, kopfPlatz, mitte, mehrPlatz, ...(H.adressWahl("land") ? [] : [inselnBauen()]), alleLaender(), H.grenze(T("lnd.grenze")));
     karte = window.Karte.bauen(kartenPlatz, { kabel: [], knoten: [], hoch: 0.8, beiWahl: (art, id) => {
       if (art === "kabel") window.location.href = window.Rahmen.adresseVon("kabel.html#" + id);
       if (art === "knoten") window.location.href = window.Rahmen.adresseVon("knoten.html#ixp=" + id);

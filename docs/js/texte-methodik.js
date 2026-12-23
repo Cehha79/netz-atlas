@@ -20,6 +20,7 @@ window.NETZ_TEXTE_DAZU({
   "met.artikel": { de: "Artikel im Wortlaut", en: "articles quoted", tr: "madde metni" },
   "met.tiefen": { de: "Tiefenflächen", en: "depth areas", tr: "derinlik alanı" },
   "met.linien": { de: "Linien", en: "lines", tr: "çizgi" },
+  "met.laender": { de: "Länder", en: "countries", tr: "ülke" },
   "met.inseln": { de: "Inseln, zitiert", en: "islands, quoted", tr: "ada, alıntı" },
   "met.zahlen": { de: "Zahlen", en: "figures", tr: "sayı" },
   "met.umrisse": { de: "Umrisse", en: "outlines", tr: "kıyı çizgisi" },

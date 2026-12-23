@@ -28,6 +28,7 @@ window.Methodik = (() => {
     drohungen: () => ({ umfang: (window.NETZ_DROHUNGEN || []).length + " " + T("met.drohungen"), datum: [...(window.NETZ_DROHUNGEN || [])].map(d => d.geprueftAm).sort().pop() || null, offen: null }),
     recht: () => ({ umfang: (window.NETZ_MASSNAHMEN || []).length + " " + T("met.massnahmen") + ", " + (window.NETZ_ARTIKEL || []).length + " " + T("met.artikel"), datum: (window.NETZ_RECHT_STAND || {}).geprueftAm || null, offen: null }),
     inseln: () => ({ umfang: (window.NETZ_INSELN || []).length + " " + T("met.inseln"), datum: (window.NETZ_INSELN_STAND || {}).geprueftAm || null, offen: null }),
+    laender: () => ({ umfang: Object.keys(window.NETZ_LAENDER || {}).length + " " + T("met.laender"), datum: (window.NETZ_LAENDER_STAND || {}).geprueftAm || null, offen: null }),
     kennzahlen: () => ({ umfang: kennzahlen.length + " " + T("met.zahlen"), datum: juengstes(kennzahlen), offen: null }),
     land: () => ({ umfang: ((window.NETZ_LAND || { ringe: [] }).ringe.length || "–") + " " + T("met.umrisse") + ", " + Object.values(window.NETZ_TIEFEN || {}).reduce((s, r) => s + r.length, 0) + " " + T("met.tiefen"), datum: null, offen: null }),
     technik: () => ({ umfang: schaubilder + " " + T("met.schaubilder") + ", " + glossar.length + " " + T("met.begriffe"), datum: null, offen: null }),

@@ -66,6 +66,7 @@
     }
     const f = H.klein(frage);
     const funde = [];
+    for (const land of new Set([...A.orte, ...A.knoten].map(o => o.land))) if (H.klein(H.landName(land)).includes(f)) funde.push({ name: H.landName(land), zusatz: T("lnd.land"), adresse: window.Rahmen.adresseVon("atlas.html#land=" + land) });
     for (const k of A.kabel) if (H.klein(k.name).includes(f)) funde.push({ name: k.name, zusatz: T("karte.kabel"), tun: () => waehlen("kabel", k.id) });
     for (const o of A.orte) if (H.klein(o.name + " " + H.landName(o.land)).includes(f)) funde.push({ name: o.name, zusatz: T("karte.ort") + " · " + o.land, tun: () => waehlen("ort", o.id) });
     for (const k of A.knoten) if (H.klein(k.name + " " + L(k.stadt)).includes(f)) funde.push({ name: k.name, zusatz: T("karte.knoten"), tun: () => waehlen("knoten", k.id) });

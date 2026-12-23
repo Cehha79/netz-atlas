@@ -1,5 +1,13 @@
 // Texte der Atlasseite (js/atlas.js, js/atlas-karte.js, js/atlas-globus.js).
 window.NETZ_TEXTE_DAZU({
+  "lnd.titel": { de: "{land}: Seekabel und Internet-Knoten", en: "{land}: submarine cables and internet exchanges", tr: "{land}: denizaltı kabloları ve internet değişim noktaları" },
+  "lnd.vorspann": { de: "Kabel der Auswahl in Betrieb: {kabel} · Anlandeorte: {orte} · Internet-Knoten: {knoten}.", en: "Cables of this selection in service: {kabel} · Landing places: {orte} · Internet exchanges: {knoten}.", tr: "Bu seçkide hizmette olan kablo: {kabel} · Karaya çıkış yeri: {orte} · İnternet değişim noktası: {knoten}." },
+  "lnd.kappTitel": { de: "Was, wenn hier alle Kabel reißen?", en: "What if all cables snapped here?", tr: "Burada bütün kablolar koparsa ne olur?" },
+  "lnd.kappText": { de: "Kappt auf der Startseite jede Seeverbindung dieses Landes in der Auswahl und zeigt, wen es trifft und welche Umwege bleiben.", en: "Cuts every sea link of this country in the selection on the start page and shows who is hit and which detours remain.", tr: "Başlangıç sayfasında bu ülkenin seçkideki bütün deniz bağlantılarını keser; kimlerin etkilendiğini ve hangi yolların kaldığını gösterir." },
+  "lnd.kappKnopf": { de: "Alle kappen", en: "Cut them all", tr: "Hepsini kes" },
+  "lnd.partner": { de: "Länder an denselben Kabeln", en: "Countries on the same cables", tr: "Aynı kablolardaki ülkeler" },
+  "lnd.partnerText": { de: "Die Zahl nennt die gemeinsamen Kabel der Auswahl in Betrieb.", en: "The number gives the shared cables of this selection in service.", tr: "Sayı, bu seçkide hizmette olan ortak kabloları gösterir." },
+  "lnd.alle": { de: "Alle Länder", en: "All countries", tr: "Bütün ülkeler" },
   "lnd.land": { de: "Land", en: "Country", tr: "Ülke" },
   "lnd.warnTitel": { de: "Auswahl, keine Gesamtzahl.", en: "A selection, not a total.", tr: "Bir seçki, toplam sayı değil." },
   "lnd.warnText": { de: "Hier steht, was diese Website zu einem Land belegt hat. In vielen Ländern landen in Wirklichkeit deutlich mehr Kabel. Eine freie, vollständige Zählung je Land gibt es nicht; alle vollständigen Zählungen stammen aus einer Datenbank, deren Daten nicht frei sind.", en: "This shows what this website has documented for a country. In many countries far more cables actually land. There is no free, complete count per country; all complete counts come from a database whose data is not free.", tr: "Burada bu sitenin bir ülke için belgelediği bilgiler yer alır. Birçok ülkeye gerçekte çok daha fazla kablo ulaşır. Ülke başına özgür ve eksiksiz bir sayım yoktur; tüm eksiksiz sayımlar verileri özgür olmayan bir veritabanından gelir." },

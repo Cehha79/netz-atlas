@@ -17,7 +17,7 @@ window.NETZ_TEXTE_DAZU({
   "kap.zKabel": { de: "Kabel gerissen", en: "cables snapped", tr: "kopan kablo" },
   "kap.zLaender": { de: "Länder an einem gerissenen Kabel", en: "countries on a snapped cable", tr: "kopan kabloya bağlı ülke" },
   "kap.zAb": { de: "Länder ohne Seeweg zum übrigen Netz", en: "countries without a sea route to the rest", tr: "ağın geri kalanına deniz yolu kalmayan ülke" },
-  "kap.ab": { de: "In dieser Auswahl abgeschnitten:", en: "Cut off in this selection:", tr: "Bu seçkide bağlantısı kesilen:" },
+  "kap.ab": { de: "In dieser Auswahl ohne Seeweg zum übrigen Netz (Leitungen über Land zählen nicht mit):", en: "In this selection without a sea route to the rest of the network (lines on land are not counted):", tr: "Bu seçkide ağın geri kalanına deniz yolu kalmayanlar (kara hatları sayılmaz):" },
   "kap.umwege": { de: "Umwege", en: "Detours", tr: "Dolambaçlı yollar" },
   "kap.keineUmwege": { de: "Keine der gezeigten Strecken wird länger.", en: "None of the routes shown gets longer.", tr: "Gösterilen güzergâhların hiçbiri uzamıyor." },
   "kap.statt": { de: "rund {neu} statt {alt} km", en: "about {neu} instead of {alt} km", tr: "yaklaşık {alt} km yerine {neu} km" },

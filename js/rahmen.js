@@ -21,7 +21,7 @@
   const gebaut = sprachen.includes(document.documentElement.dataset.sprache);
   const wurzel = gebaut ? "../" : "";
   // Einzelne Kabel, Knoten und Störfälle haben in der gebauten Fassung eine eigene Datei mit diesem Anfang.
-  const EINZELSEITEN = { ixp: "ixp-", faelle: "stoerfall-" };
+  const EINZELSEITEN = { ixp: "ixp-", faelle: "stoerfall-", land: "land-" };
   const versionsangabe = document.querySelector('meta[name="site-version"]');
   const seitenversion = versionsangabe ? versionsangabe.content : "";
 
@@ -92,7 +92,7 @@
     const [kennung, wahl] = decodeURIComponent(stelle).split("=");
     if (eintrag.bausteine.some(baustein => baustein.anker === kennung)) return adresse;
     if (eintrag.id === "kabel") return "kabel-" + kennung + ".html";
-    if (wahl && EINZELSEITEN[kennung]) return EINZELSEITEN[kennung] + wahl + ".html";
+    if (wahl && EINZELSEITEN[kennung]) return EINZELSEITEN[kennung] + wahl.toLowerCase() + ".html";
     const nummer = eintrag.bausteine.filter(baustein => baustein.id).findIndex(baustein => baustein.id === kennung);
     if (nummer < 0) return adresse;
     return (nummer === 0 ? datei : datei.replace(".html", "-" + kennung + ".html")) + (wahl ? "#" + stelle : "");
